@@ -8,13 +8,6 @@ body:has(.reisdevx-home) { --home-bg:#070e17; --home-line:rgba(215,232,250,.14);
 .light body:has(.reisdevx-home) { --home-bg:#f6f8fa; --home-line:#d5dfe9; --home-text:#101c2b; --home-muted:#46596e; --home-panel:#fff; --home-raised:#eaf0f6; }
 body:has(.reisdevx-home) main {background:var(--home-bg);color:var(--home-text)}
 body:has(.reisdevx-home) .font-mono-label {font-family:Inter,system-ui,sans-serif;font-weight:550;font-size:.79rem;letter-spacing:-.015em;text-transform:none}
-body:has(.reisdevx-home) header.fixed {top:14px;left:clamp(12px,4vw,72px);right:clamp(12px,4vw,72px);border:1px solid rgba(229,238,251,.15)!important;border-radius:13px;background:rgba(11,18,28,.86)!important;box-shadow:0 10px 40px #0005;backdrop-filter:blur(19px);color:#f7f9fc}
-body:has(.reisdevx-home) header.fixed >div:first-child {height:62px;max-width:1440px;padding-inline:clamp(16px,2vw,34px)}
-body:has(.reisdevx-home) header.fixed nav {gap:clamp(14px,2vw,34px)}
-body:has(.reisdevx-home) header.fixed nav a {font-family:Inter,system-ui,sans-serif;font-size:.76rem;font-weight:550;letter-spacing:0;text-transform:none;color:#d6e0ec}
-body:has(.reisdevx-home) header.fixed nav a:hover {color:white}
-body:has(.reisdevx-home) header.fixed a[href='/contato'].bg-\[var\(--primary\)\] {background:#f6f8fb!important;color:#0c1725!important;box-shadow:none!important;padding:11px 19px;border-radius:8px}
-body:has(.reisdevx-home) header.fixed button {color:#f6f8fb}
 body:has(.reisdevx-home) .reisdevx-home {min-height:min(860px,97svh);isolation:isolate;display:flex;align-items:center;padding-block:clamp(110px,13vw,185px) 115px;background:var(--home-bg);background-image:linear-gradient(90deg,rgba(5,11,18,.88) 0%,rgba(6,13,21,.65) 43%,rgba(6,13,21,.42) 100%),linear-gradient(0deg,var(--home-bg) 0%,rgba(7,14,23,0) 48%),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2400&q=85');background-size:cover;background-position:center,center,center 47%;background-repeat:no-repeat;color:var(--home-text)}
 body:has(.reisdevx-home) .reisdevx-home >div.relative.mx-auto {max-width:1260px}
 body:has(.reisdevx-home) .reisdevx-home h1 {font-family:'Inter Tight',Inter,sans-serif;font-size:clamp(3.2rem,7.1vw,7.25rem);font-weight:800;letter-spacing:-.065em;line-height:1.015;max-width:960px;text-wrap:balance;padding:0!important;text-shadow:0 3px 22px #0005}
@@ -52,7 +45,7 @@ body:has(.reisdevx-home) main >section:nth-of-type(6)>div.absolute {display:none
 body:has(.reisdevx-home) main >section:nth-of-type(6) h2 {font-size:clamp(2.8rem,5.6vw,6rem);font-weight:760;letter-spacing:-.06em}
 body:has(.reisdevx-home) main >section:nth-of-type(6) p {color:#c7d2df}
 body:has(.reisdevx-home) main >section:nth-of-type(6) a[href='/contato'] {background:#f7f9fc;color:#101722;border-radius:8px;box-shadow:none!important;font-family:Inter,system-ui,sans-serif;font-size:.86rem;font-weight:600;text-transform:none}
-@media(max-width:767px){body:has(.reisdevx-home) header.fixed {top:8px;left:10px;right:10px;border-radius:10px}body:has(.reisdevx-home) .reisdevx-home {min-height:690px;padding-block:115px 85px}body:has(.reisdevx-home) .reisdevx-home h1 {font-size:clamp(2.8rem,11.3vw,5.6rem);letter-spacing:-.055em;overflow-wrap:anywhere}body:has(.reisdevx-home) main >section:nth-of-type(4) .group {padding-block:32px}body:has(.reisdevx-home) main >section:nth-of-type(6) {min-height:390px}}
+@media(max-width:767px){body:has(.reisdevx-home) .reisdevx-home {min-height:clamp(510px,92svh,740px);padding-block:112px 80px}body:has(.reisdevx-home) .reisdevx-home h1 {font-size:clamp(1.85rem,9.1vw,4.6rem);letter-spacing:-.055em;overflow-wrap:anywhere}body:has(.reisdevx-home) main >section:nth-of-type(4) .group {padding-block:32px}body:has(.reisdevx-home) main >section:nth-of-type(6) {min-height:390px}}
 @media(prefers-reduced-motion:reduce){body:has(.reisdevx-home) * {animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 /* Light-mode hero controls and the same mountain photograph. */

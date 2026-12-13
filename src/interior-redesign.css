@@ -53,32 +53,6 @@
 .reisdevx-interior main > section > div[class*="max-w-[1400px]"],
 .reisdevx-interior main > article + section > div[class*="max-w-[1400px]"] {max-width:1260px}
 
-/* Floating navigation, same proportions as the home. */
-.reisdevx-interior > header {
-  top:14px; left:clamp(12px,4vw,72px); right:clamp(12px,4vw,72px);
-  border:1px solid rgba(229,238,251,.15);
-  border-radius:13px;
-  background:rgba(11,18,28,.86);
-  color:#f5f7fb;
-  box-shadow:0 10px 40px #0005;
-  backdrop-filter:blur(19px);
-  --background:#0b121c;
-  --foreground:#f5f7fb;
-  --border:#344252;
-  --accent:#27a6ff;
-  --primary:#0089ed;
-}
-.reisdevx-interior > header > div:first-child {
-  height:62px; max-width:1440px; padding-inline:clamp(16px,2vw,34px);
-}
-.reisdevx-interior > header nav {gap:clamp(14px,2vw,34px)}
-.reisdevx-interior > header nav a {font-size:.76rem;color:#d6e0ec;font-weight:550}
-.reisdevx-interior > header nav a:hover {color:white}
-.reisdevx-interior > header a.bg-\[var\(--primary\)\] {
-  background:#f6f8fb;color:#101722;box-shadow:none;
-  padding:11px 19px;border-radius:8px;
-}
-.reisdevx-interior > header button {color:#f6f8fb;border-radius:8px}
 .reisdevx-interior :where(a,button,input,textarea,select):focus-visible {
   outline:2px solid var(--ring);
   outline-offset:4px;
@@ -258,21 +232,7 @@ div[data-page] > footer .font-mono-label {
   letter-spacing:-.01em;
   text-transform:none;
 }
-@media(max-width:1023px) {
-  .reisdevx-interior > header > div.fixed.right-0 {
-    position:absolute;top:calc(100% + 8px);right:0;
-    height:auto;max-height:calc(100dvh - 100px);
-    border:1px solid var(--border);border-radius:12px;overflow-y:auto;
-  }
-  .reisdevx-interior > header > div.fixed.right-0.translate-x-full {visibility:hidden;pointer-events:none}
-  .reisdevx-interior > header > div.fixed.inset-0 {
-    top:-14px;left:calc(-1 * clamp(12px,4vw,72px));
-    right:auto;bottom:auto;width:100vw;height:100dvh;
-  }
-}
 @media(max-width:767px) {
-  .reisdevx-interior > header {top:8px;left:10px;right:10px;border-radius:10px}
-  .reisdevx-interior > header > div.fixed.inset-0 {top:-8px;left:-10px}
   .reisdevx-interior main > section:first-child {min-height:380px;padding-top:120px;padding-bottom:56px;background-position:center,center,65% center}
   .reisdevx-interior main > section:first-child h1 {font-size:clamp(2.6rem,10.5vw,4.5rem)}
   .reisdevx-interior[data-page="/blog"] main > section:first-child h1 {font-size:clamp(2.6rem,10.5vw,4.5rem) !important}
@@ -286,25 +246,6 @@ div[data-page] > footer .font-mono-label {
 /* Shared light-mode treatments for both the homepage and every interior route. */
 html.dark {color-scheme:dark}
 html.light {color-scheme:light}
-.light [data-page] > header.fixed {
-  --background:#f6f8fa;
-  --foreground:#101c2b;
-  --border:#c9d5e1;
-  --primary:#0067c3;
-  --accent:#0067c3;
-  background:rgba(246,248,250,.90) !important;
-  border-color:rgba(51,76,103,.20) !important;
-  color:#101c2b;
-  box-shadow:0 10px 40px rgba(22,43,65,.12);
-}
-.light [data-page] > header.fixed nav a {color:#40566e}
-.light [data-page] > header.fixed nav a:hover {color:#0067c3}
-.light [data-page] > header.fixed button {color:#101c2b}
-.light [data-page] > header.fixed a[href="/contato"].bg-\[var\(--primary\)\] {
-  background:#0067c3 !important;color:white !important;
-}
-[data-page] > header .theme-toggle {border-radius:8px}
-[data-page] > header .theme-toggle:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
 .light .reisdevx-interior main > section:first-child,
 .light .reisdevx-interior:is([data-page="/sobre"],[data-page="/servicos"],[data-page="/portfolio"]) main > section:last-of-type {
   --foreground:#101c2b;
@@ -327,15 +268,23 @@ html.light {color-scheme:light}
 .light [data-page] > footer .text-foreground\/40 {color:#46596e}
 [data-page] > footer .text-foreground\/40 {color:var(--muted-foreground)}
 /* Keep the original external project previews unchanged: their content is independent. */
-@media(max-width:1023px) {
-  [data-page="/"] > header > div.fixed.right-0 {
-    position:absolute;top:calc(100% + 8px);right:0;
-    height:auto;max-height:calc(100dvh - 100px);
-    border:1px solid var(--border);border-radius:12px;overflow-y:auto;
-  }
-  [data-page="/"] > header > div.fixed.right-0.translate-x-full {visibility:hidden;pointer-events:none}
-  [data-page="/"] > header > div.fixed.inset-0 {top:-14px;left:calc(-1 * clamp(12px,4vw,72px));right:auto;bottom:auto;width:100vw;height:100dvh}
-}
+
+/* Responsive content refinements, shared by all routes. */
+[data-page] > main {min-width:0}
+[data-page] > main > :is(section,article) {max-width:100%;min-width:0}
+[data-page] > main :is(img,video,iframe,canvas) {max-width:100%}
 @media(max-width:767px) {
-  [data-page="/"] > header > div.fixed.inset-0 {top:-8px;left:-10px}
+  .reisdevx-interior main > section:first-child h1,
+  .reisdevx-interior[data-page="/blog"] main > section:first-child h1 {font-size:clamp(2.15rem,8.6vw,4.4rem)!important;overflow-wrap:normal}
+  .reisdevx-interior main > section:not(:first-child) h2 {font-size:clamp(1.85rem,7.5vw,3rem)}
+  [data-page] > footer > div:first-child {gap:28px}
+  [data-page] > main form :is(input,select,textarea) {font-size:16px;max-width:100%}
+  .reisdevx-interior[data-page="/blog"] main .group > .font-mono-label {flex-wrap:wrap;gap:8px}
+  .reisdevx-interior[data-page="/servicos"] main [class*="grid-cols-[34px"] {grid-template-columns:26px 22px minmax(0,1fr) 20px;column-gap:8px}
+  .reisdevx-interior[data-page="/servicos"] main [class*="grid-cols-[34px"] > .hidden {display:block;grid-column:3;grid-row:2}
+  .reisdevx-interior[data-page="/servicos"] main [class*="grid-cols-[34px"] > .hidden > div:first-child {font-size:1.1rem}
+  .reisdevx-interior[data-page="/servicos"] main [class*="grid-cols-[34px"] > svg:last-child {grid-column:4;grid-row:1}
+}
+@media(hover:none) {
+  [data-page] > main button.group {touch-action:manipulation}
 }

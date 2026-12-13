@@ -1,0 +1,60 @@
+/* Shared responsive navigation for every route. */
+.rdx-navbar {
+  --nav-surface:#101a26;
+  --nav-glass:rgba(11,18,28,.93);
+  --nav-text:#f5f7fb;
+  --nav-muted:#c7d4e2;
+  --nav-border:#29394b;
+  --nav-hover:#1b2b3d;
+  --nav-accent:#27a6ff;
+  --nav-cta:#f6f8fb;
+  --nav-cta-text:#101722;
+  --foreground:var(--nav-text);
+  --background:var(--nav-surface);
+  --border:var(--nav-border);
+  --accent:var(--nav-accent);
+  position:fixed;z-index:50;top:14px;left:clamp(12px,4vw,72px);right:clamp(12px,4vw,72px);
+  border:1px solid var(--nav-border);border-radius:13px;color:var(--nav-text);
+  background:var(--nav-glass);backdrop-filter:blur(19px);
+  box-shadow:0 10px 40px #0002;
+}
+.light .rdx-navbar {
+  --nav-surface:#f6f8fa;--nav-glass:rgba(246,248,250,.95);
+  --nav-text:#101c2b;--nav-muted:#40566e;--nav-border:#c9d5e1;
+  --nav-hover:#e4ecf4;--nav-accent:#0067c3;--nav-cta:#0067c3;--nav-cta-text:#fff;
+  box-shadow:0 10px 40px #172f491a;
+}
+.rdx-nav-inner {display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,2vw,32px);height:62px;max-width:1440px;margin-inline:auto;padding-inline:clamp(14px,2vw,34px)}
+.rdx-nav-brand {font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:1.25rem;font-weight:900;letter-spacing:-.045em;white-space:nowrap;color:var(--nav-text);text-decoration:none}
+.rdx-nav-brand span {color:var(--nav-accent)}
+.rdx-nav-desktop {display:flex;align-items:center;gap:clamp(12px,1.7vw,30px)}
+.rdx-nav-link {font-family:Inter,system-ui,sans-serif;font-size:.76rem;font-weight:600;color:var(--nav-muted);text-decoration:none;white-space:nowrap;transition:color .2s,background-color .2s}
+.rdx-nav-desktop .rdx-nav-link {position:relative;padding-block:8px}
+.rdx-nav-desktop .rdx-nav-link[aria-current="page"]::after {content:"";position:absolute;bottom:2px;left:0;right:0;height:1px;background:var(--nav-accent)}
+.rdx-nav-link[aria-current="page"],.rdx-nav-link:hover {color:var(--nav-accent)}
+.rdx-nav-actions {display:flex;align-items:center;gap:12px;flex:none}
+.rdx-nav-cta {display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 18px;border-radius:8px;background:var(--nav-cta);color:var(--nav-cta-text);font-family:Inter,system-ui,sans-serif;font-size:.79rem;font-weight:650;text-align:center;text-decoration:none;transition:opacity .2s}
+.rdx-nav-cta:hover {opacity:.88}
+.rdx-navbar .theme-toggle,.rdx-nav-menu-toggle {width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex:none;border:1px solid var(--nav-border);border-radius:8px;background:transparent;color:var(--nav-text)}
+.rdx-navbar .theme-toggle:hover,.rdx-nav-menu-toggle:hover {background:var(--nav-hover);border-color:var(--nav-accent)}
+.rdx-navbar :is(a,button):focus-visible {outline:2px solid var(--nav-accent);outline-offset:3px}
+.rdx-nav-menu-toggle,.rdx-nav-panel,.rdx-nav-backdrop {display:none}
+@media(max-width:1023px) {
+  .rdx-nav-desktop,.rdx-nav-desktop-cta {display:none}
+  .rdx-nav-menu-toggle {display:flex}
+  .rdx-nav-actions {gap:8px}
+  .rdx-nav-panel {display:block;position:absolute;top:calc(100% + 8px);right:0;width:min(100%,400px);max-height:calc(100vh - 104px);max-height:calc(100dvh - 104px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;border:1px solid var(--nav-border);border-radius:12px;background:var(--nav-surface);color:var(--nav-text);box-shadow:0 18px 60px #0003}
+  .rdx-nav-panel-brand {padding:18px 20px;border-bottom:1px solid var(--nav-border)}
+  .rdx-nav-mobile {display:flex;flex-direction:column;gap:4px;padding:12px}
+  .rdx-nav-mobile .rdx-nav-link {display:flex;align-items:center;min-height:44px;padding:10px 12px;border-radius:7px;font-size:.86rem;white-space:normal}
+  .rdx-nav-mobile .rdx-nav-link:hover,.rdx-nav-mobile .rdx-nav-link[aria-current="page"] {background:var(--nav-hover);color:var(--nav-accent)}
+  .rdx-nav-mobile .rdx-nav-cta {margin-top:10px;min-height:46px}
+  .rdx-nav-backdrop {display:block;position:fixed;inset:0;z-index:49;background:rgba(4,10,18,.45);touch-action:none}
+  .light .rdx-nav-backdrop {background:rgba(23,41,64,.22)}
+}
+@media(max-width:767px) {
+  .rdx-navbar {top:8px;left:10px;right:10px;border-radius:10px}
+  .rdx-nav-inner {height:60px;padding-inline:12px;gap:8px}
+  .rdx-nav-panel {max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px)}
+}
+@media(prefers-reduced-motion:reduce) {.rdx-navbar * {transition:none}}
