@@ -68,3 +68,9 @@ body:has(.reisdevx-home) main >section:nth-of-type(6) a[href='/contato'] {backgr
 .light body:has(.reisdevx-home) main >section:nth-of-type(6) p {color:var(--home-muted)}
 body:has(.reisdevx-home) main >section:nth-of-type(6) {color:var(--home-text)}
 .light body:has(.reisdevx-home) main >section:nth-of-type(4) .group>svg {color:#0067c3}
+
+/* Interactive hero background: never intercept links or navigation. */
+.reisdevx-home > .home-ring-background {position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.85}
+.reisdevx-home > div.relative.mx-auto,.reisdevx-home > div.absolute.bottom-8 {z-index:1}
+.light .reisdevx-home > .home-ring-background {opacity:.9}
+@media(prefers-reduced-motion:reduce){.reisdevx-home > .home-ring-background {display:none}}
