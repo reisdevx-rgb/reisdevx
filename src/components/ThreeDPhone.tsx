@@ -1,16 +1,21 @@
 import { useEffect, useMemo, useRef, useState, Suspense } from 'react';
-import { Canvas, useLoader } from '@react-three/fiber';
+import { Canvas, useLoader, useThree } from '@react-three/fiber';
 import { OrbitControls, Environment } from '@react-three/drei';
 import * as THREE from 'three';
-import phoneScreenUrl from '@/assets/reisdevx-instagram.webp';
+import phoneScreenUrl from '@/assets/reisdevx-instagram-4k.svg';
 
 function PhoneModel() {
   const texture = useLoader(THREE.TextureLoader, phoneScreenUrl);
+  const gl = useThree((state) => state.gl);
 
   useEffect(() => {
     texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = Math.min(16, gl.capabilities.getMaxAnisotropy());
+    texture.minFilter = THREE.LinearMipmapLinearFilter;
+    texture.magFilter = THREE.LinearFilter;
+    texture.generateMipmaps = true;
     texture.needsUpdate = true;
-  }, [texture]);
+  }, [texture, gl]);
 
   const materials = useMemo(() => ({
     body: new THREE.MeshStandardMaterial({
@@ -45,7 +50,7 @@ function PhoneModel() {
       bevelEnabled: true,
       bevelThickness: 0.05,
       bevelSize: 0.05,
-      bevelSegments: 4,
+      bevelSegments: 8,
     });
   }, []);
 
@@ -94,9 +99,9 @@ export function ThreeDPhone() {
       {mounted && (
         <Canvas
           key={canvasKey}
-          dpr={[1, 1.5]}
-          gl={{ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: false }}
-          camera={{ position: [0, 0, 15], fov: 35 }}
+          dpr={[1.5, 3]}
+          gl={{ antialias: true, precision: 'highp', powerPreference: 'high-performance', preserveDrawingBuffer: false }}
+          camera={{ position: [0, 0, 13.5], fov: 35 }}
           onCreated={handleCreated}
         >
           <ambientLight intensity={1.2} />
