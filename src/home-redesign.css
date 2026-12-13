@@ -15,7 +15,7 @@ body:has(.reisdevx-home) header.fixed nav a {font-family:Inter,system-ui,sans-se
 body:has(.reisdevx-home) header.fixed nav a:hover {color:white}
 body:has(.reisdevx-home) header.fixed a[href='/contato'].bg-\[var\(--primary\)\] {background:#f6f8fb!important;color:#0c1725!important;box-shadow:none!important;padding:11px 19px;border-radius:8px}
 body:has(.reisdevx-home) header.fixed button {color:#f6f8fb}
-body:has(.reisdevx-home) .reisdevx-home {min-height:min(860px,97svh);isolation:isolate;display:flex;align-items:center;padding-block:clamp(110px,13vw,185px) 115px;background:linear-gradient(90deg,rgba(5,11,18,.93) 0%,rgba(6,13,21,.67) 38%,rgba(6,13,21,.20) 100%),linear-gradient(0deg,#070e17 0%,rgba(7,14,23,0) 50%),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2400&q=85') center 47%/cover no-repeat}
+body:has(.reisdevx-home) .reisdevx-home {min-height:min(860px,97svh);isolation:isolate;display:flex;align-items:center;padding-block:clamp(110px,13vw,185px) 115px;background:linear-gradient(90deg,rgba(5,11,18,.78) 0%,rgba(6,13,21,.38) 42%,rgba(6,13,21,.04) 100%),linear-gradient(0deg,#070e17 0%,rgba(7,14,23,0) 50%),url('/img/hero-tecnologia.webp') center center/cover no-repeat;background-color:#070e17}
 body:has(.reisdevx-home) .reisdevx-home >div.absolute:first-child,body:has(.reisdevx-home) .reisdevx-home >.absolute.left-1\/2.top-0 {display:none!important}
 body:has(.reisdevx-home) .reisdevx-home >div.relative.mx-auto {max-width:1260px}
 body:has(.reisdevx-home) .reisdevx-home h1 {font-family:'Inter Tight',Inter,sans-serif;font-size:clamp(3.2rem,7.1vw,7.25rem);font-weight:800;letter-spacing:-.065em;line-height:1.015;max-width:960px;text-wrap:balance;padding:0!important;text-shadow:0 3px 22px #0005}
@@ -58,7 +58,8 @@ body:has(.reisdevx-home) main >section:nth-of-type(6) a[href='/contato'] {backgr
 
 /* Light variant of the same photographic composition. */
 .light body:has(.reisdevx-home) .reisdevx-home {
-  background-image:linear-gradient(90deg,rgba(246,248,250,.96),rgba(246,248,250,.78) 44%,rgba(246,248,250,.18)),linear-gradient(0deg,#f6f8fa,transparent 48%),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2400&q=85');
+  background-image:linear-gradient(90deg,rgba(246,248,250,.96),rgba(246,248,250,.86) 44%,rgba(246,248,250,.22)),linear-gradient(0deg,#f6f8fa,transparent 48%),url('/img/hero-tecnologia.webp');
+  background-color:#f6f8fa;
   color:#101c2b;
 }
 .light body:has(.reisdevx-home) .reisdevx-home h1 {text-shadow:none}
