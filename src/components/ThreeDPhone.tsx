@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, Suspense } from 'react';
-import { Canvas, useLoader, useThree, type ThreeEvent } from '@react-three/fiber';
+import { Canvas, useFrame, useLoader, useThree, type ThreeEvent } from '@react-three/fiber';
 import { Environment } from '@react-three/drei';
 import * as THREE from 'three';
 import phoneScreenUrl from '@/assets/reisdevx-instagram-4k.svg';
@@ -13,11 +13,44 @@ function roundedShape(w: number, h: number, r: number) {
     .quadraticCurveTo(-x,-y,-x+r,-y);
 }
 
+const REST_ROTATION = new THREE.Euler(0, -.12, 0);
+const REST_QUATERNION = new THREE.Quaternion().setFromEuler(REST_ROTATION);
+const RETURN_DELAY_MS = 1500;
+const RETURN_DURATION_MS = 450;
+
 function PhoneModel() {
   const texture = useLoader(THREE.TextureLoader, phoneScreenUrl);
   const gl = useThree(s => s.gl);
   const group = useRef<THREE.Group>(null);
   const drag = useRef<{id:number,x:number,y:number}|null>(null);
+  const returnAt = useRef<number | null>(null);
+  const returnFrom = useRef(new THREE.Quaternion());
+
+  const scheduleReturn = () => {
+    if (!drag.current) return;
+    drag.current = null;
+    if (!group.current || group.current.quaternion.angleTo(REST_QUATERNION) < .001) {
+      returnAt.current = null;
+      return;
+    }
+    returnFrom.current.copy(group.current.quaternion);
+    returnAt.current = performance.now() + RETURN_DELAY_MS;
+  };
+
+  useFrame(() => {
+    const model = group.current;
+    const start = returnAt.current;
+    if (!model || drag.current || start === null) return;
+    const elapsed = performance.now() - start;
+    if (elapsed < 0) return;
+    const t = Math.min(1, elapsed / RETURN_DURATION_MS);
+    const eased = t * t * (3 - 2 * t);
+    model.quaternion.slerpQuaternions(returnFrom.current, REST_QUATERNION, eased);
+    if (t === 1) {
+      model.quaternion.copy(REST_QUATERNION);
+      returnAt.current = null;
+    }
+  });
   useEffect(() => {
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.anisotropy = Math.min(16, gl.capabilities.getMaxAnisotropy());
@@ -40,6 +73,7 @@ function PhoneModel() {
   const down=(e:ThreeEvent<PointerEvent>)=>{
     if(drag.current || (e.pointerType==='mouse' && e.button!==0))return;
     e.stopPropagation();
+    returnAt.current = null;
     drag.current={id:e.pointerId,x:e.clientX,y:e.clientY};
     (e.target as unknown as {setPointerCapture(id:number):void}).setPointerCapture(e.pointerId);
   };
@@ -53,17 +87,18 @@ function PhoneModel() {
   };
   const up=(e:ThreeEvent<PointerEvent>)=>{
     if(drag.current?.id!==e.pointerId)return;
-    drag.current=null;
+    scheduleReturn();
     e.stopPropagation();
     const t=e.target as unknown as {hasPointerCapture(id:number):boolean;releasePointerCapture(id:number):void};
     if(t.hasPointerCapture(e.pointerId))t.releasePointerCapture(e.pointerId);
   };
   // Native cancellation also covers a browser taking over a vertical touch scroll.
   useEffect(()=>{
-    const reset=()=>{drag.current=null};
+    const reset=()=>{scheduleReturn()};
     gl.domElement.addEventListener('pointercancel',reset);
     gl.domElement.addEventListener('lostpointercapture',reset);
-    return()=>{gl.domElement.removeEventListener('pointercancel',reset);gl.domElement.removeEventListener('lostpointercapture',reset)};
+    window.addEventListener('blur',reset);
+    return()=>{gl.domElement.removeEventListener('pointercancel',reset);gl.domElement.removeEventListener('lostpointercapture',reset);window.removeEventListener('blur',reset)};
   },[gl]);
   return (
     <group ref={group} rotation={[0,-.12,0]} onPointerDown={down} onPointerMove={move} onPointerUp={up}>
@@ -91,7 +126,7 @@ export function ThreeDPhone() {
   useEffect(()=>{setMounted(true)},[]);
   return (
     <div role="img" aria-label="Modelo 3D interativo com representação do Instagram da ReisDevX" className="relative mx-auto aspect-[4/5] w-full max-w-[320px] md:aspect-[3/4] md:max-w-full lg:h-[600px] lg:aspect-auto">
-      {mounted&&<Canvas key={canvasKey} dpr={[1.5,3]} style={{touchAction:'pan-y'}} gl={{antialias:true,precision:'highp',powerPreference:'high-performance'}} camera={{position:[0,0,13.5],fov:35}} onCreated={({gl})=>{
+      {mounted&&<Canvas key={canvasKey} dpr={[1.5,3]} style={{touchAction:'pan-y'}} gl={{antialias:true,precision:'highp',powerPreference:'high-performance'}} camera={{position:[0,0,12.2],fov:35}} onCreated={({gl})=>{
         gl.domElement.addEventListener('webglcontextlost',e=>e.preventDefault(),{once:true});
         gl.domElement.addEventListener('webglcontextrestored',()=>setCanvasKey(k=>k+1),{once:true});
       }}>
