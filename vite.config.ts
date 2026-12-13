@@ -13,6 +13,9 @@ export default defineConfig({
     server: { entry: "server" },
   },
   vite: {
+    ssr: {
+      noExternal: ["@tanstack/react-router", "@tanstack/react-start-server", "@tanstack/react-start-client"],
+    },
     environments: {
       ssr: {
         optimizeDeps: {
@@ -28,7 +31,7 @@ export default defineConfig({
       },
     },
     resolve: {
-      dedupe: ["react", "react-dom"],
+      dedupe: ["react", "react-dom", "@tanstack/react-router", "@tanstack/router-core"],
     },
   },
 });
