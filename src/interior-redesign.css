@@ -1,0 +1,257 @@
+/* Shared visual language for the interior pages of ReisDevX.
+   The home retains its approved-in-progress stylesheet.
+   No content or interaction is defined here. */
+.reisdevx-interior {
+  --background:#070e17;
+  --foreground:#f5f7fb;
+  --card:#101a27;
+  --card-foreground:#f5f7fb;
+  --popover:#101a27;
+  --popover-foreground:#f5f7fb;
+  --secondary:#152333;
+  --secondary-foreground:#f5f7fb;
+  --muted:#14202d;
+  --muted-foreground:#a9b9cc;
+  --border:#253343;
+  --input:#344458;
+  --primary:#0089ed;
+  --accent:#27a6ff;
+  --primary-foreground:#fff;
+  --accent-foreground:#fff;
+  --ring:#27a6ff;
+  --rdx-mountains:url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2400&q=85');
+  padding-top:0;
+  color:var(--foreground);
+  background:var(--background);
+}
+.light .reisdevx-interior {
+  --background:#f6f8fa;
+  --foreground:#101c2b;
+  --card:#fff;
+  --card-foreground:#101c2b;
+  --popover:#fff;
+  --popover-foreground:#101c2b;
+  --secondary:#e7edf4;
+  --secondary-foreground:#101c2b;
+  --muted:#eaf0f6;
+  --muted-foreground:#46596e;
+  --border:#d5dfe9;
+  --input:#b6c5d5;
+  --primary:#0067c3;
+  --accent:#0067c3;
+  --ring:#0067c3;
+}
+.reisdevx-interior :where(h1,h2,h3,h4) {letter-spacing:-.045em;text-wrap:pretty}
+.reisdevx-interior .font-mono-label {
+  font-family:Inter,system-ui,sans-serif;
+  font-size:.79rem;
+  font-weight:550;
+  letter-spacing:-.01em;
+  text-transform:none;
+}
+.reisdevx-interior main {background:var(--background);color:var(--foreground)}
+.reisdevx-interior main > section > div[class*="max-w-[1400px]"],
+.reisdevx-interior main > article + section > div[class*="max-w-[1400px]"] {max-width:1260px}
+
+/* Floating navigation, same proportions as the home. */
+.reisdevx-interior > header {
+  top:14px; left:clamp(12px,4vw,72px); right:clamp(12px,4vw,72px);
+  border:1px solid rgba(229,238,251,.15);
+  border-radius:13px;
+  background:rgba(11,18,28,.86);
+  color:#f5f7fb;
+  box-shadow:0 10px 40px #0005;
+  backdrop-filter:blur(19px);
+  --background:#0b121c;
+  --foreground:#f5f7fb;
+  --border:#344252;
+  --accent:#27a6ff;
+  --primary:#0089ed;
+}
+.reisdevx-interior > header > div:first-child {
+  height:62px; max-width:1440px; padding-inline:clamp(16px,2vw,34px);
+}
+.reisdevx-interior > header nav {gap:clamp(14px,2vw,34px)}
+.reisdevx-interior > header nav a {font-size:.76rem;color:#d6e0ec;font-weight:550}
+.reisdevx-interior > header nav a:hover {color:white}
+.reisdevx-interior > header a.bg-\[var\(--primary\)\] {
+  background:#f6f8fb;color:#101722;box-shadow:none;
+  padding:11px 19px;border-radius:8px;
+}
+.reisdevx-interior > header button {color:#f6f8fb;border-radius:8px}
+.reisdevx-interior :where(a,button,input,textarea,select):focus-visible {
+  outline:2px solid var(--ring);
+  outline-offset:4px;
+}
+
+/* Cinematic openings: the background starts at the very top,
+   with sufficient internal padding for the fixed navigation. */
+.reisdevx-interior main > section:first-child,
+.reisdevx-interior:is([data-page="/sobre"],[data-page="/servicos"],[data-page="/portfolio"]) main > section:last-of-type {
+  --foreground:#f5f7fb;
+  --muted-foreground:#c7d4e2;
+  --primary:#1a9fff;
+  --accent:#42b1ff;
+  --card:#101a27;
+  --secondary:#152333;
+  --border:#344458;
+  color:var(--foreground);
+  background:
+    linear-gradient(90deg,rgba(5,11,18,.94),rgba(6,13,21,.72) 48%,rgba(6,13,21,.36)),
+    linear-gradient(0deg,rgba(7,14,23,.94),transparent 65%),
+    var(--rdx-mountains) center 46%/cover no-repeat;
+}
+.reisdevx-interior main > section:first-child {
+  min-height:clamp(400px,52vw,610px);
+  display:flex;align-items:center;
+  padding-top:clamp(125px,12vw,185px);
+  padding-bottom:clamp(64px,8vw,110px);
+}
+.reisdevx-interior main > section:first-child > div {width:100%}
+.reisdevx-interior main > section:first-child h1 {
+  font-family:"Inter Tight",Inter,sans-serif;
+  font-size:clamp(2.8rem,6.4vw,6.5rem);
+  font-weight:800;letter-spacing:-.06em;line-height:1.05;
+  text-shadow:0 3px 22px #0004;
+}
+.reisdevx-interior main > section:first-child p {line-height:1.75}
+.reisdevx-interior main > section:first-child .font-mono-label {line-height:1.5}
+.reisdevx-interior main > section:not(:first-child) h2 {font-weight:750;line-height:1.1;letter-spacing:-.05em}
+.reisdevx-interior main > section:not(:first-child) p {line-height:1.75}
+.reisdevx-interior main > section:not(:first-child) {border-color:var(--border)}
+.reisdevx-interior main > section .group h3 {letter-spacing:-.028em}
+.reisdevx-interior main :is(a,button).bg-\[var\(--primary\)\] {
+  border-radius:8px;box-shadow:none;
+  transition:background-color .2s,color .2s,border-color .2s,transform .2s;
+}
+.reisdevx-interior main :is(a,button).bg-\[var\(--primary\)\]:hover {box-shadow:none;transform:translateY(-2px)}
+.reisdevx-interior main :is(a,button).rounded-sm {border-radius:8px}
+
+/* About: keep the interactive phone, quote, process and people. */
+.reisdevx-interior[data-page="/sobre"] main > section:first-child .bg-card\/50 {
+  border-radius:0 12px 12px 0;
+  background:rgba(16,26,39,.76);
+  padding-right:22px;
+}
+.reisdevx-interior[data-page="/sobre"] main > section:first-child .bg-radial-gradient {opacity:.25}
+.reisdevx-interior[data-page="/sobre"] main > section:nth-of-type(2) .grid.bg-border,
+.reisdevx-interior[data-page="/servicos"] main > section:nth-of-type(3) .grid.bg-border,
+.reisdevx-interior[data-page="/contato"] main > section:first-child .grid.bg-border {
+  border-radius:12px;overflow:hidden;
+}
+.reisdevx-interior[data-page="/sobre"] main > section:nth-of-type(2) .group:hover,
+.reisdevx-interior[data-page="/sobre"] main > section:nth-of-type(4) .group:hover,
+.reisdevx-interior[data-page="/servicos"] main > section:nth-of-type(3) .group:hover {
+  transform:none;box-shadow:none;
+}
+.reisdevx-interior[data-page="/sobre"] main > section:nth-of-type(2) .group > .pointer-events-none,
+.reisdevx-interior[data-page="/sobre"] main > section:nth-of-type(4) .group > .pointer-events-none,
+.reisdevx-interior[data-page="/servicos"] main > section:nth-of-type(3) .group > .pointer-events-none {
+  opacity:0 !important;
+}
+.reisdevx-interior[data-page="/sobre"] main > section:nth-of-type(2) .group:hover svg,
+.reisdevx-interior[data-page="/servicos"] main > section:nth-of-type(3) .group:hover .font-display {
+  transform:none;filter:none;text-shadow:none;
+}
+.reisdevx-interior[data-page="/sobre"] main > section:nth-of-type(4) .group:hover :is(h3,p) {color:var(--foreground)}
+.reisdevx-interior[data-page="/sobre"] main > section:nth-of-type(4) .group:hover .font-mono-label {color:var(--accent)}
+.reisdevx-interior[data-page="/sobre"] main > section:nth-of-type(4) .rounded-sm.border {border-radius:12px}
+
+/* Services: editorial rows and restrained process cards. */
+.reisdevx-interior[data-page="/servicos"] main > section:nth-of-type(2) .group:hover {background:var(--card)}
+.reisdevx-interior[data-page="/servicos"] main > section:nth-of-type(2) .text-foreground\/10 {color:var(--muted-foreground);opacity:.8}
+.reisdevx-interior[data-page="/servicos"] main > section:nth-of-type(2) .group:hover .text-foreground\/10 {color:var(--accent);opacity:1}
+
+/* Portfolio: real screenshots are the focal point; filters and preview stay intact. */
+.reisdevx-interior[data-page="/portfolio"] main > section:first-child button {
+  border-radius:8px; border-color:#718297;background:rgba(11,18,28,.6);color:#f6f8fb;
+}
+.reisdevx-interior[data-page="/portfolio"] main > section:first-child button.bg-\[var\(--primary\)\] {
+  background:#f6f8fb;color:#101722;border-color:#f6f8fb;
+}
+.reisdevx-interior[data-page="/portfolio"] main > section:nth-of-type(2) {padding-top:clamp(36px,5vw,72px)}
+.reisdevx-interior[data-page="/portfolio"] main > section:nth-of-type(2) button > div:first-child {
+  border:1px solid var(--border);border-radius:12px;
+  box-shadow:0 14px 36px rgba(0,0,0,.13);
+}
+.reisdevx-interior[data-page="/portfolio"] main > section:nth-of-type(2) button:hover img {transform:scale(1.035)}
+.reisdevx-interior[data-page="/portfolio"] main > section:nth-of-type(2) button:focus-visible > div:first-child > div.absolute {opacity:1}
+.reisdevx-interior[data-page="/portfolio"] main > section:nth-of-type(2) button .bg-white {color:#101722;border-radius:8px;box-shadow:none}
+.reisdevx-interior:is([data-page="/sobre"],[data-page="/servicos"],[data-page="/portfolio"]) main > section:last-of-type {
+  min-height:340px;display:grid;place-items:center;
+  padding-block:clamp(70px,9vw,125px);
+  background-position:center 70%;
+}
+.reisdevx-interior:is([data-page="/sobre"],[data-page="/servicos"],[data-page="/portfolio"]) main > section:last-of-type a.bg-\[var\(--primary\)\] {
+  background:#f6f8fb;color:#101722;
+}
+
+/* Blog: keep a calm reading area, with the brand landscape at its top. */
+.reisdevx-interior[data-page="/blog"] main > section:first-child h1 {font-size:clamp(2.8rem,6vw,6.1rem) !important;max-width:980px}
+.reisdevx-interior[data-page="/blog"] main > section:nth-of-type(2) {padding-top:clamp(36px,5vw,72px)}
+.reisdevx-interior[data-page="/blog"] main > section:nth-of-type(2) .group,
+.reisdevx-interior[data-page^="/blog/"] main > section .group {
+  background:var(--card);border-color:var(--border);border-radius:12px;
+  height:100%;box-shadow:none;transition:border-color .25s,background-color .25s,transform .25s;
+}
+.reisdevx-interior[data-page="/blog"] main > section:nth-of-type(2) .group:hover,
+.reisdevx-interior[data-page^="/blog/"] main > section .group:hover {
+  border-color:var(--accent);box-shadow:none;transform:translateY(-2px);
+}
+.reisdevx-interior[data-page="/blog"] main .group > .pointer-events-none {opacity:0 !important}
+.reisdevx-interior[data-page^="/blog/"] main > article {
+  padding-top:clamp(125px,12vw,185px);
+  background:linear-gradient(0deg,var(--background) 10%,rgba(7,14,23,.94) 85%),var(--rdx-mountains) center top/cover no-repeat;
+  background-size:100% 460px,100% 460px;
+}
+.light .reisdevx-interior[data-page^="/blog/"] main > article {
+  background-image:linear-gradient(0deg,var(--background) 10%,rgba(246,248,250,.91) 85%),var(--rdx-mountains);
+}
+.reisdevx-interior[data-page^="/blog/"] main > article h1 {font-weight:800;letter-spacing:-.045em}
+.reisdevx-interior[data-page^="/blog/"] main > article .border.rounded-sm {border-radius:12px;background:var(--card)}
+.reisdevx-interior[data-page^="/blog/"] main > article p {line-height:1.8}
+
+/* Contact: the same header and landscape, a quiet, readable form and FAQ. */
+.reisdevx-interior[data-page="/contato"] main > section:nth-of-type(2) {padding-top:clamp(36px,5vw,72px)}
+.reisdevx-interior[data-page="/contato"] main :is(form,aside) {
+  background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:none;backdrop-filter:none;
+}
+.reisdevx-interior[data-page="/contato"] main aside > .absolute {opacity:.2}
+.reisdevx-interior[data-page="/contato"] main form :is(input,select,textarea) {
+  border:1px solid var(--input);border-radius:8px;background:var(--background);color:var(--foreground);
+  min-height:44px;
+}
+.reisdevx-interior[data-page="/contato"] main form :is(input,select,textarea):focus {border-color:var(--accent);outline:2px solid var(--accent);outline-offset:1px}
+.reisdevx-interior[data-page="/contato"] main form button[type="submit"] {background:var(--primary);color:#fff;border-radius:8px;box-shadow:none}
+.reisdevx-interior[data-page="/contato"] main aside .font-mono {font-family:Inter,system-ui,sans-serif}
+.reisdevx-interior[data-page="/contato"] main aside .text-foreground\/20 {color:var(--muted-foreground)}
+.reisdevx-interior[data-page="/contato"] main > section:last-of-type button {min-height:52px}
+.reisdevx-interior[data-page="/contato"] main > section:last-of-type button:hover {color:var(--accent)}
+
+/* Footer and mobile behavior. */
+.reisdevx-interior > footer {background:var(--background);border-color:var(--border)}
+.reisdevx-interior > footer > div:first-child {max-width:1260px}
+.reisdevx-interior > footer p {line-height:1.7}
+@media(max-width:1023px) {
+  .reisdevx-interior > header > div.fixed.right-0 {
+    position:absolute;top:calc(100% + 8px);right:0;
+    height:auto;max-height:calc(100dvh - 100px);
+    border:1px solid var(--border);border-radius:12px;overflow-y:auto;
+  }
+  .reisdevx-interior > header > div.fixed.right-0.translate-x-full {visibility:hidden;pointer-events:none}
+  .reisdevx-interior > header > div.fixed.inset-0 {
+    top:-14px;left:calc(-1 * clamp(12px,4vw,72px));
+    right:auto;bottom:auto;width:100vw;height:100dvh;
+  }
+}
+@media(max-width:767px) {
+  .reisdevx-interior > header {top:8px;left:10px;right:10px;border-radius:10px}
+  .reisdevx-interior > header > div.fixed.inset-0 {top:-8px;left:-10px}
+  .reisdevx-interior main > section:first-child {min-height:380px;padding-top:120px;padding-bottom:56px;background-position:center,center,65% center}
+  .reisdevx-interior main > section:first-child h1 {font-size:clamp(2.6rem,10.5vw,4.5rem)}
+  .reisdevx-interior[data-page="/blog"] main > section:first-child h1 {font-size:clamp(2.6rem,10.5vw,4.5rem) !important}
+  .reisdevx-interior[data-page^="/blog/"] main > article {padding-top:120px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .reisdevx-interior :is(a,button,.group) {transition:none !important;animation:none !important}
+}
