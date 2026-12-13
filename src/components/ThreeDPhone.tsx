@@ -2,25 +2,28 @@ import { useEffect, useMemo, useRef, useState, Suspense } from 'react';
 import { Canvas, useLoader } from '@react-three/fiber';
 import { OrbitControls, Environment } from '@react-three/drei';
 import * as THREE from 'three';
-import phoneScreenUrl from '@/assets/phone-screen.png';
+import phoneScreenUrl from '@/assets/reisdevx-instagram.webp';
 
 function PhoneModel() {
   const texture = useLoader(THREE.TextureLoader, phoneScreenUrl);
 
+  useEffect(() => {
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.needsUpdate = true;
+  }, [texture]);
+
   const materials = useMemo(() => ({
     body: new THREE.MeshStandardMaterial({
-      color: '#0a0a0a',
-      roughness: 0.2,
-      metalness: 0.85,
+      color: '#18202b',
+      roughness: 0.32,
+      metalness: 0.72,
     }),
-    screen: new THREE.MeshStandardMaterial({
+    screen: new THREE.MeshBasicMaterial({
       map: texture,
-      roughness: 0.1,
-      transparent: true,
-      side: THREE.DoubleSide,
+      toneMapped: false,
     }),
     frame: new THREE.MeshStandardMaterial({
-      color: '#222222',
+      color: '#657488',
       metalness: 1,
       roughness: 0.2,
     }),
@@ -47,12 +50,12 @@ function PhoneModel() {
   }, []);
 
   return (
-    <group>
+    <group rotation={[0, -0.16, 0]}>
       <mesh geometry={bodyGeometry} material={materials.body} />
       <mesh position={[0, 0, 0.36]} material={materials.screen}>
-        <planeGeometry args={[3.05, 5.85]} />
+        <planeGeometry args={[3.05, 5.43]} />
       </mesh>
-      <mesh position={[0, -2.7, 0.37]} material={materials.frame}>
+      <mesh position={[0, -2.86, 0.37]} material={materials.frame}>
         <boxGeometry args={[1, 0.05, 0.01]} />
       </mesh>
     </group>
@@ -84,6 +87,8 @@ export function ThreeDPhone() {
   return (
     <div
       ref={containerRef}
+      role="img"
+      aria-label="Modelo 3D interativo do celular com uma representação do perfil Instagram da ReisDevX, sem contagens de seguidores ou publicações"
       className="relative mx-auto aspect-[4/5] w-full max-w-[320px] md:aspect-[3/4] md:max-w-full lg:h-[600px] lg:aspect-auto"
     >
       {mounted && (
