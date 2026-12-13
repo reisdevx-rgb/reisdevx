@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/Shell";
 import "../home-redesign.css";
+import CursorRingField from "@/components/CursorRingField";
 import { ScrollReveal, StaggerReveal } from "@/components/ScrollReveal";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import { ArrowRight, ArrowDown, Zap, Shield, Award, HeartHandshake, X } from "lucide-react";
 import barbeariaImg from "@/assets/barbearia.png";
 import clinicaImg from "@/assets/clinica-medica.png";
@@ -136,7 +137,19 @@ const projects = [
   { name: "Clínica Médica", tag: "Institucional", img: clinicaImg, url: "https://sitedeclinicamedica.lovable.app" },
 ];
 
+function subscribeTheme(notify: () => void) {
+  const observer = new MutationObserver(notify);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
+function readLightTheme() {
+  return document.documentElement.classList.contains("light");
+}
+const darkRingColors = ["#1263d9", "#6d9ad7", "#1c375b"];
+const lightRingColors = ["#0057b8", "#4088ce", "#7295bf"];
+
 function Index() {
+  const lightTheme = useSyncExternalStore(subscribeTheme, readLightTheme, () => false);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
   useEffect(() => {
@@ -148,6 +161,17 @@ function Index() {
     <Shell>
       {/* HERO */}
       <section className="reisdevx-home relative flex min-h-[calc(100svh-5rem)] items-center overflow-hidden px-4 py-12 sm:px-6 lg:px-12">
+        <div className="home-ring-background" aria-hidden="true">
+          <CursorRingField
+            background="transparent"
+            colors={lightTheme ? lightRingColors : darkRingColors}
+            density={200}
+            dotSize={200}
+            speed={50}
+            cameraDistance={200}
+            style={{ minWidth: 0, minHeight: 0 }}
+          />
+        </div>
         <div className="relative mx-auto max-w-[1400px] w-full">
           <ScrollReveal delay={100}>
             <h1 className="relative z-10 flex max-w-full flex-col break-words px-0 pt-8 font-display text-[clamp(2.25rem,10vw,10rem)] font-black leading-[0.95] sm:pl-4 md:pl-8 md:pr-4 lg:pl-12">
