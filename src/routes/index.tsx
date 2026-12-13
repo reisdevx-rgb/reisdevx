@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/Shell";
+import "../home-redesign.css";
 import { ScrollReveal, StaggerReveal } from "@/components/ScrollReveal";
 import { InteractiveDots } from "@/components/InteractiveDots";
 import { useState, useEffect } from "react";
@@ -147,7 +148,7 @@ function Index() {
   return (
     <Shell>
       {/* HERO */}
-      <section className="relative flex min-h-[calc(100svh-5rem)] items-center overflow-hidden px-4 py-12 sm:px-6 lg:px-12">
+      <section className="reisdevx-home relative flex min-h-[calc(100svh-5rem)] items-center overflow-hidden px-4 py-12 sm:px-6 lg:px-12">
         <InteractiveDots />
 
 
