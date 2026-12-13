@@ -229,9 +229,35 @@
 .reisdevx-interior[data-page="/contato"] main > section:last-of-type button:hover {color:var(--accent)}
 
 /* Footer and mobile behavior. */
-.reisdevx-interior > footer {background:var(--background);border-color:var(--border)}
-.reisdevx-interior > footer > div:first-child {max-width:1260px}
-.reisdevx-interior > footer p {line-height:1.7}
+/* One shared footer for every page, including the home route. */
+[data-page] > footer {
+  --background:#070e17;
+  --foreground:#f5f7fb;
+  --muted-foreground:#a9b9cc;
+  --border:#253343;
+  --primary:#0089ed;
+  --accent:#27a6ff;
+  background:var(--background);
+  color:var(--foreground);
+  border-color:var(--border);
+}
+.light [data-page] > footer {
+  --background:#f6f8fa;
+  --foreground:#101c2b;
+  --muted-foreground:#46596e;
+  --border:#d5dfe9;
+  --primary:#0067c3;
+  --accent:#0067c3;
+}
+[data-page] > footer > div:first-child {max-width:1260px}
+[data-page] > footer p {line-height:1.7}
+div[data-page] > footer .font-mono-label {
+  font-family:Inter,system-ui,sans-serif;
+  font-size:.79rem;
+  font-weight:550;
+  letter-spacing:-.01em;
+  text-transform:none;
+}
 @media(max-width:1023px) {
   .reisdevx-interior > header > div.fixed.right-0 {
     position:absolute;top:calc(100% + 8px);right:0;
