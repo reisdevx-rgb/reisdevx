@@ -15,8 +15,7 @@ body:has(.reisdevx-home) header.fixed nav a {font-family:Inter,system-ui,sans-se
 body:has(.reisdevx-home) header.fixed nav a:hover {color:white}
 body:has(.reisdevx-home) header.fixed a[href='/contato'].bg-\[var\(--primary\)\] {background:#f6f8fb!important;color:#0c1725!important;box-shadow:none!important;padding:11px 19px;border-radius:8px}
 body:has(.reisdevx-home) header.fixed button {color:#f6f8fb}
-body:has(.reisdevx-home) .reisdevx-home {min-height:min(860px,97svh);isolation:isolate;display:flex;align-items:center;padding-block:clamp(110px,13vw,185px) 115px;background:linear-gradient(90deg,rgba(5,11,18,.78) 0%,rgba(6,13,21,.38) 42%,rgba(6,13,21,.04) 100%),linear-gradient(0deg,#070e17 0%,rgba(7,14,23,0) 50%),url('/img/hero-tecnologia.webp') center center/cover no-repeat;background-color:#070e17}
-body:has(.reisdevx-home) .reisdevx-home >div.absolute:first-child,body:has(.reisdevx-home) .reisdevx-home >.absolute.left-1\/2.top-0 {display:none!important}
+body:has(.reisdevx-home) .reisdevx-home {min-height:min(860px,97svh);isolation:isolate;display:flex;align-items:center;padding-block:clamp(110px,13vw,185px) 115px;background:var(--home-bg);color:var(--home-text)}
 body:has(.reisdevx-home) .reisdevx-home >div.relative.mx-auto {max-width:1260px}
 body:has(.reisdevx-home) .reisdevx-home h1 {font-family:'Inter Tight',Inter,sans-serif;font-size:clamp(3.2rem,7.1vw,7.25rem);font-weight:800;letter-spacing:-.065em;line-height:1.015;max-width:960px;text-wrap:balance;padding:0!important;text-shadow:0 3px 22px #0005}
 body:has(.reisdevx-home) .reisdevx-home h1 span {margin:0!important;padding:0!important}
@@ -53,15 +52,10 @@ body:has(.reisdevx-home) main >section:nth-of-type(6)>div.absolute {display:none
 body:has(.reisdevx-home) main >section:nth-of-type(6) h2 {font-size:clamp(2.8rem,5.6vw,6rem);font-weight:760;letter-spacing:-.06em}
 body:has(.reisdevx-home) main >section:nth-of-type(6) p {color:#c7d2df}
 body:has(.reisdevx-home) main >section:nth-of-type(6) a[href='/contato'] {background:#f7f9fc;color:#101722;border-radius:8px;box-shadow:none!important;font-family:Inter,system-ui,sans-serif;font-size:.86rem;font-weight:600;text-transform:none}
-@media(max-width:767px){body:has(.reisdevx-home) header.fixed {top:8px;left:10px;right:10px;border-radius:10px}body:has(.reisdevx-home) .reisdevx-home {min-height:690px;padding-block:115px 85px;background-position:center,center,62% center}body:has(.reisdevx-home) .reisdevx-home h1 {font-size:clamp(2.8rem,11.3vw,5.6rem);letter-spacing:-.055em;overflow-wrap:anywhere}body:has(.reisdevx-home) main >section:nth-of-type(4) .group {padding-block:32px}body:has(.reisdevx-home) main >section:nth-of-type(6) {min-height:390px}}
+@media(max-width:767px){body:has(.reisdevx-home) header.fixed {top:8px;left:10px;right:10px;border-radius:10px}body:has(.reisdevx-home) .reisdevx-home {min-height:690px;padding-block:115px 85px}body:has(.reisdevx-home) .reisdevx-home h1 {font-size:clamp(2.8rem,11.3vw,5.6rem);letter-spacing:-.055em;overflow-wrap:anywhere}body:has(.reisdevx-home) main >section:nth-of-type(4) .group {padding-block:32px}body:has(.reisdevx-home) main >section:nth-of-type(6) {min-height:390px}}
 @media(prefers-reduced-motion:reduce){body:has(.reisdevx-home) * {animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-/* Light variant of the same photographic composition. */
-.light body:has(.reisdevx-home) .reisdevx-home {
-  background-image:linear-gradient(90deg,rgba(246,248,250,.96),rgba(246,248,250,.86) 44%,rgba(246,248,250,.22)),linear-gradient(0deg,#f6f8fa,transparent 48%),url('/img/hero-tecnologia.webp');
-  background-color:#f6f8fa;
-  color:#101c2b;
-}
+/* Light-mode hero controls. */
 .light body:has(.reisdevx-home) .reisdevx-home h1 {text-shadow:none}
 .light body:has(.reisdevx-home) .reisdevx-home h1 span:nth-child(2) {color:#0067c3!important;-webkit-text-fill-color:#0067c3}
 .light body:has(.reisdevx-home) .reisdevx-home a[href='/contato'],
@@ -74,4 +68,3 @@ body:has(.reisdevx-home) main >section:nth-of-type(6) a[href='/contato'] {backgr
 .light body:has(.reisdevx-home) main >section:nth-of-type(6) p {color:var(--home-muted)}
 body:has(.reisdevx-home) main >section:nth-of-type(6) {color:var(--home-text)}
 .light body:has(.reisdevx-home) main >section:nth-of-type(4) .group>svg {color:#0067c3}
-body:has(.reisdevx-home) .reisdevx-home >canvas {display:none}
