@@ -2,7 +2,6 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/Shell";
 import "../home-redesign.css";
 import { ScrollReveal, StaggerReveal } from "@/components/ScrollReveal";
-import { InteractiveDots } from "@/components/InteractiveDots";
 import { useState, useEffect } from "react";
 import { ArrowRight, ArrowDown, Zap, Shield, Award, HeartHandshake, X } from "lucide-react";
 import barbeariaImg from "@/assets/barbearia.png";
@@ -149,10 +148,6 @@ function Index() {
     <Shell>
       {/* HERO */}
       <section className="reisdevx-home relative flex min-h-[calc(100svh-5rem)] items-center overflow-hidden px-4 py-12 sm:px-6 lg:px-12">
-        <InteractiveDots />
-
-
-        <div className="absolute left-1/2 top-0 bottom-0 w-px bg-border/30" />
         <div className="relative mx-auto max-w-[1400px] w-full">
           <ScrollReveal delay={100}>
             <h1 className="relative z-10 flex max-w-full flex-col break-words px-0 pt-8 font-display text-[clamp(2.25rem,10vw,10rem)] font-black leading-[0.95] sm:pl-4 md:pl-8 md:pr-4 lg:pl-12">
