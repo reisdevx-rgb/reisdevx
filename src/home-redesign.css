@@ -1,4 +1,10 @@
 /* ReisDevX home — visual-only, isolated from all other pages. */
+/* Extend the existing mountain hero underneath the fixed navbar.
+   Shell has 5rem top padding for internal pages; compensate only on home. */
+body:has(.reisdevx-home) .reisdevx-home {
+  margin-top: -5rem;
+}
+
 body:has(.reisdevx-home) { --home-bg:#070e17; --home-line:rgba(215,232,250,.14); }
 body:has(.reisdevx-home) main {background:var(--home-bg);color:#f7f9fc}
 body:has(.reisdevx-home) .font-mono-label {font-family:Inter,system-ui,sans-serif;font-weight:550;font-size:.79rem;letter-spacing:-.015em;text-transform:none}
