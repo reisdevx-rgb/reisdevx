@@ -40,7 +40,7 @@ body:has(.reisdevx-home) main >section:nth-of-type(5) h2 {font-size:clamp(2.7rem
 body:has(.reisdevx-home) main >section:nth-of-type(5) button>div:first-child {border:1px solid var(--home-line);border-radius:12px;background:var(--home-panel);box-shadow:0 20px 50px #0003}
 body:has(.reisdevx-home) main >section:nth-of-type(5) button img {transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 body:has(.reisdevx-home) main >section:nth-of-type(5) button h3 {font-size:1.1rem;font-weight:650;letter-spacing:-.025em}
-body:has(.reisdevx-home) main >section:nth-of-type(6) {min-height:490px;display:flex;align-items:center;background:linear-gradient(0deg,#070e17 0%,#070e1777 75%),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2400&q=85') center 63%/cover no-repeat;border-color:var(--home-line)}
+body:has(.reisdevx-home) main >section:nth-of-type(6) {min-height:490px;display:flex;align-items:center;background-color:#070e17;background-image:linear-gradient(0deg,#070e17 0%,rgba(7,14,23,.22) 75%),url('/img/nova-faixa-montanhas.webp'),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2400&q=85');background-position:center,center 48%,center 63%;background-size:cover;background-repeat:no-repeat;border-color:var(--home-line)}
 body:has(.reisdevx-home) main >section:nth-of-type(6)>div.absolute {display:none}
 body:has(.reisdevx-home) main >section:nth-of-type(6) h2 {font-size:clamp(2.8rem,5.6vw,6rem);font-weight:760;letter-spacing:-.06em}
 body:has(.reisdevx-home) main >section:nth-of-type(6) p {color:#c7d2df}
@@ -61,7 +61,7 @@ body:has(.reisdevx-home) main >section:nth-of-type(6) a[href='/contato'] {backgr
 .light body:has(.reisdevx-home) main >section:nth-of-type(6) a[href='/contato'] {background:#0067c3;color:#fff}
 .light body:has(.reisdevx-home) .reisdevx-home a[href='/portfolio'] {background:#ffffffb3;border-color:#8799ac;color:#101c2b}
 .light body:has(.reisdevx-home) main >section:nth-of-type(6) {
-  background-image:linear-gradient(0deg,#f6f8fa 0%,rgba(246,248,250,.72) 35%,rgba(246,248,250,.62) 68%,rgba(246,248,250,.45) 100%),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2400&q=85');
+  background-image:linear-gradient(0deg,#f6f8fa 0%,rgba(246,248,250,.83) 35%,rgba(246,248,250,.77) 68%,rgba(246,248,250,.55) 100%),url('/img/nova-faixa-montanhas.webp'),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2400&q=85');
   color:var(--home-text);
 }
 .light body:has(.reisdevx-home) main >section:nth-of-type(6) p {color:var(--home-muted)}

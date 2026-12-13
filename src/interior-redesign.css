@@ -154,7 +154,8 @@
 .reisdevx-interior:is([data-page="/sobre"],[data-page="/servicos"],[data-page="/portfolio"]) main > section:last-of-type {
   min-height:340px;display:grid;place-items:center;
   padding-block:clamp(70px,9vw,125px);
-  background-position:center 70%;
+  background-image:linear-gradient(0deg,#070e17 0%,rgba(7,14,23,.26) 85%),url('/img/nova-faixa-montanhas.webp'),var(--rdx-mountains);
+  background-position:center,center 48%,center 70%;background-size:cover;background-repeat:no-repeat;
 }
 .reisdevx-interior:is([data-page="/sobre"],[data-page="/servicos"],[data-page="/portfolio"]) main > section:last-of-type a.bg-\[var\(--primary\)\] {
   background:#f6f8fb;color:#101722;
@@ -257,6 +258,9 @@ html.light {color-scheme:light}
   --border:#c9d5e1;
   color:var(--foreground);
   background-image:linear-gradient(90deg,rgba(246,248,250,.84),rgba(246,248,250,.68) 48%,rgba(246,248,250,.27)),linear-gradient(0deg,#f6f8fa,transparent 35%),var(--rdx-mountains);
+}
+.light .reisdevx-interior:is([data-page="/sobre"],[data-page="/servicos"],[data-page="/portfolio"]) main > section:last-of-type {
+  background-image:linear-gradient(0deg,#f6f8fa 0%,rgba(246,248,250,.83) 35%,rgba(246,248,250,.77) 68%,rgba(246,248,250,.55) 100%),url('/img/nova-faixa-montanhas.webp'),var(--rdx-mountains);
 }
 .light .reisdevx-interior main > section:first-child h1 {text-shadow:none}
 .light .reisdevx-interior[data-page="/sobre"] main > section:first-child .bg-card\/50 {background:rgba(255,255,255,.80)}
