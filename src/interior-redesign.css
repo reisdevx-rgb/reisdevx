@@ -281,3 +281,61 @@ div[data-page] > footer .font-mono-label {
 @media(prefers-reduced-motion:reduce) {
   .reisdevx-interior :is(a,button,.group) {transition:none !important;animation:none !important}
 }
+
+
+/* Shared light-mode treatments for both the homepage and every interior route. */
+html.dark {color-scheme:dark}
+html.light {color-scheme:light}
+.light [data-page] > header.fixed {
+  --background:#f6f8fa;
+  --foreground:#101c2b;
+  --border:#c9d5e1;
+  --primary:#0067c3;
+  --accent:#0067c3;
+  background:rgba(246,248,250,.90) !important;
+  border-color:rgba(51,76,103,.20) !important;
+  color:#101c2b;
+  box-shadow:0 10px 40px rgba(22,43,65,.12);
+}
+.light [data-page] > header.fixed nav a {color:#40566e}
+.light [data-page] > header.fixed nav a:hover {color:#0067c3}
+.light [data-page] > header.fixed button {color:#101c2b}
+.light [data-page] > header.fixed a[href="/contato"].bg-\[var\(--primary\)\] {
+  background:#0067c3 !important;color:white !important;
+}
+[data-page] > header .theme-toggle {border-radius:8px}
+[data-page] > header .theme-toggle:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.light .reisdevx-interior main > section:first-child,
+.light .reisdevx-interior:is([data-page="/sobre"],[data-page="/servicos"],[data-page="/portfolio"]) main > section:last-of-type {
+  --foreground:#101c2b;
+  --muted-foreground:#46596e;
+  --primary:#0067c3;
+  --accent:#0067c3;
+  --card:#fff;
+  --secondary:#e7edf4;
+  --border:#c9d5e1;
+  color:var(--foreground);
+  background-image:linear-gradient(90deg,rgba(246,248,250,.96),rgba(246,248,250,.84) 48%,rgba(246,248,250,.40)),linear-gradient(0deg,#f6f8fa,transparent 65%),var(--rdx-mountains);
+}
+.light .reisdevx-interior main > section:first-child h1 {text-shadow:none}
+.light .reisdevx-interior[data-page="/sobre"] main > section:first-child .bg-card\/50 {background:rgba(255,255,255,.80)}
+.light .reisdevx-interior[data-page="/portfolio"] main > section:first-child button {background:#ffffffd9;color:#101c2b;border-color:#8799ac}
+.light .reisdevx-interior[data-page="/portfolio"] main > section:first-child button.bg-\[var\(--primary\)\],
+.light .reisdevx-interior:is([data-page="/sobre"],[data-page="/servicos"],[data-page="/portfolio"]) main > section:last-of-type a.bg-\[var\(--primary\)\] {
+  background:#0067c3;color:#fff;border-color:#0067c3;
+}
+.light [data-page] > footer .text-foreground\/40 {color:#46596e}
+[data-page] > footer .text-foreground\/40 {color:var(--muted-foreground)}
+/* Keep the original external project previews unchanged: their content is independent. */
+@media(max-width:1023px) {
+  [data-page="/"] > header > div.fixed.right-0 {
+    position:absolute;top:calc(100% + 8px);right:0;
+    height:auto;max-height:calc(100dvh - 100px);
+    border:1px solid var(--border);border-radius:12px;overflow-y:auto;
+  }
+  [data-page="/"] > header > div.fixed.right-0.translate-x-full {visibility:hidden;pointer-events:none}
+  [data-page="/"] > header > div.fixed.inset-0 {top:-14px;left:calc(-1 * clamp(12px,4vw,72px));right:auto;bottom:auto;width:100vw;height:100dvh}
+}
+@media(max-width:767px) {
+  [data-page="/"] > header > div.fixed.inset-0 {top:-8px;left:-10px}
+}
