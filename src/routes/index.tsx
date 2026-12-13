@@ -145,8 +145,10 @@ function subscribeTheme(notify: () => void) {
 function readLightTheme() {
   return document.documentElement.classList.contains("light");
 }
-const darkRingColors = ["#1263d9", "#6d9ad7", "#1c375b"];
-const lightRingColors = ["#0057b8", "#4088ce", "#7295bf"];
+// Previous hero effect is preserved in components/InteractiveDots.tsx and Git history.
+// Only CursorRingField is mounted here.
+const darkRingColors = ["#258aff", "#b5d7ff", "#325a9a"];
+const lightRingColors = ["#0057b8", "#2572bf", "#7295bf"];
 
 function Index() {
   const lightTheme = useSyncExternalStore(subscribeTheme, readLightTheme, () => false);
@@ -161,14 +163,15 @@ function Index() {
     <Shell>
       {/* HERO */}
       <section className="reisdevx-home relative flex min-h-[calc(100svh-5rem)] items-center overflow-hidden px-4 py-12 sm:px-6 lg:px-12">
-        <div className="home-ring-background" aria-hidden="true">
+        <div className="home-ring-background" data-background-effect="cursor-ring-field" aria-hidden="true">
           <CursorRingField
             background="transparent"
             colors={lightTheme ? lightRingColors : darkRingColors}
             density={200}
-            dotSize={200}
+            dotSize={240}
             speed={50}
             cameraDistance={200}
+            ring={{ radius: 12, width: 9, push: 50, turbulence: 65 }}
             style={{ minWidth: 0, minHeight: 0 }}
           />
         </div>
