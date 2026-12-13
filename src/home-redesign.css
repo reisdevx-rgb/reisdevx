@@ -4,8 +4,9 @@ div:has(> main > section.reisdevx-home) {
   padding-top: 0 !important;
 }
 
-body:has(.reisdevx-home) { --home-bg:#070e17; --home-line:rgba(215,232,250,.14); }
-body:has(.reisdevx-home) main {background:var(--home-bg);color:#f7f9fc}
+body:has(.reisdevx-home) { --home-bg:#070e17; --home-line:rgba(215,232,250,.14); --home-text:#f7f9fc; --home-muted:#a5b3c3; --home-panel:#111a25; --home-raised:#0b1420; }
+.light body:has(.reisdevx-home) { --home-bg:#f6f8fa; --home-line:#d5dfe9; --home-text:#101c2b; --home-muted:#46596e; --home-panel:#fff; --home-raised:#eaf0f6; }
+body:has(.reisdevx-home) main {background:var(--home-bg);color:var(--home-text)}
 body:has(.reisdevx-home) .font-mono-label {font-family:Inter,system-ui,sans-serif;font-weight:550;font-size:.79rem;letter-spacing:-.015em;text-transform:none}
 body:has(.reisdevx-home) header.fixed {top:14px;left:clamp(12px,4vw,72px);right:clamp(12px,4vw,72px);border:1px solid rgba(229,238,251,.15)!important;border-radius:13px;background:rgba(11,18,28,.86)!important;box-shadow:0 10px 40px #0005;backdrop-filter:blur(19px);color:#f7f9fc}
 body:has(.reisdevx-home) header.fixed >div:first-child {height:62px;max-width:1440px;padding-inline:clamp(16px,2vw,34px)}
@@ -25,26 +26,26 @@ body:has(.reisdevx-home) .reisdevx-home a[href='/contato'] {background:#f5f7fa;c
 body:has(.reisdevx-home) .reisdevx-home a[href='/portfolio'] {background:#0a14245c;border-color:#ffffff73;color:#fff}
 body:has(.reisdevx-home) .reisdevx-home a:hover {transform:translateY(-2px)}
 body:has(.reisdevx-home) .reisdevx-home .animate-bounce {animation:none;opacity:.7}
-body:has(.reisdevx-home) main >section:nth-of-type(2) {background:#070e17;border:0;padding:22px 4vw 38px}
+body:has(.reisdevx-home) main >section:nth-of-type(2) {background:var(--home-bg);border:0;padding:22px 4vw 38px}
 body:has(.reisdevx-home) main >section:nth-of-type(2) >div {max-width:1260px;border-bottom:1px solid var(--home-line)}
 body:has(.reisdevx-home) main >section:nth-of-type(2) >div >div {min-height:135px;padding:26px 14px;border-color:var(--home-line)!important}
 body:has(.reisdevx-home) main >section:nth-of-type(2) img {height:35px;width:35px;filter:saturate(.8)}
-body:has(.reisdevx-home) main >section:nth-of-type(2) .font-mono-label {color:#b6c2cf;line-height:1.5;max-width:190px;text-align:center}
-body:has(.reisdevx-home) main >section:nth-of-type(3) {background:#070e17;padding-block:clamp(70px,10vw,145px)}
+body:has(.reisdevx-home) main >section:nth-of-type(2) .font-mono-label {color:var(--home-muted);line-height:1.5;max-width:190px;text-align:center}
+body:has(.reisdevx-home) main >section:nth-of-type(3) {background:var(--home-bg);padding-block:clamp(70px,10vw,145px)}
 body:has(.reisdevx-home) main >section:nth-of-type(3)>div {max-width:1260px;gap:clamp(35px,8vw,125px)}
 body:has(.reisdevx-home) main >section:nth-of-type(3) h2 {font-size:clamp(2.6rem,5vw,5.8rem);font-weight:760;letter-spacing:-.058em;line-height:1.05}
-body:has(.reisdevx-home) main >section:nth-of-type(3) p {color:#a5b3c3;font-size:clamp(.98rem,1.3vw,1.08rem);line-height:1.85}
-body:has(.reisdevx-home) main >section:nth-of-type(4) {background:linear-gradient(#0b1420,#070e17);border-color:var(--home-line)}
+body:has(.reisdevx-home) main >section:nth-of-type(3) p {color:var(--home-muted);font-size:clamp(.98rem,1.3vw,1.08rem);line-height:1.85}
+body:has(.reisdevx-home) main >section:nth-of-type(4) {background:linear-gradient(var(--home-raised),var(--home-bg));border-color:var(--home-line)}
 body:has(.reisdevx-home) main >section:nth-of-type(4)>div {max-width:1260px}
 body:has(.reisdevx-home) main >section:nth-of-type(4) .group {padding-block:58px;border-color:var(--home-line)!important;transform:none!important}
 body:has(.reisdevx-home) main >section:nth-of-type(4) .group>div.absolute {display:none}
 body:has(.reisdevx-home) main >section:nth-of-type(4) .group>svg {width:29px;height:29px;color:#179cff;transform:none!important;filter:none!important}
 body:has(.reisdevx-home) main >section:nth-of-type(4) h3 {font-size:1.1rem;font-weight:650;letter-spacing:-.025em}
-body:has(.reisdevx-home) main >section:nth-of-type(4) p {color:#a5b3c3;line-height:1.75}
-body:has(.reisdevx-home) main >section:nth-of-type(5) {background:#070e17;border-color:var(--home-line);padding-block:clamp(75px,10vw,140px)}
+body:has(.reisdevx-home) main >section:nth-of-type(4) p {color:var(--home-muted);line-height:1.75}
+body:has(.reisdevx-home) main >section:nth-of-type(5) {background:var(--home-bg);border-color:var(--home-line);padding-block:clamp(75px,10vw,140px)}
 body:has(.reisdevx-home) main >section:nth-of-type(5)>div {max-width:1260px}
 body:has(.reisdevx-home) main >section:nth-of-type(5) h2 {font-size:clamp(2.7rem,5vw,5.4rem);font-weight:760;letter-spacing:-.06em}
-body:has(.reisdevx-home) main >section:nth-of-type(5) button>div:first-child {border:1px solid var(--home-line);border-radius:12px;background:#111a25;box-shadow:0 20px 50px #0003}
+body:has(.reisdevx-home) main >section:nth-of-type(5) button>div:first-child {border:1px solid var(--home-line);border-radius:12px;background:var(--home-panel);box-shadow:0 20px 50px #0003}
 body:has(.reisdevx-home) main >section:nth-of-type(5) button img {transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 body:has(.reisdevx-home) main >section:nth-of-type(5) button h3 {font-size:1.1rem;font-weight:650;letter-spacing:-.025em}
 body:has(.reisdevx-home) main >section:nth-of-type(6) {min-height:490px;display:flex;align-items:center;background:linear-gradient(0deg,#070e17 0%,#070e1777 75%),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2400&q=85') center 63%/cover no-repeat;border-color:var(--home-line)}
@@ -54,3 +55,22 @@ body:has(.reisdevx-home) main >section:nth-of-type(6) p {color:#c7d2df}
 body:has(.reisdevx-home) main >section:nth-of-type(6) a[href='/contato'] {background:#f7f9fc;color:#101722;border-radius:8px;box-shadow:none!important;font-family:Inter,system-ui,sans-serif;font-size:.86rem;font-weight:600;text-transform:none}
 @media(max-width:767px){body:has(.reisdevx-home) header.fixed {top:8px;left:10px;right:10px;border-radius:10px}body:has(.reisdevx-home) .reisdevx-home {min-height:690px;padding-block:115px 85px;background-position:center,center,62% center}body:has(.reisdevx-home) .reisdevx-home h1 {font-size:clamp(2.8rem,11.3vw,5.6rem);letter-spacing:-.055em;overflow-wrap:anywhere}body:has(.reisdevx-home) main >section:nth-of-type(4) .group {padding-block:32px}body:has(.reisdevx-home) main >section:nth-of-type(6) {min-height:390px}}
 @media(prefers-reduced-motion:reduce){body:has(.reisdevx-home) * {animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Light variant of the same photographic composition. */
+.light body:has(.reisdevx-home) .reisdevx-home {
+  background-image:linear-gradient(90deg,rgba(246,248,250,.96),rgba(246,248,250,.78) 44%,rgba(246,248,250,.18)),linear-gradient(0deg,#f6f8fa,transparent 48%),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2400&q=85');
+  color:#101c2b;
+}
+.light body:has(.reisdevx-home) .reisdevx-home h1 {text-shadow:none}
+.light body:has(.reisdevx-home) .reisdevx-home h1 span:nth-child(2) {color:#0067c3!important;-webkit-text-fill-color:#0067c3}
+.light body:has(.reisdevx-home) .reisdevx-home a[href='/contato'],
+.light body:has(.reisdevx-home) main >section:nth-of-type(6) a[href='/contato'] {background:#0067c3;color:#fff}
+.light body:has(.reisdevx-home) .reisdevx-home a[href='/portfolio'] {background:#ffffffb3;border-color:#8799ac;color:#101c2b}
+.light body:has(.reisdevx-home) main >section:nth-of-type(6) {
+  background-image:linear-gradient(0deg,#f6f8fa 0%,rgba(246,248,250,.86) 75%),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2400&q=85');
+  color:var(--home-text);
+}
+.light body:has(.reisdevx-home) main >section:nth-of-type(6) p {color:var(--home-muted)}
+body:has(.reisdevx-home) main >section:nth-of-type(6) {color:var(--home-text)}
+.light body:has(.reisdevx-home) main >section:nth-of-type(4) .group>svg {color:#0067c3}
+body:has(.reisdevx-home) .reisdevx-home >canvas {display:none}
