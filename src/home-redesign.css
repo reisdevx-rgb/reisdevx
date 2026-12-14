@@ -34,18 +34,18 @@ body:has(.reisdevx-home) main >section:nth-of-type(4) .group>div.absolute {displ
 body:has(.reisdevx-home) main >section:nth-of-type(4) .group>svg {width:29px;height:29px;color:#179cff;transform:none!important;filter:none!important}
 body:has(.reisdevx-home) main >section:nth-of-type(4) h3 {font-size:1.1rem;font-weight:650;letter-spacing:-.025em}
 body:has(.reisdevx-home) main >section:nth-of-type(4) p {color:var(--home-muted);line-height:1.75}
-body:has(.reisdevx-home) main >section:nth-of-type(5) {background:var(--home-bg);border-color:var(--home-line);padding-block:clamp(75px,10vw,140px)}
-body:has(.reisdevx-home) main >section:nth-of-type(5)>div {max-width:1260px}
-body:has(.reisdevx-home) main >section:nth-of-type(5) h2 {font-size:clamp(2.7rem,5vw,5.4rem);font-weight:760;letter-spacing:-.06em}
-body:has(.reisdevx-home) main >section:nth-of-type(5) button>div:first-child {border:1px solid var(--home-line);border-radius:12px;background:var(--home-panel);box-shadow:0 20px 50px #0003}
-body:has(.reisdevx-home) main >section:nth-of-type(5) button img {transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-body:has(.reisdevx-home) main >section:nth-of-type(5) button h3 {font-size:1.1rem;font-weight:650;letter-spacing:-.025em}
-body:has(.reisdevx-home) main >section:nth-of-type(6) {min-height:490px;display:flex;align-items:center;background-color:#070e17;background-image:linear-gradient(0deg,#070e17 0%,rgba(7,14,23,.22) 75%),url('/img/nova-faixa-montanhas.webp'),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2400&q=85');background-position:center,center 48%,center 63%;background-size:cover;background-repeat:no-repeat;border-color:var(--home-line)}
-body:has(.reisdevx-home) main >section:nth-of-type(6)>div.absolute {display:none}
-body:has(.reisdevx-home) main >section:nth-of-type(6) h2 {font-size:clamp(2.8rem,5.6vw,6rem);font-weight:760;letter-spacing:-.06em}
-body:has(.reisdevx-home) main >section:nth-of-type(6) p {color:#c7d2df}
-body:has(.reisdevx-home) main >section:nth-of-type(6) a[href='/contato'] {background:#f7f9fc;color:#101722;border-radius:8px;box-shadow:none!important;font-family:Inter,system-ui,sans-serif;font-size:.86rem;font-weight:600;text-transform:none}
-@media(max-width:767px){body:has(.reisdevx-home) .reisdevx-home {min-height:clamp(510px,92svh,740px);padding-block:112px 80px}body:has(.reisdevx-home) .reisdevx-home h1 {font-size:clamp(1.85rem,9.1vw,4.6rem);letter-spacing:-.055em;overflow-wrap:anywhere}body:has(.reisdevx-home) main >section:nth-of-type(4) .group {padding-block:32px}body:has(.reisdevx-home) main >section:nth-of-type(6) {min-height:390px}}
+body:has(.reisdevx-home) main >section.home-projects {background:var(--home-bg);border-color:var(--home-line);padding-block:clamp(75px,10vw,140px)}
+body:has(.reisdevx-home) main >section.home-projects>div {max-width:1260px}
+body:has(.reisdevx-home) main >section.home-projects h2 {font-size:clamp(2.7rem,5vw,5.4rem);font-weight:760;letter-spacing:-.06em}
+body:has(.reisdevx-home) main >section.home-projects button>div:first-child {border:1px solid var(--home-line);border-radius:12px;background:var(--home-panel);box-shadow:0 20px 50px #0003}
+body:has(.reisdevx-home) main >section.home-projects button img {transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+body:has(.reisdevx-home) main >section.home-projects button h3 {font-size:1.1rem;font-weight:650;letter-spacing:-.025em}
+body:has(.reisdevx-home) main >section.home-cta {min-height:490px;display:flex;align-items:center;background-color:#070e17;background-image:linear-gradient(0deg,#070e17 0%,rgba(7,14,23,.22) 75%),url('/img/nova-faixa-montanhas.webp'),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2400&q=85');background-position:center,center 48%,center 63%;background-size:cover;background-repeat:no-repeat;border-color:var(--home-line)}
+body:has(.reisdevx-home) main >section.home-cta>div.absolute {display:none}
+body:has(.reisdevx-home) main >section.home-cta h2 {font-size:clamp(2.8rem,5.6vw,6rem);font-weight:760;letter-spacing:-.06em}
+body:has(.reisdevx-home) main >section.home-cta p {color:#c7d2df}
+body:has(.reisdevx-home) main >section.home-cta a[href='/contato'] {background:#f7f9fc;color:#101722;border-radius:8px;box-shadow:none!important;font-family:Inter,system-ui,sans-serif;font-size:.86rem;font-weight:600;text-transform:none}
+@media(max-width:767px){body:has(.reisdevx-home) .reisdevx-home {min-height:clamp(510px,92svh,740px);padding-block:112px 80px}body:has(.reisdevx-home) .reisdevx-home h1 {font-size:clamp(1.85rem,9.1vw,4.6rem);letter-spacing:-.055em;overflow-wrap:anywhere}body:has(.reisdevx-home) main >section:nth-of-type(4) .group {padding-block:32px}body:has(.reisdevx-home) main >section.home-cta {min-height:390px}}
 @media(prefers-reduced-motion:reduce){body:has(.reisdevx-home) * {animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 /* Light-mode hero controls and the same mountain photograph. */
@@ -58,14 +58,14 @@ body:has(.reisdevx-home) main >section:nth-of-type(6) a[href='/contato'] {backgr
 .light body:has(.reisdevx-home) .reisdevx-home h1 {text-shadow:none}
 .light body:has(.reisdevx-home) .reisdevx-home h1 span:nth-child(2) {color:#0067c3!important;-webkit-text-fill-color:#0067c3}
 .light body:has(.reisdevx-home) .reisdevx-home a[href='/contato'],
-.light body:has(.reisdevx-home) main >section:nth-of-type(6) a[href='/contato'] {background:#0067c3;color:#fff}
+.light body:has(.reisdevx-home) main >section.home-cta a[href='/contato'] {background:#0067c3;color:#fff}
 .light body:has(.reisdevx-home) .reisdevx-home a[href='/portfolio'] {background:#ffffffb3;border-color:#8799ac;color:#101c2b}
-.light body:has(.reisdevx-home) main >section:nth-of-type(6) {
+.light body:has(.reisdevx-home) main >section.home-cta {
   background-image:linear-gradient(0deg,#f6f8fa 0%,rgba(246,248,250,.83) 35%,rgba(246,248,250,.77) 68%,rgba(246,248,250,.55) 100%),url('/img/nova-faixa-montanhas.webp'),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2400&q=85');
   color:var(--home-text);
 }
-.light body:has(.reisdevx-home) main >section:nth-of-type(6) p {color:var(--home-muted)}
-body:has(.reisdevx-home) main >section:nth-of-type(6) {color:var(--home-text)}
+.light body:has(.reisdevx-home) main >section.home-cta p {color:var(--home-muted)}
+body:has(.reisdevx-home) main >section.home-cta {color:var(--home-text)}
 .light body:has(.reisdevx-home) main >section:nth-of-type(4) .group>svg {color:#0067c3}
 
 /* Interactive hero background: never intercept links or navigation. */
@@ -73,3 +73,8 @@ body:has(.reisdevx-home) main >section:nth-of-type(6) {color:var(--home-text)}
 .reisdevx-home > div.relative.mx-auto,.reisdevx-home > div.absolute.bottom-8 {z-index:1}
 .light .reisdevx-home > .home-ring-background {opacity:.9}
 @media(prefers-reduced-motion:reduce){.reisdevx-home > .home-ring-background {display:none}}
+
+/* Sticky sections need a non-scrolling ancestor. Clip only the horizontal axis. */
+@supports (overflow: clip) {
+  div[data-page="/"], div[data-page="/"] > main { overflow-x: clip; overflow-y: visible; }
+}

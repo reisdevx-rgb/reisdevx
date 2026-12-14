@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/Shell";
 import "../home-redesign.css";
+import { DevelopmentProcess } from "@/components/DevelopmentProcess";
 import CursorRingField from "@/components/CursorRingField";
 import { ScrollReveal, StaggerReveal } from "@/components/ScrollReveal";
 import { useState, useEffect, useSyncExternalStore } from "react";
@@ -272,8 +273,11 @@ function Index() {
         </div>
       </section>
 
+      {/* PROCESSO DE DESENVOLVIMENTO */}
+      <DevelopmentProcess />
+
       {/* PROJETOS */}
-      <section className="border-t border-border px-4 py-20 sm:px-6 md:py-28 lg:px-12 lg:py-32">
+      <section className="home-projects border-t border-border px-4 py-20 sm:px-6 md:py-28 lg:px-12 lg:py-32">
         <div className="mx-auto max-w-[1400px]">
           <ScrollReveal>
              <div className="mb-12 grid gap-6 sm:mb-16 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
@@ -310,7 +314,7 @@ function Index() {
 
 
       {/* CTA */}
-      <section className="relative overflow-hidden border-t border-border bg-card px-4 py-20 text-foreground sm:px-6 md:py-28 lg:px-12 lg:py-32">
+      <section className="home-cta relative overflow-hidden border-t border-border bg-card px-4 py-20 text-foreground sm:px-6 md:py-28 lg:px-12 lg:py-32">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[var(--primary)]/10 blur-[120px] rounded-full pointer-events-none" />
         <div className="mx-auto max-w-[1400px] text-center relative z-10">
           <ScrollReveal>
