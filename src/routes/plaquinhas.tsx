@@ -48,13 +48,6 @@ function GoogleMark() {
 
 function Plaque({ dark = false }: { dark?: boolean }) {
   return <div className={"nfc-object"+(dark?" nfc-object-dark":"")} aria-hidden="true">
-    <svg className="nfc-foot" viewBox="0 0 125 38" preserveAspectRatio="none" aria-hidden="true">
-      <polygon points="25,33 124,33 99,7 1,7" fill="rgba(193,218,237,.19)" stroke="rgba(190,213,232,.92)" strokeWidth=".7" strokeLinejoin="round"/>
-      <polygon points="1,7 25,33 25,35 1,9" fill="rgba(162,184,202,.46)" stroke="rgba(212,229,242,.75)" strokeWidth=".4"/>
-      <polygon points="25,33 124,33 124,35 25,35" fill="rgba(171,194,213,.54)" stroke="rgba(230,243,253,.88)" strokeWidth=".5"/>
-      <path d="M3 8.2 L25.5 32 L122 32 M4 9 L98 9" fill="none" stroke="rgba(255,255,255,.72)" strokeWidth=".55" strokeLinejoin="round"/>
-      <path d="M25.5 35 L123 35" stroke="rgba(60,83,105,.55)" strokeWidth=".5"/>
-    </svg>
     <div className="nfc-acrylic">
       <div className="nfc-print">
         <div className="nfc-google"><GoogleMark/></div>

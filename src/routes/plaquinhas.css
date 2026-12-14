@@ -24,7 +24,6 @@
 .nfc-art-caption{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:.62rem;letter-spacing:.05em;color:var(--nf-muted)}
 .nfc-object{position:relative;aspect-ratio:2/3;transform-style:preserve-3d;container-type:inline-size;--print-bg:#f4f0e5;--print-fg:#090909;--print-wave:#1605bf;filter:drop-shadow(9px 24px 22px #0004)}
 .nfc-object-dark{--print-bg:#050505;--print-fg:#fff;--print-wave:#11124c}
-.nfc-foot{position:absolute;display:block;left:-25%;bottom:-2.6%;width:125%;height:24%;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 1px #0003)}
 .nfc-acrylic{position:absolute;inset:0;border:2px solid #cbddebcc;border-radius:4px;padding:2.6%;background:linear-gradient(125deg,#ffffff59,#bed7ee16 22%,#ffffff15 65%,#ffffff45);box-shadow:inset 0 0 0 1px #fff7,3px 2px 0 #9fb6c9a0;transform:rotateX(-6deg);transform-origin:bottom}
 .nfc-acrylic::after{content:"";position:absolute;inset:2px;pointer-events:none;background:linear-gradient(120deg,#fff4,transparent 22%,transparent 75%,#fff2);border-radius:3px}
 .nfc-print{position:relative;overflow:hidden;height:100%;display:block;background:var(--print-bg);color:var(--print-fg);padding:0;font-family:Arial,Helvetica,sans-serif;isolation:isolate}
