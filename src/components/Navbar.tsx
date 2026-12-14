@@ -8,6 +8,7 @@ const links = [
   { to: "/", label: "INÍCIO" },
   { to: "/sobre", label: "SOBRE" },
   { to: "/servicos", label: "SERVIÇOS" },
+  { to: "/plaquinhas", label: "PLAQUINHAS NFC" },
   { to: "/portfolio", label: "PORTFÓLIO" },
   { to: "/blog", label: "BLOG" },
   { to: "/contato", label: "CONTATO" },
@@ -24,7 +25,7 @@ export function Navbar() {
 
   useEffect(() => { setOpen(false); }, [pathname]);
   useEffect(() => {
-    const media = window.matchMedia("(min-width: 1024px)");
+    const media = window.matchMedia("(min-width: 1200px)");
     const onResize = () => { if (media.matches) setOpen(false); };
     media.addEventListener("change", onResize);
     return () => media.removeEventListener("change", onResize);

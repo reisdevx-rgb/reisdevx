@@ -39,7 +39,7 @@
 .rdx-navbar .theme-toggle:hover,.rdx-nav-menu-toggle:hover {background:var(--nav-hover);border-color:var(--nav-accent)}
 .rdx-navbar :is(a,button):focus-visible {outline:2px solid var(--nav-accent);outline-offset:3px}
 .rdx-nav-menu-toggle,.rdx-nav-panel,.rdx-nav-backdrop {display:none}
-@media(max-width:1023px) {
+@media(max-width:1199px) {
   .rdx-nav-desktop,.rdx-nav-desktop-cta {display:none}
   .rdx-nav-menu-toggle {display:flex}
   .rdx-nav-actions {gap:8px}

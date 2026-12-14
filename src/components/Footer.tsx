@@ -17,6 +17,7 @@ export function Footer() {
           <ul className="space-y-2 text-sm text-foreground/80">
             <li><Link to="/sobre" className="hover:text-[var(--accent)] transition-colors">Sobre</Link></li>
             <li><Link to="/servicos" className="hover:text-[var(--accent)] transition-colors">Serviços</Link></li>
+            <li><Link to="/plaquinhas" className="hover:text-[var(--accent)] transition-colors">Plaquinhas NFC</Link></li>
             <li><Link to="/portfolio" className="hover:text-[var(--accent)] transition-colors">Portfólio</Link></li>
             <li><Link to="/contato" className="hover:text-[var(--accent)] transition-colors">Contato</Link></li>
           </ul>
