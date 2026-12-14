@@ -16,7 +16,7 @@ export const Route = createFileRoute("/plaquinhas")({
   }),
 });
 
-const whatsapp = (model = "") => "https://wa.me/5573988317569?text=" + encodeURIComponent("Olá, ReisDevX! Gostaria de um orçamento para uma plaquinha de acrílico com NFC e QR Code." + (model ? " Modelo: " + model + "." : ""));
+const whatsapp = (model = "") => "https://wa.me/5573988317569?text=" + encodeURIComponent("Olá, ReisDevX! Gostaria de comprar uma plaquinha de acrílico com NFC e QR Code." + (model ? " Modelo: " + model + "." : ""));
 const chapters = [
   { label: "01 / O PRODUTO", title: "Um pequeno detalhe. Uma grande conexão.", text: "Uma plaquinha de acrílico de balcão, com uma arte que convida seu cliente a avaliar a experiência no Google." },
   { label: "02 / APROXIMAÇÃO", title: "Aproxime. Acesse.", text: "Com a tag NFC programada e um celular compatível, a aproximação pode abrir o link de avaliação. Não é preciso instalar um aplicativo específico." },
@@ -48,7 +48,13 @@ function GoogleMark() {
 
 function Plaque({ dark = false }: { dark?: boolean }) {
   return <div className={"nfc-object"+(dark?" nfc-object-dark":"")} aria-hidden="true">
-    <div className="nfc-foot"/>
+    <svg className="nfc-foot" viewBox="0 0 125 38" preserveAspectRatio="none" aria-hidden="true">
+      <polygon points="25,33 124,33 99,7 1,7" fill="rgba(193,218,237,.19)" stroke="rgba(190,213,232,.92)" strokeWidth=".7" strokeLinejoin="round"/>
+      <polygon points="1,7 25,33 25,35 1,9" fill="rgba(162,184,202,.46)" stroke="rgba(212,229,242,.75)" strokeWidth=".4"/>
+      <polygon points="25,33 124,33 124,35 25,35" fill="rgba(171,194,213,.54)" stroke="rgba(230,243,253,.88)" strokeWidth=".5"/>
+      <path d="M3 8.2 L25.5 32 L122 32 M4 9 L98 9" fill="none" stroke="rgba(255,255,255,.72)" strokeWidth=".55" strokeLinejoin="round"/>
+      <path d="M25.5 35 L123 35" stroke="rgba(60,83,105,.55)" strokeWidth=".5"/>
+    </svg>
     <div className="nfc-acrylic">
       <div className="nfc-print">
         <div className="nfc-google"><GoogleMark/></div>
@@ -111,14 +117,14 @@ function ScrollProduct() {
 function Plaquinhas() {
   return <Shell><div className="nfc-page">
     <section className="nfc-hero"><div className="nfc-container nfc-hero-grid">
-      <div className="nfc-hero-copy"><span className="nfc-kicker">REISDEVX / PRODUTOS DIGITAIS</span><h1>Conecte clientes.<br/><em>Em um toque.</em></h1><p>Plaquinhas de acrílico com tecnologia NFC e QR Code para facilitar avaliações no Google e aproximar seu negócio dos clientes.</p><div className="nfc-actions"><a className="nfc-btn" href={whatsapp()} target="_blank" rel="noopener noreferrer">Solicitar orçamento <ArrowRight size={17}/></a><a className="nfc-btn nfc-secondary" href="#modelos">Conhecer modelos <ArrowDown size={16}/></a></div><div className="nfc-hero-details"><span><Check size={15}/> NFC + QR Code</span><span><Check size={15}/> Link personalizado</span></div></div>
+      <div className="nfc-hero-copy"><span className="nfc-kicker">REISDEVX / PRODUTOS DIGITAIS</span><h1>Conecte clientes.<br/><em>Em um toque.</em></h1><p>Plaquinhas de acrílico com tecnologia NFC e QR Code para facilitar avaliações no Google e aproximar seu negócio dos clientes.</p><div className="nfc-actions"><a className="nfc-btn" href={whatsapp()} target="_blank" rel="noopener noreferrer">Comprar agora <ArrowRight size={17}/></a><a className="nfc-btn nfc-secondary" href="#modelos">Conhecer modelos <ArrowDown size={16}/></a></div><div className="nfc-hero-details"><span><Check size={15}/> NFC + QR Code</span><span><Check size={15}/> Link personalizado</span></div></div>
       <div className="nfc-hero-art" role="img" aria-label="Representações ilustrativas de duas plaquinhas de acrílico para avaliações Google, nas cores clara e escura"><div className="nfc-hero-back"><Plaque dark/></div><div className="nfc-hero-front"><Plaque/></div><span className="nfc-art-caption">MODELOS ILUSTRATIVOS · QR CODE DEMONSTRATIVO</span></div>
     </div></section>
     <section className="nfc-strip"><div className="nfc-container">{[{icon:Nfc,t:"Acesso por aproximação"},{icon:QrCode,t:"Leitura pela câmera"},{icon:Palette,t:"Personalização"},{icon:Store,t:"Ideal para balcões"}].map(x=><div key={x.t}><x.icon size={25} strokeWidth={1.5}/><span>{x.t}</span></div>)}</div></section>
     <ScrollProduct/>
-    <section id="modelos" className="nfc-models nfc-section"><div className="nfc-container"><span className="nfc-kicker">COLEÇÃO</span><h2>Dois estilos.<br/><em>A mesma tecnologia.</em></h2><div className="nfc-model-grid">{[{dark:false,name:"Modelo Claro",desc:"Fundo off-white e azul vibrante. Um visual leve para ambientes contemporâneos."},{dark:true,name:"Modelo Escuro",desc:"Preto e azul-marinho. Uma apresentação discreta e sofisticada."}].map(m=><article key={m.name} className="nfc-model"><div className="nfc-model-art"><Plaque dark={m.dark}/></div><div className="nfc-model-copy"><h3>{m.name}</h3><p>{m.desc}</p><a href={whatsapp(m.name)} target="_blank" rel="noopener noreferrer" className="nfc-text-link">Solicitar orçamento <ArrowRight size={16}/></a></div></article>)}</div><p className="nfc-note">Representações ilustrativas. Os QR Codes exibidos são fictícios; a unidade comercializada recebe o link escolhido pelo cliente. Modelo de referência: 10 × 15 cm.</p></div></section>
+    <section id="modelos" className="nfc-models nfc-section"><div className="nfc-container"><span className="nfc-kicker">COLEÇÃO</span><h2>Dois estilos.<br/><em>A mesma tecnologia.</em></h2><div className="nfc-model-grid">{[{dark:false,name:"Modelo Claro",desc:"Fundo off-white e azul vibrante. Um visual leve para ambientes contemporâneos."},{dark:true,name:"Modelo Escuro",desc:"Preto e azul-marinho. Uma apresentação discreta e sofisticada."}].map(m=><article key={m.name} className="nfc-model"><div className="nfc-model-art"><Plaque dark={m.dark}/></div><div className="nfc-model-copy"><h3>{m.name}</h3><p>{m.desc}</p><a href={whatsapp(m.name)} target="_blank" rel="noopener noreferrer" className="nfc-btn nfc-buy">Comprar agora <ArrowRight size={16}/></a></div></article>)}</div><p className="nfc-note">Representações ilustrativas. Os QR Codes exibidos são fictícios; a unidade comercializada recebe o link escolhido pelo cliente. Modelo de referência: 10 × 15 cm.</p></div></section>
     <section className="nfc-section nfc-use"><div className="nfc-container"><span className="nfc-kicker">MAIS POSSIBILIDADES</span><h2>Um acesso direto<br/><em>ao seu negócio.</em></h2><div className="nfc-use-grid">{[{icon:Star,t:"Avaliações no Google",d:"Facilite o acesso ao perfil da empresa e incentive avaliações autênticas."},{icon:Globe2,t:"Sites e catálogos",d:"Leve o cliente ao seu site, cardápio digital ou catálogo de serviços."},{icon:MessageCircle,t:"Contato direto",d:"Direcione a um canal de atendimento ou página de contato."}].map(x=><article key={x.t}><x.icon size={28} strokeWidth={1.5}/><h3>{x.t}</h3><p>{x.d}</p></article>)}</div></div></section>
     <section className="nfc-section"><div className="nfc-container nfc-faq"><div><span className="nfc-kicker">DÚVIDAS FREQUENTES</span><h2>Informações <em>úteis.</em></h2></div><div>{questions.map(([q,a])=><details key={q}><summary>{q}<Plus size={18}/></summary><p>{a}</p></details>)}</div></div></section>
-    <section className="nfc-final"><div className="nfc-container"><span className="nfc-kicker">VAMOS CONECTAR?</span><h2>Uma pequena placa.<br/><em>Novas possibilidades.</em></h2><p>Fale com a ReisDevX e solicite a sua plaquinha personalizada.</p><a className="nfc-btn" href={whatsapp()} target="_blank" rel="noopener noreferrer">Solicitar orçamento <ArrowRight size={17}/></a></div></section>
+    <section className="nfc-final"><div className="nfc-container"><span className="nfc-kicker">VAMOS CONECTAR?</span><h2>Uma pequena placa.<br/><em>Novas possibilidades.</em></h2><p>Fale com a ReisDevX e solicite a sua plaquinha personalizada.</p><a className="nfc-btn" href={whatsapp()} target="_blank" rel="noopener noreferrer">Comprar agora <ArrowRight size={17}/></a></div></section>
   </div></Shell>;
 }
