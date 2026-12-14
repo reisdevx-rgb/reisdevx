@@ -27,6 +27,10 @@ export const Route = createFileRoute("/blog/$slug")({
         { property: "og:type", content: "article" },
         { property: "article:published_time", content: post.date },
         { property: "article:section", content: post.category },
+        { property: "og:image", content: "https://reisdevx.com.br/apple-touch-icon.png" },
+        { property: "og:image:alt", content: "Logotipo ReisDevX" },
+        { name: "twitter:card", content: "summary" },
+        { name: "twitter:image", content: "https://reisdevx.com.br/apple-touch-icon.png" },
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: post.description },
       ],
@@ -46,7 +50,7 @@ export const Route = createFileRoute("/blog/$slug")({
             publisher: {
               "@type": "Organization",
               name: "ReisDevX",
-              logo: { "@type": "ImageObject", url: "https://reisdevx.com.br/favicon.png" },
+              logo: { "@type": "ImageObject", url: "https://reisdevx.com.br/apple-touch-icon.png" },
             },
             mainEntityOfPage: { "@type": "WebPage", "@id": url },
             articleSection: post.category,
@@ -141,9 +145,9 @@ function BlogPost() {
           <ScrollReveal>
             <div className="mt-20 p-8 md:p-10 border border-[var(--accent)]/40 rounded-sm bg-gradient-to-br from-[var(--accent)]/5 to-transparent">
               <span className="font-mono-label text-xs text-[var(--accent)]">/ VAMOS CONVERSAR</span>
-              <h3 className="mt-3 font-display text-2xl md:text-3xl font-bold tracking-tight">
+              <h2 className="mt-3 font-display text-2xl md:text-3xl font-bold tracking-tight">
                 Pronto para tirar seu projeto do papel?
-              </h3>
+              </h2>
               <p className="mt-3 text-foreground/70">
                 A ReisDevX transforma ideias em produtos digitais que geram autoridade e vendas.
               </p>

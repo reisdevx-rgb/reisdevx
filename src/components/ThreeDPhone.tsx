@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, Suspense } from 'react';
 import { Canvas, useFrame, useLoader, useThree, type ThreeEvent } from '@react-three/fiber';
 import { Environment } from '@react-three/drei';
 import * as THREE from 'three';
-import phoneScreenUrl from '@/assets/reisdevx-instagram-4k.svg';
+import phoneScreenUrl from '@/assets/reisdevx-instagram-optimized.svg';
 
 function roundedShape(w: number, h: number, r: number) {
   const x = w / 2, y = h / 2;

@@ -87,6 +87,7 @@ function Servicos() {
           </ScrollReveal>
           <ScrollReveal delay={150}>
             <p className="text-lg text-muted-foreground">Desenvolvemos sites institucionais, lojas virtuais, landing pages e sistemas web sob medida. A ReisDevX atua em Itanhém, Bahia, com atendimento remoto em todo o Brasil.</p>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm"><Link to="/blog/$slug" params={{slug:"quanto-custa-um-site-profissional"}} className="underline underline-offset-4 text-[var(--accent)]">Guia de preços de sites</Link><Link to="/blog/$slug" params={{slug:"como-contratar-desenvolvedor-de-sites"}} className="underline underline-offset-4 text-[var(--accent)]">Como contratar um desenvolvedor</Link></div>
           </ScrollReveal>
         </div>
       </section>

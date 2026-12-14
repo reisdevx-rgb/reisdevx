@@ -156,6 +156,13 @@ export const posts: Post[] = [
         "paragraphs": [
           "Verifique o portfólio, propriedade do domínio, regras de pagamento, prazo, revisões e condições de suporte. Peça uma descrição de como será feito o SEO técnico e lembre-se: criação de site não inclui garantia de primeira posição no Google. A ReisDevX atende remotamente a partir de Itanhém, Bahia, e pode preparar um orçamento para a sua necessidade."
         ]
+      },
+      {
+        "heading": "Como comparar dois orçamentos na prática",
+        "paragraphs": [
+          "Imagine dois projetos com o mesmo visual: um apresenta cinco páginas e um botão de contato; o outro permite que funcionários editem produtos, recebe pagamentos e controla pedidos. O segundo exige regras de negócio, integração com serviços, testes e manutenção. Solicite uma proposta que separe o que está incluído, o que é opcional e o que será cobrado depois.",
+          "Antes de decidir, pergunte quem será titular do domínio, quais arquivos serão entregues, como funcionam as revisões e se existe cobrança de manutenção. Se você já tem um site, inclua a migração de URLs e o cuidado com páginas que já recebem visitas."
+        ]
       }
     ]
   },
@@ -200,6 +207,13 @@ export const posts: Post[] = [
         "heading": "Como contratar a ReisDevX",
         "paragraphs": [
           "Conheça os serviços e os exemplos do portfólio, envie um briefing pelo formulário de contato e confirme a proposta antes de iniciar. O atendimento remoto permite organizar o projeto, aprovar o design e acompanhar o desenvolvimento sem precisar se deslocar. A posição no Google depende de fatores externos e não pode ser garantida."
+        ]
+      },
+      {
+        "heading": "O que avaliar em um site para o público local",
+        "paragraphs": [
+          "Teste a página em um celular com conexão móvel e confira se o telefone, as formas de contato e os serviços aparecem sem depender de uma animação. Um visitante que pesquisa um serviço perto de casa precisa conseguir entender rapidamente o que a empresa oferece e como iniciar uma conversa.",
+          "Se a empresa atende por agendamento, informe as condições reais. Se vende produtos por encomenda, explique como solicitar disponibilidade e entrega. Uma página local útil nasce dessas necessidades, não de uma lista de bairros ou cidades repetidas."
         ]
       }
     ],
@@ -251,6 +265,13 @@ export const posts: Post[] = [
         "paragraphs": [
           "Peça uma lista de custos obrigatórios e opcionais, verifique o que acontece quando um limite é excedido e evite ativar cobrança automática sem entender as condições. Solicite orçamento para o projeto completo, incluindo o que precisará pagar depois da publicação."
         ]
+      },
+      {
+        "heading": "Checklist para avaliar os custos recorrentes",
+        "paragraphs": [
+          "Liste a data de renovação do domínio, a hospedagem, os limites de armazenamento e tráfego e as integrações realmente necessárias. Registre quem controla cada conta e como cancelar ou migrar. Isso ajuda a evitar perder acesso ao próprio site quando um contrato termina.",
+          "Separe também o custo de atualizar informações, corrigir problemas e criar novos conteúdos. Um site sem mensalidade de manutenção contratada pode continuar funcionando, mas ainda precisa de acompanhamento e eventuais correções."
+        ]
       }
     ]
   },
@@ -296,6 +317,13 @@ export const posts: Post[] = [
         "paragraphs": [
           "É possível organizar briefing, aprovações e entrega pela internet. A ReisDevX, em Itanhém, Bahia, atende remotamente empresas de diferentes regiões. Antes de contratar, envie seus objetivos e confirme as condições específicas do seu projeto."
         ]
+      },
+      {
+        "heading": "Antes de aprovar a entrega",
+        "paragraphs": [
+          "Combine critérios de aceite: navegação em celular e computador, links e botões, envio de contato, páginas de erro, conteúdo revisado e acesso à hospedagem conforme o contrato. Peça demonstração de funções que serão usadas diariamente, como atualizar um catálogo ou consultar pedidos.",
+          "Mantenha um canal de aprovação e registre mudanças de escopo. Um pedido novo durante o desenvolvimento pode afetar o prazo e o valor; documentar a mudança protege tanto a empresa contratante quanto o desenvolvedor."
+        ]
       }
     ]
   },
@@ -340,6 +368,13 @@ export const posts: Post[] = [
         "heading": "Acompanhe os resultados sem anúncios",
         "paragraphs": [
           "O Search Console permite acompanhar impressões e cliques orgânicos do Google após verificar a propriedade. Observe também os contatos recebidos e pergunte como o cliente encontrou a empresa. A partir disso, melhore as páginas que respondem às pesquisas relevantes. A ReisDevX pode ajudar a estruturar esse site para o seu negócio."
+        ]
+      },
+      {
+        "heading": "Um roteiro de quatro semanas",
+        "paragraphs": [
+          "Na primeira semana, revise nome, serviços, contatos e informações do site. Na segunda, organize imagens próprias e publique um guia que responda a uma pergunta frequente. Na terceira, conecte site e redes sociais com links que levem diretamente ao conteúdo procurado. Na quarta, observe as consultas e contatos recebidos e escolha uma melhoria.",
+          "Não confunda impressões com vendas: uma pesquisa pode exibir sua página sem gerar clique. Compare períodos equivalentes e observe se os contatos recebidos têm relação com os serviços oferecidos."
         ]
       }
     ],
@@ -395,6 +430,13 @@ export const posts: Post[] = [
         "paragraphs": [
           "Observe o número de avaliações autênticas ao longo do tempo e a frequência com que os clientes usam o link, se houver métricas legítimas disponíveis. Uma placa facilita o acesso, mas não garante quantidade de avaliações nem posição no Google. Conheça os modelos de plaquinhas da ReisDevX."
         ]
+      },
+      {
+        "heading": "Como preparar o display para o atendimento",
+        "paragraphs": [
+          "Confira o link em um celular antes de colocar a placa no balcão. Escolha um local visível, sem bloquear passagem ou exigir que o cliente faça uma avaliação para concluir a compra. Treine a equipe para explicar a aproximação e oferecer o QR Code como alternativa.",
+          "Não use um formulário que encaminhe apenas clientes satisfeitos ao Google. Todos devem poder compartilhar experiências genuínas."
+        ]
       }
     ],
     "sources": [
@@ -448,6 +490,13 @@ export const posts: Post[] = [
         "heading": "Modelos da ReisDevX",
         "paragraphs": [
           "A ReisDevX apresenta modelos claro e escuro, de referência 10 × 15 cm, para personalização do acesso escolhido pelo cliente. Consulte disponibilidade, preço e prazo pelo WhatsApp. As plaquinhas facilitam o acesso, mas as avaliações devem ser voluntárias e autênticas."
+        ]
+      },
+      {
+        "heading": "Cuidados na configuração e na entrega",
+        "paragraphs": [
+          "Solicite o endereço exato que deseja abrir e confira se ele pertence ao perfil correto. Teste o NFC e o QR Code na unidade física antes de utilizar. Se houver um redirecionamento intermediário, mantenha o controle do endereço para evitar links que deixem de funcionar.",
+          "A placa deve apresentar instruções legíveis, tamanho adequado ao balcão e uma alternativa para clientes que não utilizam NFC. Não é necessário instalar aplicativos específicos na maioria dos aparelhos com leitura nativa, mas a experiência pode variar."
         ]
       }
     ]

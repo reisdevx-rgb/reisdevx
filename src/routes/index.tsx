@@ -245,7 +245,8 @@ function Index() {
           <ScrollReveal>
             <div className="font-mono-label text-[var(--accent)] mb-6">Pronto para começar?</div>
             <h2 className="font-display text-4xl font-black sm:text-5xl md:text-7xl">Vamos construir <span className="text-[var(--primary)]">juntos.</span></h2>
-            <p className="text-muted-foreground mt-6 max-w-2xl mx-auto text-lg">Transforme sua visão em realidade digital. Nossa equipe está pronta para criar algo extraordinário.</p>
+            <p className="text-muted-foreground mt-6 max-w-2xl mx-auto text-lg">Transforme sua visão em realidade digital. Conheça nossos serviços ou consulte os guias para planejar seu investimento.</p>
+            <div className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm"><Link to="/servicos" className="underline underline-offset-4 hover:text-[var(--accent)]">Serviços de desenvolvimento web</Link><Link to="/blog/$slug" params={{slug:"quanto-custa-um-site-profissional"}} className="underline underline-offset-4 hover:text-[var(--accent)]">Quanto custa um site profissional?</Link><Link to="/blog/$slug" params={{slug:"criacao-de-sites-em-itanhem-bahia"}} className="underline underline-offset-4 hover:text-[var(--accent)]">Criação de sites em Itanhém</Link></div>
             <Link to="/contato" className="mt-10 inline-flex w-full max-w-sm items-center justify-center gap-3 rounded-sm bg-[var(--primary)] px-6 py-4 font-mono-label text-white transition-all hover:shadow-[0_0_25px_rgba(0,102,255,0.5)] sm:w-auto sm:px-8">
               ORÇAMENTO
             </Link>
