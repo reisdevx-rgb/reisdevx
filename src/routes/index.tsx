@@ -20,14 +20,13 @@ const OG_IMAGE = "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/c94d2506-0
 export const Route = createFileRoute("/")({
   component: Index,
   head: () => {
-    const title = "ReisDevX | Criação de Sites Profissionais e Soluções Digitais";
-    const description = "A ReisDevX desenvolve sites profissionais, landing pages e sistemas web rápidos, modernos e otimizados para o Google. Solicite um orçamento.";
+    const title = "Criação de Sites em Itanhém - BA | ReisDevX";
+    const description = "Criação de sites profissionais, landing pages, lojas virtuais e sistemas web em Itanhém, Bahia. Atendimento remoto para empresas de todo o Brasil.";
     const url = "https://reisdevx.com.br/";
     return {
       meta: [
         { title },
         { name: "description", content: description },
-        { name: "keywords", content: "criação de sites, desenvolvimento web, criação de sites profissionais, landing pages, sistemas web, loja virtual, criação de sites para empresas, ReisDevX" },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:url", content: url },
@@ -38,81 +37,6 @@ export const Route = createFileRoute("/")({
         { name: "twitter:image", content: OG_IMAGE },
       ],
       links: [{ rel: "canonical", href: url }],
-      scripts: [
-        {
-          type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "LocalBusiness",
-            "@id": "https://reisdevx.com.br/#localbusiness",
-            name: "ReisDevX",
-            description,
-            url,
-            image: OG_IMAGE,
-            logo: OG_IMAGE,
-            telephone: "+55 73 98831-7569",
-            priceRange: "$$",
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: "Itanhém",
-              addressRegion: "BA",
-              addressCountry: "BR",
-            },
-            areaServed: { "@type": "Country", name: "Brasil" },
-            openingHoursSpecification: [
-              {
-                "@type": "OpeningHoursSpecification",
-                dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                opens: "09:00",
-                closes: "18:00",
-              },
-            ],
-            contactPoint: [
-              {
-                "@type": "ContactPoint",
-                telephone: "+55 73 98831-7569",
-                contactType: "customer support",
-                areaServed: "BR",
-                availableLanguage: ["Portuguese"],
-              },
-            ],
-            sameAs: ["https://instagram.com/reisdevx"],
-          }),
-        },
-        {
-          type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: [
-              {
-                "@type": "Question",
-                name: "Qual o prazo médio de entrega de um site?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Sites institucionais entre 3 e 6 semanas. E-commerce entre 6 e 10 semanas. Projetos SaaS variam de 3 a 6 meses conforme escopo.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Vocês oferecem suporte após a entrega?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Sim. Todos os projetos incluem 30 dias de suporte gratuito e planos mensais de manutenção contínua.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Os sites são otimizados para o Google?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Sim. Cada projeto segue as melhores práticas de SEO técnico, performance (Core Web Vitals) e acessibilidade recomendadas pelo Google.",
-                },
-              },
-            ],
-          }),
-        },
-      ],
     };
   },
 });
@@ -127,9 +51,9 @@ const stats: { n?: string; icon?: string; l: string }[] = [
 
 
 const pillars = [
-  { icon: Zap, t: "Performance A+", d: "Sites rápidos, responsivos e desenvolvidos para oferecer uma navegação fluida." },
+  { icon: Zap, t: "Foco em Performance", d: "Sites rápidos, responsivos e desenvolvidos para oferecer uma navegação fluida." },
   { icon: Shield, t: "Confiabilidade Digital", d: "Soluções modernas desenvolvidas com foco em responsabilidade, qualidade e experiência do usuário." },
-  { icon: Award, t: "Design Premiado", d: "Interfaces premiadas que combinam estética editorial com conversão real." },
+  { icon: Award, t: "Design Personalizado", d: "Interfaces que combinam estética, identidade visual e foco na experiência do cliente." },
   { icon: HeartHandshake, t: "Suporte Contínuo", d: "Parceria de longo prazo com manutenção, atualizações e evolução constante." },
 ];
 
@@ -183,6 +107,7 @@ function Index() {
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--primary)] to-[var(--accent)] relative z-30 py-4 -my-4">IMPÉRIOS</span>
               <span className="relative z-0">DIGITAIS</span>
             </h1>
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-foreground/80 sm:pl-4 md:pl-8 lg:pl-12 md:text-lg">Criação de sites profissionais e desenvolvimento web em Itanhém, Bahia. Soluções digitais para empresas de todo o Brasil.</p>
           </ScrollReveal>
           <ScrollReveal delay={300}>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:pl-4 md:pl-8 lg:pl-12">

@@ -5,8 +5,7 @@ const BASE_URL = "https://reisdevx.com.br";
 
 interface SitemapEntry {
   path: string;
-  changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
-  priority?: string;
+  lastmod?: string;
 }
 
 export const Route = createFileRoute("/sitemap.xml")({
@@ -15,24 +14,21 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: async () => {
         const { getAllPosts } = await import("@/lib/posts");
         const entries: SitemapEntry[] = [
-          { path: "/", changefreq: "weekly", priority: "1.0" },
-          { path: "/servicos", changefreq: "monthly", priority: "0.9" },
-          { path: "/plaquinhas", changefreq: "monthly", priority: "0.9" },
-          { path: "/portfolio", changefreq: "monthly", priority: "0.8" },
-          { path: "/sobre", changefreq: "monthly", priority: "0.7" },
-          { path: "/blog", changefreq: "weekly", priority: "0.8" },
-          ...getAllPosts().map((p) => ({ path: `/blog/${p.slug}`, changefreq: "monthly" as const, priority: "0.6" })),
-          { path: "/contato", changefreq: "yearly", priority: "0.6" },
+          { path: "/" },
+          { path: "/servicos" },
+          { path: "/plaquinhas" },
+          { path: "/portfolio" },
+          { path: "/sobre" },
+          { path: "/blog" },
+          ...getAllPosts().map((p) => ({ path: `/blog/${p.slug}`, lastmod: p.updated || p.date })),
+          { path: "/contato" },
         ];
 
-        const today = new Date().toISOString().split("T")[0];
         const urls = entries.map((e) =>
           [
             `  <url>`,
             `    <loc>${BASE_URL}${e.path}</loc>`,
-            `    <lastmod>${today}</lastmod>`,
-            e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
-            e.priority ? `    <priority>${e.priority}</priority>` : null,
+            e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>` : null,
             `  </url>`,
           ]
             .filter(Boolean)

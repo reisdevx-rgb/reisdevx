@@ -15,16 +15,16 @@ function NotFoundComponent() {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">Página não encontrada</h2>
         <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+          A página que você procura não existe ou foi movida.
         </p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Go home
+            Voltar ao início
           </Link>
         </div>
       </div>
@@ -75,7 +75,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "theme-color", content: "#0a0a0a" },
       { name: "author", content: "ReisDevX" },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
-      { name: "googlebot", content: "index, follow" },
       { name: "format-detection", content: "telephone=no" },
       { property: "og:site_name", content: "ReisDevX" },
       { property: "og:type", content: "website" },
@@ -108,8 +107,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               "@id": "https://reisdevx.com.br/#organization",
               name: "ReisDevX",
               url: "https://reisdevx.com.br/",
-              description: "Estúdio de desenvolvimento web premium especializado em criação de sites, landing pages, e-commerce, SaaS e design de interfaces.",
-              areaServed: { "@type": "Country", name: "Brasil" },
+              description: "Estúdio de desenvolvimento web em Itanhém, Bahia, especializado em sites profissionais, landing pages, lojas virtuais, sistemas web e soluções digitais, com atendimento remoto em todo o Brasil.",
+              email: "reisdevx@gmail.com",
+              telephone: "+55 73 98831-7569",
+              logo: "https://reisdevx.com.br/favicon.png",
+              address: { "@type": "PostalAddress", addressLocality: "Itanhém", addressRegion: "BA", addressCountry: "BR" },
+              areaServed: [{ "@type": "City", name: "Itanhém" }, { "@type": "Country", name: "Brasil" }],
               sameAs: ["https://instagram.com/reisdevx"],
             },
             {
@@ -119,23 +122,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               name: "ReisDevX",
               inLanguage: "pt-BR",
               publisher: { "@id": "https://reisdevx.com.br/#organization" },
-            },
-            {
-              "@type": "ProfessionalService",
-              "@id": "https://reisdevx.com.br/#service",
-              name: "ReisDevX — Criação de Sites e Desenvolvimento Web",
-              url: "https://reisdevx.com.br/",
-              image: "https://reisdevx.com.br/og-image.png",
-              priceRange: "$$",
-              areaServed: { "@type": "Country", name: "Brasil" },
-              serviceType: [
-                "Criação de Sites",
-                "Desenvolvimento Web",
-                "Landing Pages",
-                "E-commerce",
-                "Design de Interfaces",
-                "Aplicações SaaS",
-              ],
             },
           ],
         }),

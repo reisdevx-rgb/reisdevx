@@ -77,7 +77,7 @@ export const Route = createFileRoute("/contato")({
 const info = [
   { icon: Mail, t: "Email", v: "reisdevx@gmail.com" },
   { icon: MessageCircle, t: "WhatsApp", v: "+55 73 98831-7569" },
-  { icon: MapPin, t: "Localização", v: "Itanhém, Brasil" },
+  { icon: MapPin, t: "Localização", v: "Itanhém, Bahia · atendimento remoto" },
   { icon: Clock, t: "Resposta", v: "Em até 24 horas úteis" },
 ];
 
@@ -118,7 +118,7 @@ function Contato() {
       <section className="px-4 pb-20 sm:px-6 md:pb-24 lg:px-12">
         <div className="mx-auto grid max-w-[1400px] gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(280px,1fr)] lg:gap-12">
           <ScrollReveal>
-            <form onSubmit={(e) => { e.preventDefault(); alert("Briefing enviado!"); }} className="space-y-6 rounded-sm border border-border bg-card/30 p-5 backdrop-blur-sm sm:p-8 md:p-10">
+            <form onSubmit={(e) => { e.preventDefault(); const message = ["Olá, ReisDevX! Gostaria de solicitar um orçamento.", "Nome: " + form.nome, "Email: " + form.email, "Empresa: " + (form.empresa || "Não informada"), "Projeto: " + form.tipo, "Investimento: " + form.investimento, "Prazo: " + (form.prazo || "A combinar"), "Briefing: " + form.briefing].join("\n"); window.location.assign("https://wa.me/5573988317569?text=" + encodeURIComponent(message)); }} className="space-y-6 rounded-sm border border-border bg-card/30 p-5 backdrop-blur-sm sm:p-8 md:p-10">
               <div className="grid md:grid-cols-2 gap-6">
                 <Field label="Nome completo *" value={form.nome} onChange={(v) => upd("nome", v)} required />
                 <Field label="Email corporativo *" type="email" value={form.email} onChange={(v) => upd("email", v)} required />
@@ -131,7 +131,8 @@ function Contato() {
                 <label htmlFor="briefing" className="font-mono-label text-muted-foreground">Briefing do projeto *</label>
                 <textarea id="briefing" name="briefing" required rows={6} value={form.briefing} onChange={(e) => upd("briefing", e.target.value)} className="mt-2 w-full border border-border bg-background px-4 py-3 focus:border-[var(--primary)] outline-none rounded-sm transition-colors" />
               </div>
-              <button type="submit" className="w-full rounded-sm bg-[var(--primary)] px-6 py-4 font-mono-label text-white transition-all hover:shadow-[0_0_20px_rgba(0,102,255,0.4)] md:w-auto md:px-8">Enviar Briefing</button>
+              <button type="submit" className="w-full rounded-sm bg-[var(--primary)] px-6 py-4 font-mono-label text-white transition-all hover:shadow-[0_0_20px_rgba(0,102,255,0.4)] md:w-auto md:px-8">Continuar pelo WhatsApp</button>
+              <p className="text-sm text-muted-foreground">O formulário prepara uma mensagem no WhatsApp. Revise os dados e confirme o envio por lá.</p>
             </form>
           </ScrollReveal>
 
@@ -168,11 +169,11 @@ function Contato() {
             <StaggerReveal staggerDelay={100}>
               {faqs.map((f, i) => (
                 <div key={f.q} className="border-b border-border">
-                  <button onClick={() => setOpenFaq(openFaq === i ? null : i)} className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-6 text-left">
+                  <button type="button" aria-expanded={openFaq === i} onClick={() => setOpenFaq(openFaq === i ? null : i)} className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-6 text-left">
                     <span className="font-display text-lg font-bold md:text-xl">{f.q}</span>
                     {openFaq === i ? <Minus className="h-5 w-5 shrink-0 text-[var(--primary)]" /> : <Plus className="h-5 w-5 shrink-0 text-[var(--primary)]" />}
                   </button>
-                  {openFaq === i && <p className="text-muted-foreground pb-6 max-w-2xl">{f.a}</p>}
+                  <p hidden={openFaq !== i} className="text-muted-foreground pb-6 max-w-2xl">{f.a}</p>
                 </div>
               ))}
             </StaggerReveal>

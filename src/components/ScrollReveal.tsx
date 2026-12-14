@@ -18,12 +18,14 @@ export function ScrollReveal({
   once = true,
 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
-
+    if (!el || typeof IntersectionObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // SSR and first paint stay visible. Only animate content below the initial viewport.
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    setVisible(false);
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -44,7 +46,7 @@ export function ScrollReveal({
     opacity: visible ? 1 : 0,
     transform: visible ? "translateY(0)" : `translateY(${distance}px)`,
     transition: `opacity ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms, transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms`,
-    willChange: "opacity, transform",
+    willChange: visible ? "auto" : "opacity, transform",
   };
 
   const responsiveClassName = ["min-w-0 max-w-full", className].filter(Boolean).join(" ");
@@ -75,13 +77,15 @@ export function StaggerReveal({
   duration = 600,
   distance = 24,
 }: StaggerRevealProps) {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
   const firstRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const el = firstRef.current;
-    if (!el) return;
-
+    if (!el || typeof IntersectionObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // SSR and first paint stay visible. Only animate content below the initial viewport.
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    setVisible(false);
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -109,7 +113,7 @@ export function StaggerReveal({
             opacity: visible ? 1 : 0,
             transform: visible ? "translateY(0)" : `translateY(${distance}px)`,
             transition: `opacity ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${baseDelay + i * staggerDelay}ms, transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${baseDelay + i * staggerDelay}ms`,
-            willChange: "opacity, transform",
+            willChange: visible ? "auto" : "opacity, transform",
           }}
         >
           {child}

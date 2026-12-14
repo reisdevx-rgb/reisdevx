@@ -7,9 +7,9 @@ import { getAllPosts } from "@/lib/posts";
 export const Route = createFileRoute("/blog/")({
   component: BlogIndex,
   head: () => {
-    const title = "Blog | Insights sobre Desenvolvimento Web, SEO e Design — ReisDevX";
+    const title = "Blog sobre Criação de Sites, Preços e SEO | ReisDevX";
     const description =
-      "Artigos, guias e reflexões sobre criação de sites, desenvolvimento web, SEO e design digital. Conteúdo prático para quem quer construir autoridade online.";
+      "Guias de preços, contratação de sites, SEO local em Itanhém, marketing digital e tecnologia NFC para empresas.";
     const url = "https://reisdevx.com.br/blog";
     return {
       meta: [
@@ -87,7 +87,7 @@ function BlogIndex() {
                   <span className="text-[var(--accent)]">{post.category}</span>
                   <span className="flex items-center gap-1.5">
                     <Calendar className="w-3 h-3" />
-                    {new Date(post.date).toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric" })}
+                    {new Date(post.date + "T12:00:00Z").toLocaleDateString("pt-BR", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" })}
                   </span>
                   <span className="flex items-center gap-1.5">
                     <Clock className="w-3 h-3" />

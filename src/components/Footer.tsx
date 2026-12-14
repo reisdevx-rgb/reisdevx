@@ -9,7 +9,7 @@ export function Footer() {
             ReisDev<span className="text-[var(--accent)]">X</span>
           </div>
           <p className="mt-4 text-muted-foreground max-w-md">
-            Engenhando impérios digitais. Sites, e-commerce, SaaS e plataformas que dominam mercados.
+            Desenvolvimento de sites, lojas virtuais e sistemas web em Itanhém, Bahia. Atendimento remoto para empresas de todo o Brasil.
           </p>
         </div>
         <div>
@@ -19,6 +19,7 @@ export function Footer() {
             <li><Link to="/servicos" className="hover:text-[var(--accent)] transition-colors">Serviços</Link></li>
             <li><Link to="/plaquinhas" className="hover:text-[var(--accent)] transition-colors">Plaquinhas NFC</Link></li>
             <li><Link to="/portfolio" className="hover:text-[var(--accent)] transition-colors">Portfólio</Link></li>
+            <li><Link to="/blog" className="hover:text-[var(--accent)] transition-colors">Blog e guias</Link></li>
             <li><Link to="/contato" className="hover:text-[var(--accent)] transition-colors">Contato</Link></li>
           </ul>
         </div>
@@ -27,7 +28,7 @@ export function Footer() {
           <ul className="space-y-2 text-sm text-foreground/80">
             <li>reisdevx@gmail.com</li>
             <li>+55 73 98831-7569</li>
-            <li>Itanhém, Brasil</li>
+            <li>Itanhém, Bahia, Brasil</li>
           </ul>
         </div>
       </div>
