@@ -33,6 +33,7 @@ function useScrollVisibility<T extends HTMLElement>({ once }: RevealOptions) {
       if (once) {
         observer?.unobserve(element);
         window.removeEventListener("scroll", checkPosition);
+        document.removeEventListener("scroll", checkPosition, true);
       }
     };
 
@@ -57,6 +58,7 @@ function useScrollVisibility<T extends HTMLElement>({ once }: RevealOptions) {
 
     // Scroll/resize fallback also covers browsers or previews where IO is unreliable.
     window.addEventListener("scroll", checkPosition, { passive: true });
+    document.addEventListener("scroll", checkPosition, { passive: true, capture: true });
     window.addEventListener("resize", checkPosition, { passive: true });
 
     // Never leave a section hidden forever if an observer callback is interrupted.
@@ -68,6 +70,7 @@ function useScrollVisibility<T extends HTMLElement>({ once }: RevealOptions) {
       if (fallback !== undefined) window.clearTimeout(fallback);
       observer?.disconnect();
       window.removeEventListener("scroll", checkPosition);
+      document.removeEventListener("scroll", checkPosition, true);
       window.removeEventListener("resize", checkPosition);
     };
   }, [once]);
@@ -95,13 +98,13 @@ export function ScrollReveal({
   const { ref, visible } = useScrollVisibility<HTMLDivElement>({ once });
   const style: React.CSSProperties = {
     opacity: visible ? 1 : 0,
-    transform: visible ? "translate3d(0, 0, 0)" : `translate3d(0, ${distance}px, 0)`,
+    transform: visible ? "none" : `translate3d(0, ${distance}px, 0)`,
     transition: `opacity ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms, transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms`,
     willChange: visible ? "auto" : "opacity, transform",
   };
 
   return (
-    <div ref={ref} className={["min-w-0 max-w-full", className].filter(Boolean).join(" ")} style={style}>
+    <div ref={ref} className={["w-full min-w-0 max-w-full", className].filter(Boolean).join(" ")} style={style}>
       {children}
     </div>
   );
@@ -132,14 +135,14 @@ export function StaggerReveal({
   const items = Children.toArray(children);
 
   return (
-    <div ref={ref} className={["min-w-0 max-w-full", className].filter(Boolean).join(" ")}>
+    <div ref={ref} className={["w-full min-w-0 max-w-full", className].filter(Boolean).join(" ")}>
       {items.map((child, index) => (
         <div
           key={index}
-          className={["min-w-0 max-w-full", itemClassName].filter(Boolean).join(" ")}
+          className={["w-full min-w-0 max-w-full", itemClassName].filter(Boolean).join(" ")}
           style={{
             opacity: visible ? 1 : 0,
-            transform: visible ? "translate3d(0, 0, 0)" : `translate3d(0, ${distance}px, 0)`,
+            transform: visible ? "none" : `translate3d(0, ${distance}px, 0)`,
             transition: `opacity ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${baseDelay + index * staggerDelay}ms, transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${baseDelay + index * staggerDelay}ms`,
             willChange: visible ? "auto" : "opacity, transform",
           }}
