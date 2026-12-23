@@ -311,3 +311,83 @@ main :where(.group, .portfolio-card):hover img {
     }
   }
 }
+
+
+/* Site-wide finishing motion: consistent feedback on every route. */
+:where(main, footer) :where(a, button, [role="button"], input, textarea, select, summary) {
+  -webkit-tap-highlight-color: transparent;
+}
+:where(main, footer) :where(a, button, [role="button"], summary):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 4px;
+}
+:where(main, footer) :where(button, [role="button"], summary) {
+  transition:
+    color var(--rdx-motion-base) var(--rdx-ease-out),
+    background-color var(--rdx-motion-base) var(--rdx-ease-out),
+    border-color var(--rdx-motion-base) var(--rdx-ease-out),
+    box-shadow var(--rdx-motion-base) var(--rdx-ease-out),
+    transform var(--rdx-motion-base) var(--rdx-ease-out);
+}
+:where(main, footer) :where(button, [role="button"]):not(:disabled):hover {
+  transform: translateY(-2px);
+}
+:where(main, footer) :where(button, [role="button"]):not(:disabled):active {
+  transform: translateY(0) scale(.985);
+}
+:where(main, footer) a {
+  text-decoration-thickness: from-font;
+  text-underline-offset: .2em;
+  transition:
+    color var(--rdx-motion-base) var(--rdx-ease-out),
+    opacity var(--rdx-motion-base) var(--rdx-ease-out),
+    text-decoration-color var(--rdx-motion-base) var(--rdx-ease-out);
+}
+:where(main, footer) :where(img, video) {
+  transition: filter 500ms var(--rdx-ease-out);
+}
+:where(main, footer) :where(article, .card, [class*="card"]) {
+  transition:
+    border-color var(--rdx-motion-base) var(--rdx-ease-out),
+    background-color var(--rdx-motion-base) var(--rdx-ease-out),
+    box-shadow var(--rdx-motion-base) var(--rdx-ease-out);
+}
+:where(main, footer) :where(input, textarea, select) {
+  transition:
+    border-color var(--rdx-motion-fast) ease,
+    box-shadow var(--rdx-motion-fast) ease,
+    background-color var(--rdx-motion-fast) ease;
+}
+:where(main, footer) :where(input, textarea, select):focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+/* Gentle staggered entrance for section headings and content as they enter view. */
+@keyframes rdx-section-content-enter {
+  from { opacity: .25; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@supports (animation-timeline: view()) {
+  main :where(section) :where(header, .section-heading, [class*="section-title"]) {
+    animation: rdx-section-content-enter linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 38%;
+  }
+}
+
+/* Avoid motion for users who request it, and avoid hover movement on touch. */
+@media (hover: none) {
+  :where(main, footer) :where(button, [role="button"]):not(:disabled):hover {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(main, footer) *,
+  :where(main, footer) *::before,
+  :where(main, footer) *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
