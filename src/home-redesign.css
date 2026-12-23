@@ -78,3 +78,18 @@ body:has(.reisdevx-home) main >section.home-cta {color:var(--home-text)}
 @supports (overflow: clip) {
   div[data-page="/"], div[data-page="/"] > main { overflow-x: clip; overflow-y: visible; }
 }
+
+
+/* One quiet hero cue instead of an endless bounce loop. */
+@keyframes home-scroll-cue-in {
+  from { opacity: 0; }
+  to { opacity: .72; }
+}
+.home-scroll-cue {
+  opacity: 0;
+  animation: home-scroll-cue-in 560ms 820ms ease-out both;
+  color:var(--home-muted);
+}
+@media (prefers-reduced-motion:reduce) {
+  .home-scroll-cue { opacity: .72; animation: none; }
+}
