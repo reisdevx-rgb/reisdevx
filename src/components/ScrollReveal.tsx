@@ -9,37 +9,6 @@ interface ScrollRevealProps {
   once?: boolean;
 }
 
-function useRevealObserver(
-  element: HTMLElement | null,
-  onChange: (visible: boolean) => void,
-  once: boolean,
-) {
-  useEffect(() => {
-    if (!element) return;
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reducedMotion.matches || !("IntersectionObserver" in window)) {
-      onChange(true);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          onChange(true);
-          if (once) observer.unobserve(element);
-        } else if (!once) {
-          onChange(false);
-        }
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" },
-    );
-
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [element, once, onChange]);
-}
-
 export function ScrollReveal({
   children,
   className = "",
@@ -145,7 +114,7 @@ export function StaggerReveal({
     <>
       {items.map((child, index) => (
         <div
-          key={child && typeof child === "object" && "key" in child && child.key ? child.key : index}
+          key={index}
           ref={index === 0 ? firstRef : undefined}
           className={["min-w-0 max-w-full", itemClassName].filter(Boolean).join(" ")}
           style={{
