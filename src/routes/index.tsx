@@ -166,8 +166,10 @@ function Index() {
 
       {/* PILARES */}
       <section className="border-t border-border">
-        <div className="mx-auto grid max-w-[1400px] md:grid-cols-2 lg:grid-cols-4">
-          <StaggerReveal staggerDelay={120}>
+        <StaggerReveal
+          staggerDelay={120}
+          className="mx-auto grid max-w-[1400px] grid-cols-1 md:grid-cols-2 lg:grid-cols-4"
+        >
             {pillars.map((p, i) => (
               <div
                 key={p.t}
@@ -194,8 +196,7 @@ function Index() {
                 <p className="text-muted-foreground mt-3 text-sm transition-colors duration-500 group-hover:text-foreground">{p.d}</p>
               </div>
             ))}
-          </StaggerReveal>
-        </div>
+        </StaggerReveal>
       </section>
 
       {/* PROCESSO DE DESENVOLVIMENTO */}
