@@ -847,7 +847,6 @@ function __OriginkitBase_CursorRingField(props: CursorRingFieldProps) {
         const host = hostRef.current
         if (!canvas || !host) return
         const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
-        if (motion.matches) return
         densityDirty.current = true
 
         const ctx = makeContext(canvas)
@@ -1032,8 +1031,10 @@ function __OriginkitBase_CursorRingField(props: CursorRingFieldProps) {
         let wander = 0
         let ping = true
         let inView = true
-        const observer = new IntersectionObserver(([entry]) => { inView = entry.isIntersecting }, { rootMargin: "0px" })
-        observer.observe(host)
+        const observer = typeof IntersectionObserver !== "undefined"
+            ? new IntersectionObserver(([entry]) => { inView = entry.isIntersecting }, { rootMargin: "0px" })
+            : null
+        observer?.observe(host)
 
         const posLocSim = simProg ? gl.getAttribLocation(simProg.prog, "aPos") : -1
         // Each path leaves one attribute unused — aRef in the GPGPU path, aUV in
@@ -1055,7 +1056,7 @@ function __OriginkitBase_CursorRingField(props: CursorRingFieldProps) {
 
         const frame = (now: number) => {
             raf = requestAnimationFrame(frame)
-            if (!inView || document.hidden || motion.matches) { last = 0; return }
+            if (!inView || document.hidden) { last = 0; return }
             const L = live.current
 
             if (densityDirty.current) {
@@ -1067,8 +1068,11 @@ function __OriginkitBase_CursorRingField(props: CursorRingFieldProps) {
             const dtRaw = last ? (now - last) / 1000 : 1 / 60
             last = now
             const dt = Math.min(dtRaw, 1 / 20)
-            simTime = (simTime + dt * L.speed) % 3600
-            wander += dt * L.speed
+            // Keep pointer interaction available even when reduced motion is requested;
+            // freeze ambient drift in that mode instead of disabling the whole canvas.
+            const motionSpeed = motion.matches ? 0 : L.speed
+            simTime = (simTime + dt * motionSpeed) % 3600
+            wander += dt * motionSpeed
 
             const aspect = Math.max(cssW / Math.max(cssH, 1), 0.0001)
             const projF = 1 / Math.tan(((FOV * Math.PI) / 180) / 2)
@@ -1198,7 +1202,7 @@ function __OriginkitBase_CursorRingField(props: CursorRingFieldProps) {
             window.removeEventListener("blur", onLeave)
             document.documentElement.removeEventListener("pointerleave", onLeave)
             window.removeEventListener("scroll", onLeave)
-            observer.disconnect()
+            observer?.disconnect()
             disposeField()
             gl.deleteBuffer(quad)
             gl.deleteBuffer(uvBuf)
