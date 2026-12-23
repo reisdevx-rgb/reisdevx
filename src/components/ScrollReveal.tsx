@@ -101,7 +101,7 @@ export function ScrollReveal({
   };
 
   return (
-    <div ref={ref} className={["rdx-card-row min-w-0 max-w-full", className].filter(Boolean).join(" ")} style={style}>
+    <div ref={ref} className={["min-w-0 max-w-full", className].filter(Boolean).join(" ")} style={style}>
       {children}
     </div>
   );
@@ -132,7 +132,7 @@ export function StaggerReveal({
   const items = Children.toArray(children);
 
   return (
-    <div ref={ref} className={["min-w-0 max-w-full", className].filter(Boolean).join(" ")}>
+    <div ref={ref} className={["rdx-card-row min-w-0 max-w-full", className].filter(Boolean).join(" ")}>
       {items.map((child, index) => (
         <div
           key={index}
