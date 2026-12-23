@@ -140,7 +140,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
         <HeadContent />
-        <script dangerouslySetInnerHTML={{ __html: `(function(){var light=false;try{light=localStorage.getItem("theme")==="light"}catch(e){}var root=document.documentElement;root.classList.toggle("light",light);root.classList.toggle("dark",!light);document.querySelector(\'meta[name="theme-color"]\')?.setAttribute("content",light?"#f6f8fa":"#070e17");})();` }} />
+        <script dangerouslySetInnerHTML={{ __html: `(function(){var light=false;try{light=localStorage.getItem("theme")==="light"}catch(e){}var root=document.documentElement;root.classList.add("rdx-js");root.classList.toggle("light",light);root.classList.toggle("dark",!light);document.querySelector(\'meta[name="theme-color"]\')?.setAttribute("content",light?"#f6f8fa":"#070e17");})();` }} />
       </head>
       <body>
         {children}

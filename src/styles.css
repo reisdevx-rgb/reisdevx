@@ -200,38 +200,36 @@ a[href*="lovable.dev"][target="_blank"] {
   --rdx-ease-out: cubic-bezier(.22, 1, .36, 1);
 }
 
-/* Content remains visible in SSR and before hydration. Motion is enabled only
-   after ScrollReveal has prepared the element in the browser. */
+/* Sections start hidden only when scripts run (html.rdx-js is set before the
+   first paint) and ease in when they reach the screen. */
 .rdx-motion-reveal,
 .rdx-motion-stagger .rdx-motion-item {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
-.rdx-motion-reveal[data-rdx-motion-ready="true"],
-.rdx-motion-stagger[data-rdx-motion-ready="true"] .rdx-motion-item {
   transition:
-    opacity var(--rdx-reveal-duration, 560ms) var(--rdx-ease-out),
-    transform var(--rdx-reveal-duration, 560ms) var(--rdx-ease-out);
+    opacity var(--rdx-reveal-duration, 760ms) var(--rdx-ease-out),
+    transform var(--rdx-reveal-duration, 760ms) var(--rdx-ease-out);
   transition-delay: var(--rdx-reveal-delay, 0ms);
 }
-.rdx-motion-reveal[data-rdx-motion-ready="true"][data-rdx-reveal="pending"],
-.rdx-motion-stagger[data-rdx-motion-ready="true"][data-rdx-reveal="pending"] .rdx-motion-item {
+.rdx-js .rdx-motion-reveal:not([data-rdx-reveal="visible"]),
+.rdx-js .rdx-motion-stagger:not([data-rdx-reveal="visible"]) .rdx-motion-item {
   opacity: 0;
-  transform: translate3d(0, var(--rdx-reveal-distance, 18px), 0);
-  will-change: opacity, transform;
+  transform: translate3d(0, var(--rdx-reveal-distance, 32px), 0);
 }
-.rdx-motion-reveal[data-rdx-reveal="visible"],
-.rdx-motion-stagger[data-rdx-reveal="visible"] .rdx-motion-item {
-  will-change: auto;
+/* Safety net: if the page scripts never start, show the content anyway. */
+.rdx-js .rdx-motion-reveal[data-rdx-motion-ready="false"],
+.rdx-js .rdx-motion-stagger[data-rdx-motion-ready="false"] .rdx-motion-item {
+  animation: rdx-reveal-failsafe 600ms ease 4s both;
+}
+@keyframes rdx-reveal-failsafe {
+  to { opacity: 1; transform: none; }
 }
 
-/* A soft route change without transforming sticky scroll scenes. */
+/* A soft entrance each time the visitor changes page. */
 @keyframes rdx-route-enter {
-  from { opacity: .62; }
-  to { opacity: 1; }
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: none; }
 }
 main.rdx-page-enter {
-  animation: rdx-route-enter 460ms var(--rdx-ease-out);
+  animation: rdx-route-enter 560ms var(--rdx-ease-out);
 }
 
 /* Consistent feedback for links, buttons and form fields on every route. */
@@ -272,10 +270,11 @@ main :where(.group img, .portfolio-card img) {
 }
 @media (hover: hover) and (pointer: fine) {
   main :where(.group, .portfolio-card, .nfc-model, .nfc-use-grid article):hover {
-    transform: translate3d(0, -4px, 0);
+    transform: translate3d(0, -6px, 0);
+    box-shadow: 0 22px 44px -26px color-mix(in srgb, var(--color-primary) 70%, transparent);
   }
   main :where(.group, .portfolio-card):hover img {
-    transform: scale(1.03);
+    transform: scale(1.05);
   }
   :where(main, footer) :where(button, [role="button"]):not(:disabled):hover {
     transform: translateY(-2px);
@@ -341,26 +340,28 @@ body,
   transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease;
 }
 
+/* Visitors who asked their device for less motion still get calm fades,
+   only without anything sliding or moving. */
 @media (prefers-reduced-motion: reduce) {
-  :root {
-    --rdx-motion-fast: 1ms;
-    --rdx-motion-base: 1ms;
-    --rdx-motion-slow: 1ms;
-  }
   :where(main, footer) *,
   :where(main, footer) *::before,
   :where(main, footer) *::after {
     scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-    transition-delay: 0ms !important;
   }
-  main.rdx-page-enter,
-  .rdx-motion-reveal,
-  .rdx-motion-stagger .rdx-motion-item {
-    animation: none !important;
-    opacity: 1 !important;
+  html body .rdx-motion-reveal,
+  html body .rdx-motion-stagger .rdx-motion-item {
     transform: none !important;
+    transition: opacity 600ms ease !important;
+    transition-delay: var(--rdx-reveal-delay, 0ms) !important;
   }
+  main.rdx-page-enter { animation-name: rdx-route-fade; }
+  main :where(.group, .portfolio-card, .nfc-model, .nfc-use-grid article):hover,
+  main :where(.group, .portfolio-card):hover img {
+    transform: none;
+  }
+}
+@keyframes rdx-route-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

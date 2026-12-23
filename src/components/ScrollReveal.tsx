@@ -7,88 +7,30 @@ function useScrollVisibility(ref: React.RefObject<RevealElement | null>, once: b
     const element = ref.current;
     if (!element) return;
 
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const setVisible = () => {
-      element.dataset.rdxReveal = "visible";
-    };
+    // The server sends the element as "pending"; the stylesheet keeps it hidden
+    // (only when scripts run) until it enters the screen, then it eases in.
+    element.dataset.rdxMotionReady = "true";
 
-    // Progressive enhancement: content is visible in the server-rendered HTML.
-    // Browsers without IntersectionObserver and reduced-motion users keep it visible.
-    if (motionPreference.matches || !("IntersectionObserver" in window)) {
-      setVisible();
-      element.dataset.rdxMotionReady = "false";
+    if (!("IntersectionObserver" in window)) {
+      element.dataset.rdxReveal = "visible";
       return;
     }
 
-    let disposed = false;
-    let readyFrame = 0;
-    let revealFrame = 0;
-    let deferredRevealFrame = 0;
-    let observer: IntersectionObserver | undefined;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          element.dataset.rdxReveal = "visible";
+          if (once) observer.unobserve(element);
+        } else if (!once) {
+          element.dataset.rdxReveal = "pending";
+        }
+      },
+      { threshold: 0.01, rootMargin: "0px 0px -8% 0px" },
+    );
+    observer.observe(element);
 
-    const isInitiallyVisible = () => {
-      const rect = element.getBoundingClientRect();
-      return rect.top < window.innerHeight * 0.9 && rect.bottom > 0;
-    };
-
-    const initiallyVisible = isInitiallyVisible();
-    element.dataset.rdxReveal = "pending";
-    element.dataset.rdxMotionReady = "false";
-
-    const reveal = () => {
-      if (disposed) return;
-      setVisible();
-      if (once) observer?.unobserve(element);
-    };
-
-    // Set the hidden starting state before enabling transitions. This avoids
-    // animating content out of view during hydration, while still animating
-    // the first viewport once React has mounted.
-    readyFrame = window.requestAnimationFrame(() => {
-      if (disposed) return;
-      element.dataset.rdxMotionReady = "true";
-      if (initiallyVisible) {
-        revealFrame = window.requestAnimationFrame(reveal);
-      }
-    });
-
-    if (!initiallyVisible || !once) {
-      observer = new IntersectionObserver(
-        ([entry]) => {
-          if (!entry || disposed) return;
-
-          if (entry.isIntersecting) {
-            if (element.dataset.rdxMotionReady === "true") {
-              reveal();
-            } else {
-              deferredRevealFrame = window.requestAnimationFrame(reveal);
-            }
-          } else if (!once && element.dataset.rdxMotionReady === "true") {
-            element.dataset.rdxReveal = "pending";
-          }
-        },
-        { threshold: 0.08, rootMargin: "0px 0px -6% 0px" },
-      );
-      observer.observe(element);
-    }
-
-    const handleMotionPreference = (event: MediaQueryListEvent) => {
-      if (!event.matches) return;
-      observer?.disconnect();
-      setVisible();
-      element.dataset.rdxMotionReady = "false";
-    };
-
-    motionPreference.addEventListener("change", handleMotionPreference);
-
-    return () => {
-      disposed = true;
-      window.cancelAnimationFrame(readyFrame);
-      window.cancelAnimationFrame(revealFrame);
-      window.cancelAnimationFrame(deferredRevealFrame);
-      observer?.disconnect();
-      motionPreference.removeEventListener("change", handleMotionPreference);
-    };
+    return () => observer.disconnect();
   }, [once, ref]);
 }
 
@@ -105,8 +47,8 @@ export function ScrollReveal({
   children,
   className = "",
   delay = 0,
-  duration = 520,
-  distance = 18,
+  duration = 760,
+  distance = 32,
   once = true,
 }: ScrollRevealProps) {
   const ref = useRef<RevealElement>(null);
@@ -121,7 +63,7 @@ export function ScrollReveal({
   return (
     <div
       ref={ref}
-      data-rdx-reveal="visible"
+      data-rdx-reveal="pending"
       data-rdx-motion-ready="false"
       className={["rdx-motion-reveal w-full min-w-0 max-w-full", className].filter(Boolean).join(" ")}
       style={style}
@@ -146,10 +88,10 @@ export function StaggerReveal({
   children,
   className = "",
   itemClassName = "",
-  staggerDelay = 64,
+  staggerDelay = 90,
   baseDelay = 0,
-  duration = 480,
-  distance = 16,
+  duration = 680,
+  distance = 28,
   once = true,
 }: StaggerRevealProps) {
   const ref = useRef<RevealElement>(null);
@@ -159,12 +101,12 @@ export function StaggerReveal({
   return (
     <div
       ref={ref}
-      data-rdx-reveal="visible"
+      data-rdx-reveal="pending"
       data-rdx-motion-ready="false"
       className={["rdx-motion-stagger w-full min-w-0 max-w-full", className].filter(Boolean).join(" ")}
     >
       {items.map((child, index) => {
-        const delay = Math.min(Math.max(0, baseDelay + index * staggerDelay), 420);
+        const delay = Math.min(Math.max(0, baseDelay + index * staggerDelay), 630);
         const style = {
           "--rdx-reveal-delay": `${delay}ms`,
           "--rdx-reveal-duration": `${Math.max(120, duration)}ms`,

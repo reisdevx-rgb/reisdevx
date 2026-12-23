@@ -10,6 +10,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const page = pathname.replace(/\/+$/, "") || "/";
   const isHome = page === "/";
   const motionRoot = useRef<HTMLDivElement>(null);
+  const firstRender = useRef(true);
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
@@ -19,9 +20,12 @@ export function Shell({ children }: { children: React.ReactNode }) {
     const main = motionRoot.current?.querySelector<HTMLElement>("main");
     if (!main) return;
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     main.classList.remove("rdx-page-enter");
-    if (reducedMotion) return;
+    // The first screen is animated by its own sections; fade only on page changes.
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
 
     const frame = window.requestAnimationFrame(() => {
       main.classList.add("rdx-page-enter");
