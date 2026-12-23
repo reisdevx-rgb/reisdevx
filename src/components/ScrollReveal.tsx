@@ -1,4 +1,79 @@
-import { useEffect, useRef, useState } from "react";
+import { Children, useEffect, useRef, useState } from "react";
+
+interface RevealOptions {
+  once: boolean;
+}
+
+function useScrollVisibility<T extends HTMLElement>({ once }: RevealOptions) {
+  const ref = useRef<T>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (motionPreference.matches) {
+      setVisible(true);
+      return;
+    }
+
+    let frame = 0;
+    let fallback: number | undefined;
+    let observer: IntersectionObserver | undefined;
+    let disposed = false;
+
+    const isInView = () => {
+      const rect = element.getBoundingClientRect();
+      return rect.top < window.innerHeight * 0.9 && rect.bottom > 0;
+    };
+
+    const reveal = () => {
+      if (!disposed) setVisible(true);
+      if (once) {
+        observer?.unobserve(element);
+        window.removeEventListener("scroll", checkPosition);
+      }
+    };
+
+    const checkPosition = () => {
+      if (isInView()) reveal();
+      else if (!once && !disposed) setVisible(false);
+    };
+
+    // Animate the first viewport too; previously it was explicitly skipped.
+    if (isInView()) {
+      frame = window.requestAnimationFrame(reveal);
+    } else if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) reveal();
+          else if (!once && !disposed) setVisible(false);
+        },
+        { threshold: 0.06, rootMargin: "0px 0px -8% 0px" },
+      );
+      observer.observe(element);
+    }
+
+    // Scroll/resize fallback also covers browsers or previews where IO is unreliable.
+    window.addEventListener("scroll", checkPosition, { passive: true });
+    window.addEventListener("resize", checkPosition, { passive: true });
+
+    // Never leave a section hidden forever if an observer callback is interrupted.
+    fallback = window.setTimeout(reveal, 5000);
+
+    return () => {
+      disposed = true;
+      if (frame) window.cancelAnimationFrame(frame);
+      if (fallback !== undefined) window.clearTimeout(fallback);
+      observer?.disconnect();
+      window.removeEventListener("scroll", checkPosition);
+      window.removeEventListener("resize", checkPosition);
+    };
+  }, [once]);
+
+  return { ref, visible };
+}
 
 interface ScrollRevealProps {
   children: React.ReactNode;
@@ -17,42 +92,16 @@ export function ScrollReveal({
   distance = 28,
   once = true,
 }: ScrollRevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(true);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // SSR and first paint stay visible. Only animate content below the initial viewport.
-    if (el.getBoundingClientRect().top < window.innerHeight) return;
-    setVisible(false);
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          if (once) observer.unobserve(el);
-        } else if (!once) {
-          setVisible(false);
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [once]);
-
+  const { ref, visible } = useScrollVisibility<HTMLDivElement>({ once });
   const style: React.CSSProperties = {
     opacity: visible ? 1 : 0,
-    transform: visible ? "translateY(0)" : `translateY(${distance}px)`,
+    transform: visible ? "translate3d(0, 0, 0)" : `translate3d(0, ${distance}px, 0)`,
     transition: `opacity ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms, transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms`,
     willChange: visible ? "auto" : "opacity, transform",
   };
 
-  const responsiveClassName = ["min-w-0 max-w-full", className].filter(Boolean).join(" ");
-
   return (
-    <div ref={ref} className={responsiveClassName} style={style}>
+    <div ref={ref} className={["min-w-0 max-w-full", className].filter(Boolean).join(" ")} style={style}>
       {children}
     </div>
   );
@@ -66,6 +115,7 @@ interface StaggerRevealProps {
   baseDelay?: number;
   duration?: number;
   distance?: number;
+  once?: boolean;
 }
 
 export function StaggerReveal({
@@ -76,54 +126,27 @@ export function StaggerReveal({
   baseDelay = 0,
   duration = 600,
   distance = 24,
+  once = true,
 }: StaggerRevealProps) {
-  const [visible, setVisible] = useState(true);
-  const firstRef = useRef<HTMLDivElement | null>(null);
+  const { ref, visible } = useScrollVisibility<HTMLDivElement>({ once });
+  const items = Children.toArray(children);
 
-  useEffect(() => {
-    const el = firstRef.current;
-    if (!el || typeof IntersectionObserver === "undefined" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // SSR and first paint stay visible. Only animate content below the initial viewport.
-    if (el.getBoundingClientRect().top < window.innerHeight) return;
-    setVisible(false);
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.unobserve(el);
-        }
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  const items = Array.isArray(children) ? children : [children];
-
-  const wrapped = (
-    <>
-      {items.map((child, i) => (
+  return (
+    <div ref={ref} className={["min-w-0 max-w-full", className].filter(Boolean).join(" ")}>
+      {items.map((child, index) => (
         <div
-          key={i}
-          ref={i === 0 ? firstRef : undefined}
+          key={index}
           className={["min-w-0 max-w-full", itemClassName].filter(Boolean).join(" ")}
           style={{
             opacity: visible ? 1 : 0,
-            transform: visible ? "translateY(0)" : `translateY(${distance}px)`,
-            transition: `opacity ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${baseDelay + i * staggerDelay}ms, transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${baseDelay + i * staggerDelay}ms`,
+            transform: visible ? "translate3d(0, 0, 0)" : `translate3d(0, ${distance}px, 0)`,
+            transition: `opacity ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${baseDelay + index * staggerDelay}ms, transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${baseDelay + index * staggerDelay}ms`,
             willChange: visible ? "auto" : "opacity, transform",
           }}
         >
           {child}
         </div>
       ))}
-    </>
+    </div>
   );
-
-  if (className) {
-    return <div className={["min-w-0 max-w-full", className].filter(Boolean).join(" ")}>{wrapped}</div>;
-  }
-  return wrapped;
 }
