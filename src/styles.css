@@ -190,3 +190,124 @@ a[href*="lovable.dev"][target="_blank"] {
 .portfolio-card {
   animation: pulse-glow 4s ease-in-out infinite;
 }
+
+
+/* ReisDevX motion system — subtle, consistent and scroll-driven. */
+:root {
+  --rdx-motion-fast: 180ms;
+  --rdx-motion-base: 320ms;
+  --rdx-motion-slow: 620ms;
+  --rdx-ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Consistent micro-interactions across all routes. */
+main :where(a, button, [role="button"], summary),
+.rdx-navbar :where(a, button),
+.nfc-page :where(a, button, summary) {
+  -webkit-tap-highlight-color: transparent;
+}
+main :where(a, button, [role="button"], summary):focus-visible,
+.nfc-page :where(a, button, summary):focus-visible {
+  outline-offset: 4px;
+}
+main :where(button, a, [role="button"]),
+.nfc-page :where(button, a, summary) {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: var(--rdx-motion-base);
+  transition-timing-function: var(--rdx-ease-out);
+}
+main :where(button, a, [role="button"]):active,
+.nfc-page :where(button, a):active {
+  transform: translateY(1px);
+}
+main :where(a, button):not(:disabled):hover,
+.nfc-page :where(a, button):not(:disabled):hover {
+  transition-duration: var(--rdx-motion-fast);
+}
+
+/* Cards feel responsive without exaggerated scaling or glow. */
+main :where(.group, article, .portfolio-card),
+.nfc-page :where(.nfc-model, .nfc-use-grid article, .nfc-faq details) {
+  transition: border-color var(--rdx-motion-base) var(--rdx-ease-out),
+              background-color var(--rdx-motion-base) var(--rdx-ease-out),
+              box-shadow var(--rdx-motion-base) var(--rdx-ease-out),
+              transform var(--rdx-motion-base) var(--rdx-ease-out);
+}
+main :where(.group, .portfolio-card):hover,
+.nfc-page :where(.nfc-model, .nfc-use-grid article):hover {
+  transform: translateY(-3px);
+}
+main :where(.group img, .portfolio-card img),
+.nfc-page .nfc-model-art .nfc-object {
+  transition: transform 650ms var(--rdx-ease-out);
+}
+main :where(.group, .portfolio-card):hover img {
+  transform: scale(1.025);
+}
+.nfc-page .nfc-model:hover .nfc-object {
+  transform: translateY(-5px) rotateY(-12deg) rotateZ(-2deg);
+}
+
+/* A restrained entrance for page headers; scroll animations below handle content. */
+@keyframes rdx-page-intro {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.reisdevx-interior main > section:first-child > div {
+  animation: rdx-page-intro 760ms var(--rdx-ease-out) both;
+}
+.nfc-page .nfc-hero-copy,
+.nfc-page .nfc-hero-art {
+  animation: rdx-page-intro 820ms var(--rdx-ease-out) both;
+}
+.nfc-page .nfc-hero-art { animation-delay: 120ms; }
+
+/* Native scroll-linked reveals: no scroll listeners, layout changes or JS dependency. */
+@keyframes rdx-scroll-reveal {
+  from { opacity: .12; transform: translate3d(0, 24px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@supports (animation-timeline: view()) {
+  main > section:not(.reisdevx-home):not(.nfc-hero):not(.nfc-final):not(:has(.rdxp)):not(:has(.nfc-track)),
+  .reisdevx-interior main > article,
+  .nfc-page .nfc-model,
+  .nfc-page .nfc-use-grid article,
+  .nfc-page .nfc-faq details {
+    animation: rdx-scroll-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 42%;
+  }
+  /* Keep sticky NFC and process scenes independent from transformed ancestors. */
+  .nfc-page .nfc-track,
+  .nfc-page .nfc-scene,
+  .rdxp,
+  .rdxp-visual {
+    animation: none !important;
+    transform: none;
+  }
+}
+
+/* Respect explicit reduced-motion preferences without hiding content. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --rdx-motion-fast: 1ms;
+    --rdx-motion-base: 1ms;
+    --rdx-motion-slow: 1ms;
+  }
+  .reisdevx-interior main > section:first-child > div,
+  .nfc-page .nfc-hero-copy,
+  .nfc-page .nfc-hero-art {
+    animation: none !important;
+  }
+  @supports (animation-timeline: view()) {
+    main > section,
+    .reisdevx-interior main > article,
+    .nfc-page .nfc-model,
+    .nfc-page .nfc-use-grid article,
+    .nfc-page .nfc-faq details {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}
