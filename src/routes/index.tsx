@@ -111,10 +111,10 @@ function Index() {
           </ScrollReveal>
           <ScrollReveal delay={300}>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:pl-4 md:pl-8 lg:pl-12">
-              <Link to="/contato" className="group inline-flex w-full max-w-full items-center justify-center gap-3 rounded-sm bg-[var(--primary)] px-6 py-4 text-center font-mono-label text-white transition-all hover:shadow-[0_0_25px_rgba(0,102,255,0.5)] sm:w-auto">
+              <Link to="/contato" className="group inline-flex w-full max-w-full items-center justify-center gap-3 rounded-sm bg-[var(--primary)] px-6 py-4 text-center font-mono-label text-white transition-[background-color,box-shadow,transform] hover:shadow-[0_0_25px_rgba(0,102,255,0.5)] sm:w-auto">
                 ORÇAMENTO
               </Link>
-              <Link to="/portfolio" className="inline-flex w-full max-w-full items-center justify-center gap-3 rounded-sm border border-[var(--primary)] px-6 py-4 text-center font-mono-label text-[var(--primary)] transition-all hover:bg-[var(--primary)] hover:text-white sm:w-auto">
+              <Link to="/portfolio" className="inline-flex w-full max-w-full items-center justify-center gap-3 rounded-sm border border-[var(--primary)] px-6 py-4 text-center font-mono-label text-[var(--primary)] transition-[background-color,color,border-color,transform] hover:bg-[var(--primary)] hover:text-white sm:w-auto">
                 Ver Portfólio
               </Link>
             </div>
@@ -210,7 +210,7 @@ function Index() {
              className="group block w-full text-left"
           >
             <div className="relative aspect-video overflow-hidden bg-muted rounded-sm">
-              <img src={p.img} alt={`Projeto ${p.name} desenvolvido pela ReisDevX`} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-all duration-700" />
+              <img src={p.img} alt={`Projeto ${p.name} desenvolvido pela ReisDevX`} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               <div className="absolute inset-0 bg-[var(--primary)]/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center backdrop-blur-[2px]">
                   <div className="mx-4 rounded-sm bg-white px-4 py-3 text-center font-mono-label font-bold text-[var(--primary)] shadow-xl transition-transform duration-500 group-hover:translate-y-0 sm:px-6">
                   VISUALIZAR MODELO
@@ -235,7 +235,7 @@ function Index() {
             <h2 className="font-display text-4xl font-black sm:text-5xl md:text-7xl">Vamos construir <span className="text-[var(--primary)]">juntos.</span></h2>
             <p className="text-muted-foreground mt-6 max-w-2xl mx-auto text-lg">Transforme sua visão em realidade digital. Conheça nossos serviços ou consulte os guias para planejar seu investimento.</p>
             <div className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm"><Link to="/servicos" className="underline underline-offset-4 hover:text-[var(--accent)]">Serviços de desenvolvimento web</Link><Link to="/blog/$slug" params={{slug:"quanto-custa-um-site-profissional"}} className="underline underline-offset-4 hover:text-[var(--accent)]">Quanto custa um site profissional?</Link><Link to="/blog/$slug" params={{slug:"criacao-de-sites-em-itanhem-bahia"}} className="underline underline-offset-4 hover:text-[var(--accent)]">Criação de sites em Itanhém</Link></div>
-            <Link to="/contato" className="mt-10 inline-flex w-full max-w-sm items-center justify-center gap-3 rounded-sm bg-[var(--primary)] px-6 py-4 font-mono-label text-white transition-all hover:shadow-[0_0_25px_rgba(0,102,255,0.5)] sm:w-auto sm:px-8">
+            <Link to="/contato" className="mt-10 inline-flex w-full max-w-sm items-center justify-center gap-3 rounded-sm bg-[var(--primary)] px-6 py-4 font-mono-label text-white transition-[background-color,box-shadow,transform] hover:shadow-[0_0_25px_rgba(0,102,255,0.5)] sm:w-auto sm:px-8">
               ORÇAMENTO
             </Link>
           </ScrollReveal>
