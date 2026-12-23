@@ -17,7 +17,7 @@ body:has(.reisdevx-home) .reisdevx-home a[href='/contato'],body:has(.reisdevx-ho
 body:has(.reisdevx-home) .reisdevx-home a[href='/contato'] {background:#f5f7fa;color:#101722}
 body:has(.reisdevx-home) .reisdevx-home a[href='/portfolio'] {background:#0a14245c;border-color:#ffffff73;color:#fff}
 body:has(.reisdevx-home) .reisdevx-home a:hover {transform:translateY(-2px)}
-body:has(.reisdevx-home) .reisdevx-home .animate-bounce {animation:none;opacity:.7}
+body:has(.reisdevx-home) .reisdevx-home .animate-bounce {animation:bounce 1.8s infinite;opacity:.9}
 body:has(.reisdevx-home) main >section:nth-of-type(2) {background:var(--home-bg);border:0;padding:22px 4vw 38px}
 body:has(.reisdevx-home) main >section:nth-of-type(2) >div {max-width:1260px;border-bottom:1px solid var(--home-line)}
 body:has(.reisdevx-home) main >section:nth-of-type(2) >div >div {min-height:135px;padding:26px 14px;border-color:var(--home-line)!important}
@@ -72,7 +72,7 @@ body:has(.reisdevx-home) main >section.home-cta {color:var(--home-text)}
 .reisdevx-home > .home-ring-background {position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.85}
 .reisdevx-home > div.relative.mx-auto,.reisdevx-home > div.absolute.bottom-8 {z-index:1}
 .light .reisdevx-home > .home-ring-background {opacity:.9}
-@media(prefers-reduced-motion:reduce){.reisdevx-home > .home-ring-background {display:none}}
+@media(prefers-reduced-motion:reduce){.reisdevx-home > .home-ring-background {opacity:.35}}
 
 /* Sticky sections need a non-scrolling ancestor. Clip only the horizontal axis. */
 @supports (overflow: clip) {
