@@ -29,9 +29,11 @@ body:has(.reisdevx-home) main >section:nth-of-type(3) h2 {font-size:clamp(2.6rem
 body:has(.reisdevx-home) main >section:nth-of-type(3) p {color:var(--home-muted);font-size:clamp(.98rem,1.3vw,1.08rem);line-height:1.85}
 body:has(.reisdevx-home) main >section:nth-of-type(4) {background:linear-gradient(var(--home-raised),var(--home-bg));border-color:var(--home-line)}
 body:has(.reisdevx-home) main >section:nth-of-type(4)>div {max-width:1260px}
-body:has(.reisdevx-home) main >section:nth-of-type(4) .group {padding-block:58px;border-color:var(--home-line)!important;transform:none!important}
+body:has(.reisdevx-home) main >section:nth-of-type(4) .group {padding-block:58px;border-color:var(--home-line)!important;transition:transform .38s cubic-bezier(.22,1,.36,1),background-color .38s ease}
+body:has(.reisdevx-home) main >section:nth-of-type(4) .group:hover {transform:translateY(-4px)!important;background:color-mix(in srgb,var(--home-panel) 45%,transparent)}
 body:has(.reisdevx-home) main >section:nth-of-type(4) .group>div.absolute {display:none}
-body:has(.reisdevx-home) main >section:nth-of-type(4) .group>svg {width:29px;height:29px;color:#179cff;transform:none!important;filter:none!important}
+body:has(.reisdevx-home) main >section:nth-of-type(4) .group>svg {width:29px;height:29px;color:#179cff;filter:none!important;transition:transform .38s cubic-bezier(.22,1,.36,1)}
+body:has(.reisdevx-home) main >section:nth-of-type(4) .group:hover>svg {transform:translateY(-3px) scale(1.06)!important}
 body:has(.reisdevx-home) main >section:nth-of-type(4) h3 {font-size:1.1rem;font-weight:650;letter-spacing:-.025em}
 body:has(.reisdevx-home) main >section:nth-of-type(4) p {color:var(--home-muted);line-height:1.75}
 body:has(.reisdevx-home) main >section.home-projects {background:var(--home-bg);border-color:var(--home-line);padding-block:clamp(75px,10vw,140px)}
@@ -77,4 +79,34 @@ body:has(.reisdevx-home) main >section.home-cta {color:var(--home-text)}
 /* Sticky sections need a non-scrolling ancestor. Clip only the horizontal axis. */
 @supports (overflow: clip) {
   div[data-page="/"], div[data-page="/"] > main { overflow-x: clip; overflow-y: visible; }
+}
+
+
+/* Light, staggered motion for the home opening and supporting details. */
+@keyframes rdx-home-line-enter {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes rdx-home-cue {
+  0%, 100% { opacity: .5; transform: translate(-50%, 0); }
+  50% { opacity: 1; transform: translate(-50%, 6px); }
+}
+.reisdevx-home h1 > span {
+  animation: rdx-home-line-enter 760ms cubic-bezier(.22,1,.36,1) both;
+}
+.reisdevx-home h1 > span:nth-child(2) { animation-delay: 90ms; }
+.reisdevx-home h1 > span:nth-child(3) { animation-delay: 180ms; }
+.home-scroll-cue { animation: rdx-home-cue 2.6s ease-in-out infinite; }
+body:has(.reisdevx-home) main > section:nth-of-type(2) img {
+  transition: transform 420ms cubic-bezier(.22,1,.36,1), filter 420ms ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  body:has(.reisdevx-home) main > section:nth-of-type(2) > div > div:hover img {
+    transform: translateY(-4px) scale(1.06);
+    filter: saturate(1);
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .reisdevx-home h1 > span,
+  .home-scroll-cue { animation: none !important; }
 }

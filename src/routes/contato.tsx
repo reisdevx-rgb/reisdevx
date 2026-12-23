@@ -177,7 +177,9 @@ function Contato() {
                     <span className="font-display text-lg font-bold md:text-xl">{f.q}</span>
                     {openFaq === i ? <Minus className="h-5 w-5 shrink-0 text-[var(--primary)]" /> : <Plus className="h-5 w-5 shrink-0 text-[var(--primary)]" />}
                   </button>
-                  <p hidden={openFaq !== i} className="text-muted-foreground pb-6 max-w-2xl">{f.a}</p>
+                  <div className="rdx-faq-answer" data-open={openFaq === i} aria-hidden={openFaq !== i}>
+                    <div><p className="text-muted-foreground pb-6 max-w-2xl">{f.a}</p></div>
+                  </div>
                 </div>
               ))}
             </StaggerReveal>

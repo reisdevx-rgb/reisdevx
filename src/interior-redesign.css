@@ -113,19 +113,32 @@
 .reisdevx-interior[data-page="/contato"] main > section:first-child .grid.bg-border {
   border-radius:12px;overflow:hidden;
 }
-.reisdevx-interior[data-page="/sobre"] main > section:nth-of-type(2) .group:hover,
-.reisdevx-interior[data-page="/sobre"] main > section:nth-of-type(4) .group:hover,
-.reisdevx-interior[data-page="/servicos"] main > section:nth-of-type(3) .group:hover {
-  transform:none;box-shadow:none;
+.reisdevx-interior[data-page="/sobre"] main > section:nth-of-type(2) .group,
+.reisdevx-interior[data-page="/sobre"] main > section:nth-of-type(4) .group,
+.reisdevx-interior[data-page="/servicos"] main > section:nth-of-type(3) .group {
+  transition:transform .38s cubic-bezier(.22,1,.36,1),box-shadow .38s ease,background-color .3s ease;
+}
+@media(hover:hover) and (pointer:fine) {
+  .reisdevx-interior[data-page="/sobre"] main > section:nth-of-type(2) .group:hover,
+  .reisdevx-interior[data-page="/sobre"] main > section:nth-of-type(4) .group:hover,
+  .reisdevx-interior[data-page="/servicos"] main > section:nth-of-type(3) .group:hover {
+    transform:translateY(-4px);box-shadow:0 16px 38px rgba(0,0,0,.12);
+  }
 }
 .reisdevx-interior[data-page="/sobre"] main > section:nth-of-type(2) .group > .pointer-events-none,
 .reisdevx-interior[data-page="/sobre"] main > section:nth-of-type(4) .group > .pointer-events-none,
 .reisdevx-interior[data-page="/servicos"] main > section:nth-of-type(3) .group > .pointer-events-none {
   opacity:0 !important;
 }
-.reisdevx-interior[data-page="/sobre"] main > section:nth-of-type(2) .group:hover svg,
-.reisdevx-interior[data-page="/servicos"] main > section:nth-of-type(3) .group:hover .font-display {
-  transform:none;filter:none;text-shadow:none;
+.reisdevx-interior[data-page="/sobre"] main > section:nth-of-type(2) .group svg,
+.reisdevx-interior[data-page="/servicos"] main > section:nth-of-type(3) .group .font-display {
+  transition:transform .38s cubic-bezier(.22,1,.36,1),color .3s ease;
+}
+@media(hover:hover) and (pointer:fine) {
+  .reisdevx-interior[data-page="/sobre"] main > section:nth-of-type(2) .group:hover svg,
+  .reisdevx-interior[data-page="/servicos"] main > section:nth-of-type(3) .group:hover .font-display {
+    transform:translateY(-3px) scale(1.04);filter:none;text-shadow:none;
+  }
 }
 .reisdevx-interior[data-page="/sobre"] main > section:nth-of-type(4) .group:hover :is(h3,p) {color:var(--foreground)}
 .reisdevx-interior[data-page="/sobre"] main > section:nth-of-type(4) .group:hover .font-mono-label {color:var(--accent)}

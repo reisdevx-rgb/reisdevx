@@ -243,7 +243,7 @@ function Index() {
       </section>
 
       {previewUrl && (
-        <div className="fixed inset-0 z-[100] bg-background animate-in fade-in duration-300">
+        <div className="rdx-modal fixed inset-0 z-[100] bg-background">
            <div className="absolute left-0 right-0 top-0 z-10 grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border bg-background/80 px-4 backdrop-blur-md sm:px-6">
              <div className="flex min-w-0 items-center gap-3">
               <div className="w-3 h-3 rounded-full bg-red-500" />
@@ -259,7 +259,7 @@ function Index() {
               <span>Fechar</span>
             </button>
           </div>
-          <div className="w-full h-full pt-16">
+          <div className="rdx-modal-frame w-full h-full pt-16">
             <iframe src={previewUrl} className="w-full h-full border-none" title="Site Preview" />
           </div>
         </div>
