@@ -124,8 +124,12 @@ function Servicos() {
               <h2 className="font-display text-4xl font-black sm:text-5xl md:text-6xl">Nosso <span className="text-[var(--primary)]">Processo</span></h2>
             </div>
           </ScrollReveal>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border">
-            <StaggerReveal staggerDelay={120}>
+          <div className="border border-border bg-border">
+            <StaggerReveal
+              staggerDelay={120}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px"
+              itemClassName="h-full min-w-0"
+            >
               {process.map((p, idx) => {
                 const animations = [
                   // 01 - Sweep light bar bottom→top + number lift
