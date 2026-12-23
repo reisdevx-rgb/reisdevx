@@ -1,81 +1,95 @@
-import { Children, useEffect, useRef, useState } from "react";
+import { Children, useEffect, useRef, type CSSProperties } from "react";
 
-interface RevealOptions {
-  once: boolean;
-}
+type RevealElement = HTMLDivElement;
 
-function useScrollVisibility<T extends HTMLElement>({ once }: RevealOptions) {
-  const ref = useRef<T>(null);
-  const [visible, setVisible] = useState(false);
-
+function useScrollVisibility(ref: React.RefObject<RevealElement | null>, once: boolean) {
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
 
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (motionPreference.matches) {
-      setVisible(true);
+    const setVisible = () => {
+      element.dataset.rdxReveal = "visible";
+    };
+
+    // Progressive enhancement: content is visible in the server-rendered HTML.
+    // Browsers without IntersectionObserver and reduced-motion users keep it visible.
+    if (motionPreference.matches || !("IntersectionObserver" in window)) {
+      setVisible();
+      element.dataset.rdxMotionReady = "false";
       return;
     }
 
-    let frame = 0;
-    let fallback: number | undefined;
-    let observer: IntersectionObserver | undefined;
     let disposed = false;
+    let readyFrame = 0;
+    let revealFrame = 0;
+    let deferredRevealFrame = 0;
+    let observer: IntersectionObserver | undefined;
 
-    const isInView = () => {
+    const isInitiallyVisible = () => {
       const rect = element.getBoundingClientRect();
       return rect.top < window.innerHeight * 0.9 && rect.bottom > 0;
     };
 
+    const initiallyVisible = isInitiallyVisible();
+    element.dataset.rdxReveal = "pending";
+    element.dataset.rdxMotionReady = "false";
+
     const reveal = () => {
-      if (!disposed) setVisible(true);
-      if (once) {
-        observer?.unobserve(element);
-        window.removeEventListener("scroll", checkPosition);
-        document.removeEventListener("scroll", checkPosition, true);
+      if (disposed) return;
+      setVisible();
+      if (once) observer?.unobserve(element);
+    };
+
+    // Set the hidden starting state before enabling transitions. This avoids
+    // animating content out of view during hydration, while still animating
+    // the first viewport once React has mounted.
+    readyFrame = window.requestAnimationFrame(() => {
+      if (disposed) return;
+      element.dataset.rdxMotionReady = "true";
+      if (initiallyVisible) {
+        revealFrame = window.requestAnimationFrame(reveal);
       }
-    };
+    });
 
-    const checkPosition = () => {
-      if (isInView()) reveal();
-      else if (!once && !disposed) setVisible(false);
-    };
-
-    // Animate the first viewport too; previously it was explicitly skipped.
-    if (isInView()) {
-      frame = window.requestAnimationFrame(reveal);
-    } else if ("IntersectionObserver" in window) {
+    if (!initiallyVisible || !once) {
       observer = new IntersectionObserver(
         ([entry]) => {
-          if (entry.isIntersecting) reveal();
-          else if (!once && !disposed) setVisible(false);
+          if (!entry || disposed) return;
+
+          if (entry.isIntersecting) {
+            if (element.dataset.rdxMotionReady === "true") {
+              reveal();
+            } else {
+              deferredRevealFrame = window.requestAnimationFrame(reveal);
+            }
+          } else if (!once && element.dataset.rdxMotionReady === "true") {
+            element.dataset.rdxReveal = "pending";
+          }
         },
-        { threshold: 0.06, rootMargin: "0px 0px -8% 0px" },
+        { threshold: 0.08, rootMargin: "0px 0px -6% 0px" },
       );
       observer.observe(element);
     }
 
-    // Scroll/resize fallback also covers browsers or previews where IO is unreliable.
-    window.addEventListener("scroll", checkPosition, { passive: true });
-    document.addEventListener("scroll", checkPosition, { passive: true, capture: true });
-    window.addEventListener("resize", checkPosition, { passive: true });
+    const handleMotionPreference = (event: MediaQueryListEvent) => {
+      if (!event.matches) return;
+      observer?.disconnect();
+      setVisible();
+      element.dataset.rdxMotionReady = "false";
+    };
 
-    // Never leave a section hidden forever if an observer callback is interrupted.
-    fallback = window.setTimeout(reveal, 5000);
+    motionPreference.addEventListener("change", handleMotionPreference);
 
     return () => {
       disposed = true;
-      if (frame) window.cancelAnimationFrame(frame);
-      if (fallback !== undefined) window.clearTimeout(fallback);
+      window.cancelAnimationFrame(readyFrame);
+      window.cancelAnimationFrame(revealFrame);
+      window.cancelAnimationFrame(deferredRevealFrame);
       observer?.disconnect();
-      window.removeEventListener("scroll", checkPosition);
-      document.removeEventListener("scroll", checkPosition, true);
-      window.removeEventListener("resize", checkPosition);
+      motionPreference.removeEventListener("change", handleMotionPreference);
     };
-  }, [once]);
-
-  return { ref, visible };
+  }, [once, ref]);
 }
 
 interface ScrollRevealProps {
@@ -91,20 +105,27 @@ export function ScrollReveal({
   children,
   className = "",
   delay = 0,
-  duration = 700,
-  distance = 28,
+  duration = 520,
+  distance = 18,
   once = true,
 }: ScrollRevealProps) {
-  const { ref, visible } = useScrollVisibility<HTMLDivElement>({ once });
-  const style: React.CSSProperties = {
-    opacity: visible ? 1 : 0,
-    transform: visible ? "none" : `translate3d(0, ${distance}px, 0)`,
-    transition: `opacity ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms, transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms`,
-    willChange: visible ? "auto" : "opacity, transform",
-  };
+  const ref = useRef<RevealElement>(null);
+  useScrollVisibility(ref, once);
+
+  const style = {
+    "--rdx-reveal-delay": `${Math.max(0, delay)}ms`,
+    "--rdx-reveal-duration": `${Math.max(120, duration)}ms`,
+    "--rdx-reveal-distance": `${Math.max(0, distance)}px`,
+  } as CSSProperties;
 
   return (
-    <div ref={ref} className={["w-full min-w-0 max-w-full", className].filter(Boolean).join(" ")} style={style}>
+    <div
+      ref={ref}
+      data-rdx-reveal="visible"
+      data-rdx-motion-ready="false"
+      className={["rdx-motion-reveal w-full min-w-0 max-w-full", className].filter(Boolean).join(" ")}
+      style={style}
+    >
       {children}
     </div>
   );
@@ -125,31 +146,41 @@ export function StaggerReveal({
   children,
   className = "",
   itemClassName = "",
-  staggerDelay = 100,
+  staggerDelay = 64,
   baseDelay = 0,
-  duration = 600,
-  distance = 24,
+  duration = 480,
+  distance = 16,
   once = true,
 }: StaggerRevealProps) {
-  const { ref, visible } = useScrollVisibility<HTMLDivElement>({ once });
+  const ref = useRef<RevealElement>(null);
+  useScrollVisibility(ref, once);
   const items = Children.toArray(children);
 
   return (
-    <div ref={ref} className={["w-full min-w-0 max-w-full", className].filter(Boolean).join(" ")}>
-      {items.map((child, index) => (
-        <div
-          key={index}
-          className={["w-full min-w-0 max-w-full", itemClassName].filter(Boolean).join(" ")}
-          style={{
-            opacity: visible ? 1 : 0,
-            transform: visible ? "none" : `translate3d(0, ${distance}px, 0)`,
-            transition: `opacity ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${baseDelay + index * staggerDelay}ms, transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${baseDelay + index * staggerDelay}ms`,
-            willChange: visible ? "auto" : "opacity, transform",
-          }}
-        >
-          {child}
-        </div>
-      ))}
+    <div
+      ref={ref}
+      data-rdx-reveal="visible"
+      data-rdx-motion-ready="false"
+      className={["rdx-motion-stagger w-full min-w-0 max-w-full", className].filter(Boolean).join(" ")}
+    >
+      {items.map((child, index) => {
+        const delay = Math.min(Math.max(0, baseDelay + index * staggerDelay), 420);
+        const style = {
+          "--rdx-reveal-delay": `${delay}ms`,
+          "--rdx-reveal-duration": `${Math.max(120, duration)}ms`,
+          "--rdx-reveal-distance": `${Math.max(0, distance)}px`,
+        } as CSSProperties;
+
+        return (
+          <div
+            key={index}
+            className={["rdx-motion-item w-full min-w-0 max-w-full", itemClassName].filter(Boolean).join(" ")}
+            style={style}
+          >
+            {child}
+          </div>
+        );
+      })}
     </div>
   );
 }
