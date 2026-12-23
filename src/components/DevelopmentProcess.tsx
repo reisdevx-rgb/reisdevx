@@ -43,45 +43,71 @@ export function DevelopmentProcess() {
     const section = root.current;
     const timeline = list.current;
     if (!section || !timeline) return;
+
     const items = Array.from(timeline.children) as HTMLElement[];
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const small = window.matchMedia("(max-width: 900px)");
-    
+    const supportsSticky = typeof CSS !== "undefined" && CSS.supports("position", "sticky");
     let frame = 0;
     let current = -1;
+
     const update = () => {
       frame = 0;
-      const compact = motion.matches || !CSS.supports("overflow", "clip");
-      section.dataset.static = compact ? "true" : "false";
-      let next = 4;
-      let progress = 1;
-      if (!compact) {
-        const height = window.innerHeight;
-        const anchor = small.matches
-          ? Math.min(height - 55, 84 + (visual.current?.offsetHeight ?? 240) + (height - 84 - (visual.current?.offsetHeight ?? 240)) * .48)
-          : height * .54;
-        const centers = items.map(item => {
-          const r = item.getBoundingClientRect();
-          return r.top + r.height / 2;
-        });
-        next = centers.reduce((best, value, i) => Math.abs(value - anchor) < Math.abs(centers[best] - anchor) ? i : best, 0);
-        progress = Math.max(0, Math.min(1, (anchor - centers[0]) / Math.max(1, centers[4] - centers[0])));
-      }
+      const height = window.innerHeight || document.documentElement.clientHeight;
+      const visualHeight = visual.current?.getBoundingClientRect().height ?? 240;
+      const anchor = small.matches
+        ? Math.min(height - 55, 84 + visualHeight + (height - 84 - visualHeight) * 0.48)
+        : height * 0.54;
+
+      const centers = items.map((item) => {
+        const rect = item.getBoundingClientRect();
+        return rect.top + rect.height / 2;
+      }).filter(Number.isFinite);
+
+      if (!centers.length) return;
+
+      const next = centers.reduce(
+        (best, value, index) =>
+          Math.abs(value - anchor) < Math.abs(centers[best] - anchor) ? index : best,
+        0,
+      );
+      const first = centers[0];
+      const last = centers[centers.length - 1];
+      const progress = Math.max(0, Math.min(1, (anchor - first) / Math.max(1, last - first)));
+
+      // Keep scroll-linked stages active regardless of OS reduced-motion preference.
+      // That preference changes transition intensity in CSS, not the interaction itself.
+      section.dataset.static = supportsSticky ? "false" : "true";
       section.style.setProperty("--rdxp-progress", String(progress));
-      if (next !== current) { current = next; setStage(next); }
+      if (next !== current) {
+        current = next;
+        setStage(next);
+      }
     };
-    const queue = () => { if (!frame) frame = window.requestAnimationFrame(update); };
+
+    const queue = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+
     window.addEventListener("scroll", queue, { passive: true });
+    // Capture scroll events from nested scrolling containers used by previews/layout shells.
+    document.addEventListener("scroll", queue, { passive: true, capture: true });
     window.addEventListener("resize", queue, { passive: true });
-    motion.addEventListener("change", queue);
-    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(queue) : null;
-    observer?.observe(section);
+    small.addEventListener("change", queue);
+
+    const resizeObserver = typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(queue)
+      : null;
+    resizeObserver?.observe(section);
+    items.forEach((item) => resizeObserver?.observe(item));
+
     update();
+
     return () => {
       window.removeEventListener("scroll", queue);
+      document.removeEventListener("scroll", queue, true);
       window.removeEventListener("resize", queue);
-      motion.removeEventListener("change", queue);
-      observer?.disconnect();
+      small.removeEventListener("change", queue);
+      resizeObserver?.disconnect();
       if (frame) window.cancelAnimationFrame(frame);
     };
   }, []);
