@@ -2,7 +2,7 @@ import { Children, useEffect, useRef, type CSSProperties } from "react";
 
 type RevealElement = HTMLDivElement;
 
-function useScrollVisibility(ref: React.RefObject<RevealElement | null>, once: boolean) {
+function useScrollVisibility(ref: { current: RevealElement | null }, once: boolean) {
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
@@ -12,80 +12,78 @@ function useScrollVisibility(ref: React.RefObject<RevealElement | null>, once: b
       element.dataset.rdxReveal = "visible";
     };
 
-    // Progressive enhancement: content is visible in the server-rendered HTML.
-    // Browsers without IntersectionObserver and reduced-motion users keep it visible.
+    // Server-rendered content remains visible unless motion enhancement is ready.
     if (motionPreference.matches || !("IntersectionObserver" in window)) {
       setVisible();
-      element.dataset.rdxMotionReady = "false";
+      element.dataset.rdxMotionArmed = "false";
       return;
     }
 
     let disposed = false;
-    let readyFrame = 0;
+    let armed = false;
+    let queuedReveal = false;
+    let armFrame = 0;
     let revealFrame = 0;
-    let deferredRevealFrame = 0;
     let observer: IntersectionObserver | undefined;
 
-    const isInitiallyVisible = () => {
+    const isInView = () => {
       const rect = element.getBoundingClientRect();
       return rect.top < window.innerHeight * 0.9 && rect.bottom > 0;
     };
 
-    const initiallyVisible = isInitiallyVisible();
+    const initiallyVisible = isInView();
     element.dataset.rdxReveal = "pending";
-    element.dataset.rdxMotionReady = "false";
+    element.dataset.rdxMotionArmed = "false";
 
     const reveal = () => {
       if (disposed) return;
+      if (!armed) {
+        queuedReveal = true;
+        return;
+      }
       setVisible();
       if (once) observer?.unobserve(element);
     };
 
-    // Set the hidden starting state before enabling transitions. This avoids
-    // animating content out of view during hydration, while still animating
-    // the first viewport once React has mounted.
-    readyFrame = window.requestAnimationFrame(() => {
+    observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry || disposed) return;
+        if (entry.isIntersecting) {
+          reveal();
+        } else if (!once && armed) {
+          element.dataset.rdxReveal = "pending";
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -6% 0px" },
+    );
+
+    if (!initiallyVisible || !once) observer.observe(element);
+
+    // Arm transitions only after the hidden starting state has been committed.
+    // The second frame begins the reveal; this prevents a visible-to-hidden flash.
+    armFrame = window.requestAnimationFrame(() => {
       if (disposed) return;
-      element.dataset.rdxMotionReady = "true";
-      if (initiallyVisible) {
+      armed = true;
+      element.dataset.rdxMotionArmed = "true";
+      if (initiallyVisible || queuedReveal) {
         revealFrame = window.requestAnimationFrame(reveal);
       }
     });
 
-    if (!initiallyVisible || !once) {
-      observer = new IntersectionObserver(
-        ([entry]) => {
-          if (!entry || disposed) return;
-
-          if (entry.isIntersecting) {
-            if (element.dataset.rdxMotionReady === "true") {
-              reveal();
-            } else {
-              deferredRevealFrame = window.requestAnimationFrame(reveal);
-            }
-          } else if (!once && element.dataset.rdxMotionReady === "true") {
-            element.dataset.rdxReveal = "pending";
-          }
-        },
-        { threshold: 0.08, rootMargin: "0px 0px -6% 0px" },
-      );
-      observer.observe(element);
-    }
-
     const handleMotionPreference = (event: MediaQueryListEvent) => {
       if (!event.matches) return;
       observer?.disconnect();
+      armed = false;
+      element.dataset.rdxMotionArmed = "false";
       setVisible();
-      element.dataset.rdxMotionReady = "false";
     };
 
     motionPreference.addEventListener("change", handleMotionPreference);
 
     return () => {
       disposed = true;
-      window.cancelAnimationFrame(readyFrame);
+      window.cancelAnimationFrame(armFrame);
       window.cancelAnimationFrame(revealFrame);
-      window.cancelAnimationFrame(deferredRevealFrame);
       observer?.disconnect();
       motionPreference.removeEventListener("change", handleMotionPreference);
     };
@@ -122,7 +120,7 @@ export function ScrollReveal({
     <div
       ref={ref}
       data-rdx-reveal="visible"
-      data-rdx-motion-ready="false"
+      data-rdx-motion-armed="false"
       className={["rdx-motion-reveal w-full min-w-0 max-w-full", className].filter(Boolean).join(" ")}
       style={style}
     >
@@ -160,7 +158,7 @@ export function StaggerReveal({
     <div
       ref={ref}
       data-rdx-reveal="visible"
-      data-rdx-motion-ready="false"
+      data-rdx-motion-armed="false"
       className={["rdx-motion-stagger w-full min-w-0 max-w-full", className].filter(Boolean).join(" ")}
     >
       {items.map((child, index) => {
