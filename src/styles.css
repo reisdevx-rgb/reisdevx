@@ -311,34 +311,3 @@ main :where(.group, .portfolio-card):hover img {
     }
   }
 }
-
-
-/* Horizontal card rails shared by every StaggerReveal collection.
-   Desktop: cards sit side by side. Small screens: keep the row and allow
-   horizontal scrolling instead of stacking cards into a long vertical list. */
-.rdx-card-row {
-  display: grid !important;
-  grid-auto-flow: column !important;
-  grid-auto-columns: minmax(250px, 1fr) !important;
-  grid-template-columns: none !important;
-  align-items: stretch;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in srgb, var(--primary) 55%, transparent) transparent;
-  scroll-snap-type: x proximity;
-  padding-bottom: 0.75rem;
-}
-.rdx-card-row > * {
-  min-width: 0;
-  height: 100%;
-  scroll-snap-align: start;
-}
-@media (max-width: 767px) {
-  .rdx-card-row {
-    grid-auto-columns: minmax(min(82vw, 320px), 1fr) !important;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .rdx-card-row { scroll-behavior: auto; }
-}
