@@ -112,7 +112,7 @@
 .rdxp[data-static="true"] .rdxp-step-card {padding:12px 0}
 .rdxp[data-static="true"] .rdxp-layout {align-items:center}
 .rdxp[data-static="true"] .rdxp-visual * {transition:none}
-@media(prefers-reduced-motion:reduce),(max-height:620px) {
+@media(prefers-reduced-motion:reduce) {
  .rdxp-visual {position:relative;top:auto}
  .rdxp-step {min-height:0;padding-block:12px}
  .rdxp-step-card {padding:12px 0}
