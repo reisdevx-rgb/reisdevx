@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Shell } from "@/components/Shell";
+import "../home-redesign.css";
+import { DevelopmentProcess } from "@/components/DevelopmentProcess";
+import CursorRingField from "@/components/CursorRingField";
 import { ScrollReveal, StaggerReveal } from "@/components/ScrollReveal";
-import { InteractiveDots } from "@/components/InteractiveDots";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import { ArrowRight, ArrowDown, Zap, Shield, Award, HeartHandshake, X } from "lucide-react";
 import barbeariaImg from "@/assets/barbearia.png";
 import clinicaImg from "@/assets/clinica-medica.png";
@@ -18,14 +20,13 @@ const OG_IMAGE = "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/c94d2506-0
 export const Route = createFileRoute("/")({
   component: Index,
   head: () => {
-    const title = "ReisDevX | Criação de Sites Profissionais e Soluções Digitais";
-    const description = "A ReisDevX desenvolve sites profissionais, landing pages e sistemas web rápidos, modernos e otimizados para o Google. Solicite um orçamento.";
+    const title = "Criação de Sites em Itanhém - BA | ReisDevX";
+    const description = "Criação de sites profissionais, landing pages, lojas virtuais e sistemas web em Itanhém, Bahia. Atendimento remoto para empresas de todo o Brasil.";
     const url = "https://reisdevx.com.br/";
     return {
       meta: [
         { title },
         { name: "description", content: description },
-        { name: "keywords", content: "criação de sites, desenvolvimento web, criação de sites profissionais, landing pages, sistemas web, loja virtual, criação de sites para empresas, ReisDevX" },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:url", content: url },
@@ -36,81 +37,6 @@ export const Route = createFileRoute("/")({
         { name: "twitter:image", content: OG_IMAGE },
       ],
       links: [{ rel: "canonical", href: url }],
-      scripts: [
-        {
-          type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "LocalBusiness",
-            "@id": "https://reisdevx.com.br/#localbusiness",
-            name: "ReisDevX",
-            description,
-            url,
-            image: OG_IMAGE,
-            logo: OG_IMAGE,
-            telephone: "+55 73 98831-7569",
-            priceRange: "$$",
-            address: {
-              "@type": "PostalAddress",
-              addressLocality: "Itanhém",
-              addressRegion: "BA",
-              addressCountry: "BR",
-            },
-            areaServed: { "@type": "Country", name: "Brasil" },
-            openingHoursSpecification: [
-              {
-                "@type": "OpeningHoursSpecification",
-                dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                opens: "09:00",
-                closes: "18:00",
-              },
-            ],
-            contactPoint: [
-              {
-                "@type": "ContactPoint",
-                telephone: "+55 73 98831-7569",
-                contactType: "customer support",
-                areaServed: "BR",
-                availableLanguage: ["Portuguese"],
-              },
-            ],
-            sameAs: ["https://instagram.com/reisdevx"],
-          }),
-        },
-        {
-          type: "application/ld+json",
-          children: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: [
-              {
-                "@type": "Question",
-                name: "Qual o prazo médio de entrega de um site?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Sites institucionais entre 3 e 6 semanas. E-commerce entre 6 e 10 semanas. Projetos SaaS variam de 3 a 6 meses conforme escopo.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Vocês oferecem suporte após a entrega?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Sim. Todos os projetos incluem 30 dias de suporte gratuito e planos mensais de manutenção contínua.",
-                },
-              },
-              {
-                "@type": "Question",
-                name: "Os sites são otimizados para o Google?",
-                acceptedAnswer: {
-                  "@type": "Answer",
-                  text: "Sim. Cada projeto segue as melhores práticas de SEO técnico, performance (Core Web Vitals) e acessibilidade recomendadas pelo Google.",
-                },
-              },
-            ],
-          }),
-        },
-      ],
     };
   },
 });
@@ -125,9 +51,9 @@ const stats: { n?: string; icon?: string; l: string }[] = [
 
 
 const pillars = [
-  { icon: Zap, t: "Performance A+", d: "Sites rápidos, responsivos e desenvolvidos para oferecer uma navegação fluida." },
+  { icon: Zap, t: "Foco em Performance", d: "Sites rápidos, responsivos e desenvolvidos para oferecer uma navegação fluida." },
   { icon: Shield, t: "Confiabilidade Digital", d: "Soluções modernas desenvolvidas com foco em responsabilidade, qualidade e experiência do usuário." },
-  { icon: Award, t: "Design Premiado", d: "Interfaces premiadas que combinam estética editorial com conversão real." },
+  { icon: Award, t: "Design Personalizado", d: "Interfaces que combinam estética, identidade visual e foco na experiência do cliente." },
   { icon: HeartHandshake, t: "Suporte Contínuo", d: "Parceria de longo prazo com manutenção, atualizações e evolução constante." },
 ];
 
@@ -136,7 +62,21 @@ const projects = [
   { name: "Clínica Médica", tag: "Institucional", img: clinicaImg, url: "https://sitedeclinicamedica.lovable.app" },
 ];
 
+function subscribeTheme(notify: () => void) {
+  const observer = new MutationObserver(notify);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
+function readLightTheme() {
+  return document.documentElement.classList.contains("light");
+}
+// Previous hero effect is preserved in components/InteractiveDots.tsx and Git history.
+// Only CursorRingField is mounted here.
+const darkRingColors = ["#258aff", "#b5d7ff", "#325a9a"];
+const lightRingColors = ["#0057b8", "#2572bf", "#7295bf"];
+
 function Index() {
+  const lightTheme = useSyncExternalStore(subscribeTheme, readLightTheme, () => false);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
   useEffect(() => {
@@ -147,27 +87,41 @@ function Index() {
   return (
     <Shell>
       {/* HERO */}
-      <section className="hero-section relative flex min-h-[calc(100svh-5rem)] items-center overflow-hidden px-4 py-12 sm:px-6 lg:px-12">
-        <InteractiveDots />
-        <div aria-hidden="true" className="hero-atmosphere pointer-events-none absolute inset-0" />
-        <div className="absolute left-1/2 top-0 bottom-0 w-px bg-border/30" />
-        <div className="relative z-10 mx-auto w-full max-w-[1400px]">
-          <h1 className="hero-heading relative z-10 flex max-w-full flex-col break-words px-0 pt-8 font-display text-[clamp(2.25rem,10vw,10rem)] font-black leading-[0.95] sm:pl-4 md:pl-8 md:pr-4 lg:pl-12">
-            <span className="hero-word hero-word-one relative z-10">CONSTRUINDO</span>
-            <span className="hero-word hero-word-two relative z-30 -my-4 bg-gradient-to-r from-[var(--primary)] via-[#65c5ff] to-[var(--accent)] bg-[length:220%_100%] bg-clip-text py-4 text-transparent">IMPÉRIOS</span>
-            <span className="hero-word hero-word-three relative z-0">DIGITAIS</span>
-          </h1>
-          <div className="hero-copy mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:pl-4 md:pl-8 lg:pl-12">
-            <Link to="/contato" className="group inline-flex w-full max-w-full items-center justify-center gap-3 rounded-sm bg-[var(--primary)] px-6 py-4 text-center font-mono-label text-white transition-all hover:shadow-[0_0_25px_rgba(0,102,255,0.5)] sm:w-auto">
-              ORÇAMENTO
-            </Link>
-            <Link to="/portfolio" className="inline-flex w-full max-w-full items-center justify-center gap-3 rounded-sm border border-[var(--primary)] px-6 py-4 text-center font-mono-label text-[var(--primary)] transition-all hover:bg-[var(--primary)] hover:text-white sm:w-auto">
-              Ver Portfólio
-            </Link>
-          </div>
+      <section className="reisdevx-home relative flex min-h-[calc(100svh-5rem)] items-center overflow-hidden px-4 py-12 sm:px-6 lg:px-12">
+        <div className="home-ring-background" data-background-effect="cursor-ring-field" aria-hidden="true">
+          <CursorRingField
+            background="transparent"
+            colors={lightTheme ? lightRingColors : darkRingColors}
+            density={200}
+            dotSize={240}
+            speed={50}
+            cameraDistance={200}
+            ring={{ radius: 12, width: 9, push: 50, turbulence: 65 }}
+            style={{ minWidth: 0, minHeight: 0 }}
+          />
         </div>
-        <div className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2">
-          <ArrowDown className="h-4 w-4 animate-bounce" />
+        <div className="relative mx-auto max-w-[1400px] w-full">
+          <ScrollReveal delay={100}>
+            <h1 className="relative z-10 flex max-w-full flex-col break-words px-0 pt-8 font-display text-[clamp(2.25rem,10vw,10rem)] font-black leading-[0.95] sm:pl-4 md:pl-8 md:pr-4 lg:pl-12">
+              <span className="relative z-10">CONSTRUINDO</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--primary)] to-[var(--accent)] relative z-30 py-4 -my-4">IMPÉRIOS</span>
+              <span className="relative z-0">DIGITAIS</span>
+            </h1>
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-foreground/80 sm:pl-4 md:pl-8 lg:pl-12 md:text-lg">Criação de sites profissionais e desenvolvimento web em Itanhém, Bahia. Soluções digitais para empresas de todo o Brasil.</p>
+          </ScrollReveal>
+          <ScrollReveal delay={300}>
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:pl-4 md:pl-8 lg:pl-12">
+              <Link to="/contato" className="group inline-flex w-full max-w-full items-center justify-center gap-3 rounded-sm bg-[var(--primary)] px-6 py-4 text-center font-mono-label text-white transition-all hover:shadow-[0_0_25px_rgba(0,102,255,0.5)] sm:w-auto">
+                ORÇAMENTO
+              </Link>
+              <Link to="/portfolio" className="inline-flex w-full max-w-full items-center justify-center gap-3 rounded-sm border border-[var(--primary)] px-6 py-4 text-center font-mono-label text-[var(--primary)] transition-all hover:bg-[var(--primary)] hover:text-white sm:w-auto">
+                Ver Portfólio
+              </Link>
+            </div>
+          </ScrollReveal>
+        </div>
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+          <ArrowDown className="w-4 h-4 animate-bounce" />
         </div>
       </section>
 
@@ -244,8 +198,11 @@ function Index() {
         </div>
       </section>
 
+      {/* PROCESSO DE DESENVOLVIMENTO */}
+      <DevelopmentProcess />
+
       {/* PROJETOS */}
-      <section className="border-t border-border px-4 py-20 sm:px-6 md:py-28 lg:px-12 lg:py-32">
+      <section className="home-projects border-t border-border px-4 py-20 sm:px-6 md:py-28 lg:px-12 lg:py-32">
         <div className="mx-auto max-w-[1400px]">
           <ScrollReveal>
              <div className="mb-12 grid gap-6 sm:mb-16 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
@@ -282,13 +239,14 @@ function Index() {
 
 
       {/* CTA */}
-      <section className="relative overflow-hidden border-t border-border bg-card px-4 py-20 text-foreground sm:px-6 md:py-28 lg:px-12 lg:py-32">
+      <section className="home-cta relative overflow-hidden border-t border-border bg-card px-4 py-20 text-foreground sm:px-6 md:py-28 lg:px-12 lg:py-32">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[var(--primary)]/10 blur-[120px] rounded-full pointer-events-none" />
         <div className="mx-auto max-w-[1400px] text-center relative z-10">
           <ScrollReveal>
             <div className="font-mono-label text-[var(--accent)] mb-6">Pronto para começar?</div>
             <h2 className="font-display text-4xl font-black sm:text-5xl md:text-7xl">Vamos construir <span className="text-[var(--primary)]">juntos.</span></h2>
-            <p className="text-muted-foreground mt-6 max-w-2xl mx-auto text-lg">Transforme sua visão em realidade digital. Nossa equipe está pronta para criar algo extraordinário.</p>
+            <p className="text-muted-foreground mt-6 max-w-2xl mx-auto text-lg">Transforme sua visão em realidade digital. Conheça nossos serviços ou consulte os guias para planejar seu investimento.</p>
+            <div className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm"><Link to="/servicos" className="underline underline-offset-4 hover:text-[var(--accent)]">Serviços de desenvolvimento web</Link><Link to="/blog/$slug" params={{slug:"quanto-custa-um-site-profissional"}} className="underline underline-offset-4 hover:text-[var(--accent)]">Quanto custa um site profissional?</Link><Link to="/blog/$slug" params={{slug:"criacao-de-sites-em-itanhem-bahia"}} className="underline underline-offset-4 hover:text-[var(--accent)]">Criação de sites em Itanhém</Link></div>
             <Link to="/contato" className="mt-10 inline-flex w-full max-w-sm items-center justify-center gap-3 rounded-sm bg-[var(--primary)] px-6 py-4 font-mono-label text-white transition-all hover:shadow-[0_0_25px_rgba(0,102,255,0.5)] sm:w-auto sm:px-8">
               ORÇAMENTO
             </Link>

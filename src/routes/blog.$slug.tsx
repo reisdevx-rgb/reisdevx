@@ -27,6 +27,10 @@ export const Route = createFileRoute("/blog/$slug")({
         { property: "og:type", content: "article" },
         { property: "article:published_time", content: post.date },
         { property: "article:section", content: post.category },
+        { property: "og:image", content: "https://reisdevx.com.br/apple-touch-icon.png" },
+        { property: "og:image:alt", content: "Logotipo ReisDevX" },
+        { name: "twitter:card", content: "summary" },
+        { name: "twitter:image", content: "https://reisdevx.com.br/apple-touch-icon.png" },
         { name: "twitter:title", content: title },
         { name: "twitter:description", content: post.description },
       ],
@@ -40,11 +44,13 @@ export const Route = createFileRoute("/blog/$slug")({
             headline: post.title,
             description: post.description,
             datePublished: post.date,
-            author: { "@type": "Organization", name: "ReisDevX" },
+            ...(post.updated ? { dateModified: post.updated } : {}),
+            inLanguage: "pt-BR",
+            author: { "@type": "Organization", name: "ReisDevX", url: "https://reisdevx.com.br/sobre" },
             publisher: {
               "@type": "Organization",
               name: "ReisDevX",
-              logo: { "@type": "ImageObject", url: "https://reisdevx.com.br/favicon.png" },
+              logo: { "@type": "ImageObject", url: "https://reisdevx.com.br/apple-touch-icon.png" },
             },
             mainEntityOfPage: { "@type": "WebPage", "@id": url },
             articleSection: post.category,
@@ -83,7 +89,8 @@ function PostNotFound() {
 
 function BlogPost() {
   const { post } = Route.useLoaderData();
-  const related = getAllPosts().filter((p) => p.slug !== post.slug).slice(0, 2);
+  const all = getAllPosts().filter((p) => p.slug !== post.slug);
+  const related = post.relatedSlugs?.length ? post.relatedSlugs.map(getPostBySlug).filter((p): p is NonNullable<typeof p> => Boolean(p)) : all.filter((p) => p.category === post.category).concat(all.filter((p) => p.category !== post.category)).slice(0, 3);
 
   return (
     <Shell>
@@ -99,8 +106,10 @@ function BlogPost() {
               <span className="text-[var(--accent)]">{post.category}</span>
               <span className="flex items-center gap-1.5">
                 <Calendar className="w-3 h-3" />
-                {new Date(post.date).toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" })}
+                {new Date(post.date + "T12:00:00Z").toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric", timeZone: "UTC" })}
               </span>
+              <Link to="/sobre">Por ReisDevX</Link>
+              {post.updated && <span>Atualizado em {new Date(post.updated + "T12:00:00Z").toLocaleDateString("pt-BR", {timeZone: "UTC"})}</span>}
               <span className="flex items-center gap-1.5">
                 <Clock className="w-3 h-3" />
                 {post.readMinutes} min de leitura
@@ -132,20 +141,21 @@ function BlogPost() {
             ))}
           </div>
 
+          {post.sources?.length ? <section className="mt-12"><h2 className="font-display text-xl font-bold">Referências</h2><ul className="mt-3 space-y-2">{post.sources.map(source => <li key={source.url}><a className="text-[var(--accent)] underline" href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}</ul></section> : null}
           <ScrollReveal>
             <div className="mt-20 p-8 md:p-10 border border-[var(--accent)]/40 rounded-sm bg-gradient-to-br from-[var(--accent)]/5 to-transparent">
               <span className="font-mono-label text-xs text-[var(--accent)]">/ VAMOS CONVERSAR</span>
-              <h3 className="mt-3 font-display text-2xl md:text-3xl font-bold tracking-tight">
+              <h2 className="mt-3 font-display text-2xl md:text-3xl font-bold tracking-tight">
                 Pronto para tirar seu projeto do papel?
-              </h3>
+              </h2>
               <p className="mt-3 text-foreground/70">
                 A ReisDevX transforma ideias em produtos digitais que geram autoridade e vendas.
               </p>
               <Link
-                to="/contato"
+                to={post.destination || "/contato"}
                 className="mt-6 inline-flex items-center gap-2 bg-[var(--primary)] text-white font-mono-label px-5 py-3 rounded-sm hover:shadow-[0_0_20px_rgba(0,102,255,0.4)] transition-all"
               >
-                SOLICITAR ORÇAMENTO
+                {post.destination === "/plaquinhas" ? "CONHECER PLAQUINHAS NFC" : post.destination === "/servicos" ? "CONHECER NOSSOS SERVIÇOS" : "SOLICITAR ORÇAMENTO"}
               </Link>
             </div>
           </ScrollReveal>
@@ -159,7 +169,7 @@ function BlogPost() {
               <span className="font-mono-label text-xs text-[var(--accent)]">/ LEITURAS RELACIONADAS</span>
               <h2 className="mt-3 font-display text-2xl md:text-3xl font-bold tracking-tight">Continue explorando</h2>
             </ScrollReveal>
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+            <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
               {related.map((p) => (
                 <Link
                   key={p.slug}

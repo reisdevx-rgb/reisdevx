@@ -15,7 +15,6 @@ export const Route = createFileRoute("/servicos")({
       meta: [
         { title },
         { name: "description", content: description },
-        { name: "keywords", content: "criação de sites, landing pages, loja virtual, sistemas web, SEO, manutenção de sites, desenvolvimento web" },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
         { property: "og:url", content: url },
@@ -44,12 +43,12 @@ export const Route = createFileRoute("/servicos")({
             "@context": "https://schema.org",
             "@type": "ItemList",
             itemListElement: [
-              { "@type": "Service", position: 1, name: "Criação de Sites Institucionais", provider: { "@type": "Organization", name: "ReisDevX" }, areaServed: "BR" },
-              { "@type": "Service", position: 2, name: "Landing Pages de Alta Conversão", provider: { "@type": "Organization", name: "ReisDevX" }, areaServed: "BR" },
-              { "@type": "Service", position: 3, name: "Sistemas Web e SaaS", provider: { "@type": "Organization", name: "ReisDevX" }, areaServed: "BR" },
-              { "@type": "Service", position: 4, name: "Loja Virtual / E-commerce", provider: { "@type": "Organization", name: "ReisDevX" }, areaServed: "BR" },
-              { "@type": "Service", position: 5, name: "SEO e Performance", provider: { "@type": "Organization", name: "ReisDevX" }, areaServed: "BR" },
-              { "@type": "Service", position: 6, name: "Manutenção de Sites", provider: { "@type": "Organization", name: "ReisDevX" }, areaServed: "BR" },
+              { "@type": "Service", position: 1, name: "Criação de Sites Institucionais", provider: { "@id": "https://reisdevx.com.br/#organization" }, areaServed: "BR" },
+              { "@type": "Service", position: 2, name: "Landing Pages de Alta Conversão", provider: { "@id": "https://reisdevx.com.br/#organization" }, areaServed: "BR" },
+              { "@type": "Service", position: 3, name: "Sistemas Web e SaaS", provider: { "@id": "https://reisdevx.com.br/#organization" }, areaServed: "BR" },
+              { "@type": "Service", position: 4, name: "Loja Virtual / E-commerce", provider: { "@id": "https://reisdevx.com.br/#organization" }, areaServed: "BR" },
+              { "@type": "Service", position: 5, name: "SEO e Performance", provider: { "@id": "https://reisdevx.com.br/#organization" }, areaServed: "BR" },
+              { "@type": "Service", position: 6, name: "Manutenção de Sites", provider: { "@id": "https://reisdevx.com.br/#organization" }, areaServed: "BR" },
             ],
           }),
         },
@@ -60,12 +59,12 @@ export const Route = createFileRoute("/servicos")({
 
 
 const services = [
-  { n: "01", icon: Globe, t: "Sites Institucionais", s: "Presença digital de alto impacto", m: "< 1.5s", l: "Tempo de carregamento" },
-  { n: "02", icon: ShoppingBag, t: "E-commerce", s: "Lojas que vendem enquanto você dorme", m: "+340%", l: "Aumento médio em conversão" },
-  { n: "03", icon: BarChart3, t: "Plataformas SaaS", s: "Software que escala sem limites", m: "99.9%", l: "SLA de uptime garantido" },
-  { n: "04", icon: Layers, t: "Landing Pages", s: "Páginas que convertem com cirurgia", m: "4.8x", l: "ROI médio dos clientes" },
-  { n: "05", icon: Smartphone, t: "Web Apps", s: "Aplicações com alma de produto", m: "60fps", l: "Fluidez de interface" },
-  { n: "06", icon: Compass, t: "Consultoria Digital", s: "Estratégia antes de execução", m: "2 sem.", l: "Prazo de entrega do diagnóstico" },
+  { n: "01", icon: Globe, t: "Sites Institucionais", s: "Presença digital de alto impacto", m: "SEO", l: "Estrutura para busca" },
+  { n: "02", icon: ShoppingBag, t: "E-commerce", s: "Lojas que vendem enquanto você dorme", m: "Loja", l: "Catálogo e vendas" },
+  { n: "03", icon: BarChart3, t: "Plataformas SaaS", s: "Software que escala sem limites", m: "SaaS", l: "Soluções sob medida" },
+  { n: "04", icon: Layers, t: "Landing Pages", s: "Páginas que convertem com cirurgia", m: "Leads", l: "Foco em conversão" },
+  { n: "05", icon: Smartphone, t: "Web Apps", s: "Aplicações com alma de produto", m: "Web", l: "Experiência responsiva" },
+  { n: "06", icon: Compass, t: "Consultoria Digital", s: "Estratégia antes de execução", m: "Plano", l: "Diagnóstico e estratégia" },
 ];
 
 const process = [
@@ -87,7 +86,8 @@ function Servicos() {
             </div>
           </ScrollReveal>
           <ScrollReveal delay={150}>
-            <p className="text-lg text-muted-foreground">Soluções digitais de alta engenharia para empresas que se recusam a ser medianas. Clique em cada serviço para ver os detalhes completos.</p>
+            <p className="text-lg text-muted-foreground">Desenvolvemos sites institucionais, lojas virtuais, landing pages e sistemas web sob medida. A ReisDevX atua em Itanhém, Bahia, com atendimento remoto em todo o Brasil.</p>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm"><Link to="/blog/$slug" params={{slug:"quanto-custa-um-site-profissional"}} className="underline underline-offset-4 text-[var(--accent)]">Guia de preços de sites</Link><Link to="/blog/$slug" params={{slug:"como-contratar-desenvolvedor-de-sites"}} className="underline underline-offset-4 text-[var(--accent)]">Como contratar um desenvolvedor</Link></div>
           </ScrollReveal>
         </div>
       </section>
