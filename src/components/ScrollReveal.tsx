@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Children, useEffect, useRef, useState } from "react";
 
 interface ScrollRevealProps {
   children: React.ReactNode;
@@ -7,6 +7,37 @@ interface ScrollRevealProps {
   duration?: number;
   distance?: number;
   once?: boolean;
+}
+
+function useRevealObserver(
+  element: HTMLElement | null,
+  onChange: (visible: boolean) => void,
+  once: boolean,
+) {
+  useEffect(() => {
+    if (!element) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reducedMotion.matches || !("IntersectionObserver" in window)) {
+      onChange(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          onChange(true);
+          if (once) observer.unobserve(element);
+        } else if (!once) {
+          onChange(false);
+        }
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" },
+    );
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [element, once, onChange]);
 }
 
 export function ScrollReveal({
@@ -21,36 +52,40 @@ export function ScrollReveal({
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    const element = ref.current;
+    if (!element) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reducedMotion.matches || !("IntersectionObserver" in window)) {
+      setVisible(true);
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setVisible(true);
-          if (once) observer.unobserve(el);
+          if (once) observer.unobserve(element);
         } else if (!once) {
           setVisible(false);
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" },
     );
 
-    observer.observe(el);
+    observer.observe(element);
     return () => observer.disconnect();
   }, [once]);
 
   const style: React.CSSProperties = {
     opacity: visible ? 1 : 0,
-    transform: visible ? "translateY(0)" : `translateY(${distance}px)`,
+    transform: visible ? "translate3d(0, 0, 0)" : `translate3d(0, ${distance}px, 0)`,
     transition: `opacity ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms, transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms`,
-    willChange: "opacity, transform",
+    willChange: visible ? "auto" : "opacity, transform",
   };
 
-  const responsiveClassName = ["min-w-0 max-w-full", className].filter(Boolean).join(" ");
-
   return (
-    <div ref={ref} className={responsiveClassName} style={style}>
+    <div ref={ref} className={["min-w-0 max-w-full", className].filter(Boolean).join(" ")} style={style}>
       {children}
     </div>
   );
@@ -70,46 +105,54 @@ export function StaggerReveal({
   children,
   className = "",
   itemClassName = "",
-  staggerDelay = 100,
+  staggerDelay = 70,
   baseDelay = 0,
   duration = 600,
   distance = 24,
 }: StaggerRevealProps) {
   const [visible, setVisible] = useState(false);
   const firstRef = useRef<HTMLDivElement | null>(null);
+  const items = Children.toArray(children);
 
   useEffect(() => {
-    const el = firstRef.current;
-    if (!el) return;
+    const element = firstRef.current;
+    if (!element) {
+      setVisible(true);
+      return;
+    }
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reducedMotion.matches || !("IntersectionObserver" in window)) {
+      setVisible(true);
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setVisible(true);
-          observer.unobserve(el);
+          observer.unobserve(element);
         }
       },
-      { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" },
     );
 
-    observer.observe(el);
+    observer.observe(element);
     return () => observer.disconnect();
   }, []);
 
-  const items = Array.isArray(children) ? children : [children];
-
   const wrapped = (
     <>
-      {items.map((child, i) => (
+      {items.map((child, index) => (
         <div
-          key={i}
-          ref={i === 0 ? firstRef : undefined}
+          key={child && typeof child === "object" && "key" in child && child.key ? child.key : index}
+          ref={index === 0 ? firstRef : undefined}
           className={["min-w-0 max-w-full", itemClassName].filter(Boolean).join(" ")}
           style={{
             opacity: visible ? 1 : 0,
-            transform: visible ? "translateY(0)" : `translateY(${distance}px)`,
-            transition: `opacity ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${baseDelay + i * staggerDelay}ms, transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${baseDelay + i * staggerDelay}ms`,
-            willChange: "opacity, transform",
+            transform: visible ? "translate3d(0, 0, 0)" : `translate3d(0, ${distance}px, 0)`,
+            transition: `opacity ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${baseDelay + index * staggerDelay}ms, transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1) ${baseDelay + index * staggerDelay}ms`,
+            willChange: visible ? "auto" : "opacity, transform",
           }}
         >
           {child}
@@ -118,8 +161,9 @@ export function StaggerReveal({
     </>
   );
 
-  if (className) {
-    return <div className={["min-w-0 max-w-full", className].filter(Boolean).join(" ")}>{wrapped}</div>;
-  }
-  return wrapped;
+  return className ? (
+    <div className={["min-w-0 max-w-full", className].filter(Boolean).join(" ")}>{wrapped}</div>
+  ) : (
+    wrapped
+  );
 }
