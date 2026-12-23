@@ -120,8 +120,8 @@ function Index() {
             </div>
           </ScrollReveal>
         </div>
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
-          <ArrowDown className="w-4 h-4 animate-bounce" />
+        <div className="home-scroll-cue absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+          <ArrowDown className="w-4 h-4" />
         </div>
       </section>
 
@@ -173,27 +173,14 @@ function Index() {
             {pillars.map((p, i) => (
               <div
                 key={p.t}
-                 className={`group relative overflow-hidden p-6 transition-transform duration-500 hover:-translate-y-2 sm:p-8 lg:p-10 ${i > 0 ? "md:border-l border-border" : ""}`}
+                 className={`group relative overflow-hidden p-6 sm:p-8 lg:p-10 ${i > 0 ? "md:border-l border-border" : ""}`}
               >
-                <div
-                  className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-700"
-                  style={{
-                    background:
-                      "radial-gradient(circle at 50% 40%, color-mix(in oklab, var(--primary) 18%, transparent) 0%, transparent 70%)",
-                  }}
-                />
-                <div className="pointer-events-none absolute -inset-10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 blur-3xl"
-                  style={{
-                    background:
-                      "radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--primary) 25%, transparent), transparent 60%)",
-                  }}
-                />
                 <p.icon
-                  className="w-8 h-8 text-[var(--primary)] transition-all duration-500 group-hover:scale-125 group-hover:rotate-6 group-hover:text-[var(--accent)] group-hover:drop-shadow-[0_0_12px_rgba(0,102,255,0.6)]"
+                  className="w-8 h-8 text-[var(--primary)] transition-[transform,color] duration-300 ease-out group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]"
                   strokeWidth={1.5}
                 />
-                <h3 className="font-display font-bold text-xl mt-6 transition-colors duration-500 group-hover:text-[var(--primary)]">{p.t}</h3>
-                <p className="text-muted-foreground mt-3 text-sm transition-colors duration-500 group-hover:text-foreground">{p.d}</p>
+                <h3 className="font-display font-bold text-xl mt-6 transition-colors duration-250 group-hover:text-[var(--primary)]">{p.t}</h3>
+                <p className="text-muted-foreground mt-3 text-sm transition-colors duration-250 group-hover:text-foreground">{p.d}</p>
               </div>
             ))}
         </StaggerReveal>
