@@ -21,42 +21,14 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     main.classList.remove("rdx-page-enter");
-    void main.offsetWidth;
-    if (!reducedMotion) main.classList.add("rdx-page-enter");
+    if (reducedMotion) return;
 
-    const targets = Array.from(
-      main.querySelectorAll<HTMLElement>(
-        "section:not(:has(.rdxp)):not(:has(.nfc-track)), article"
-      )
-    );
-
-    if (reducedMotion || !("IntersectionObserver" in window)) {
-      targets.forEach((target) => target.classList.remove("rdx-reveal-pending", "rdx-reveal-visible"));
-      return () => main.classList.remove("rdx-page-enter");
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const target = entry.target as HTMLElement;
-          target.classList.add("rdx-reveal-visible");
-          target.classList.remove("rdx-reveal-pending");
-          observer.unobserve(target);
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -7% 0px" }
-    );
-
-    targets.forEach((target) => {
-      target.classList.remove("rdx-reveal-visible");
-      target.classList.add("rdx-reveal-pending");
-      observer.observe(target);
+    const frame = window.requestAnimationFrame(() => {
+      main.classList.add("rdx-page-enter");
     });
 
     return () => {
-      observer.disconnect();
-      targets.forEach((target) => target.classList.remove("rdx-reveal-pending", "rdx-reveal-visible"));
+      window.cancelAnimationFrame(frame);
       main.classList.remove("rdx-page-enter");
     };
   }, [pathname]);
@@ -65,7 +37,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <div
       ref={motionRoot}
       data-page={page}
-      className={\`min-h-screen flex flex-col pt-20 bg-background selection:bg-[var(--primary)]/30 selection:text-[var(--accent)] overflow-x-clip\${isHome ? "" : " reisdevx-interior"}\`}
+      className={`min-h-screen flex flex-col pt-20 bg-background selection:bg-[var(--primary)]/30 selection:text-[var(--accent)] overflow-x-clip${isHome ? "" : " reisdevx-interior"}`}
     >
       <CursorDot />
       <Navbar />
