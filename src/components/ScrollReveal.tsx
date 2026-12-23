@@ -101,7 +101,7 @@ export function ScrollReveal({
   };
 
   return (
-    <div ref={ref} className={["min-w-0 max-w-full", className].filter(Boolean).join(" ")} style={style}>
+    <div ref={ref} className={["rdx-card-row min-w-0 max-w-full", className].filter(Boolean).join(" ")} style={style}>
       {children}
     </div>
   );
