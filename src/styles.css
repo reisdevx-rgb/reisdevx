@@ -181,12 +181,12 @@ a[href*="lovable.dev"][target="_blank"] {
   }
 }
 
-/* ReisDevX motion system — subtle, consistent and scroll-driven. */
+/* ReisDevX motion system — subtle, consistent and responsive. */
 :root {
-  --rdx-motion-fast: 180ms;
-  --rdx-motion-base: 320ms;
-  --rdx-motion-slow: 620ms;
-  --rdx-ease-out: cubic-bezier(.22, 1, .36, 1);
+  --rdx-motion-fast: 140ms;
+  --rdx-motion-base: 220ms;
+  --rdx-motion-slow: 520ms;
+  --rdx-ease-out: cubic-bezier(.16, 1, .3, 1);
 }
 
 /* Consistent micro-interactions across all routes. */
@@ -242,9 +242,6 @@ main :where(.group, .portfolio-card):hover img {
   from { opacity: 0; transform: translate3d(0, 18px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
-.reisdevx-interior main > section:first-child > div {
-  animation: rdx-page-intro 760ms var(--rdx-ease-out) both;
-}
 .nfc-page .nfc-hero-copy,
 .nfc-page .nfc-hero-art {
   animation: rdx-page-intro 820ms var(--rdx-ease-out) both;
@@ -258,8 +255,7 @@ main :where(.group, .portfolio-card):hover img {
     --rdx-motion-base: 1ms;
     --rdx-motion-slow: 1ms;
   }
-  .reisdevx-interior main > section:first-child > div,
-  .nfc-page .nfc-hero-copy,
+.nfc-page .nfc-hero-copy,
   .nfc-page .nfc-hero-art {
     animation: none !important;
   }
