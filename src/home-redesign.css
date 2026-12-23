@@ -17,6 +17,7 @@ body:has(.reisdevx-home) .reisdevx-home a[href='/contato'],body:has(.reisdevx-ho
 body:has(.reisdevx-home) .reisdevx-home a[href='/contato'] {background:#f5f7fa;color:#101722}
 body:has(.reisdevx-home) .reisdevx-home a[href='/portfolio'] {background:#0a14245c;border-color:#ffffff73;color:#fff}
 body:has(.reisdevx-home) .reisdevx-home a:hover {transform:translateY(-2px)}
+body:has(.reisdevx-home) .reisdevx-home .animate-bounce {animation:bounce 1.8s infinite;opacity:.9}
 body:has(.reisdevx-home) main >section:nth-of-type(2) {background:var(--home-bg);border:0;padding:22px 4vw 38px}
 body:has(.reisdevx-home) main >section:nth-of-type(2) >div {max-width:1260px;border-bottom:1px solid var(--home-line)}
 body:has(.reisdevx-home) main >section:nth-of-type(2) >div >div {min-height:135px;padding:26px 14px;border-color:var(--home-line)!important}
@@ -28,9 +29,9 @@ body:has(.reisdevx-home) main >section:nth-of-type(3) h2 {font-size:clamp(2.6rem
 body:has(.reisdevx-home) main >section:nth-of-type(3) p {color:var(--home-muted);font-size:clamp(.98rem,1.3vw,1.08rem);line-height:1.85}
 body:has(.reisdevx-home) main >section:nth-of-type(4) {background:linear-gradient(var(--home-raised),var(--home-bg));border-color:var(--home-line)}
 body:has(.reisdevx-home) main >section:nth-of-type(4)>div {max-width:1260px}
-body:has(.reisdevx-home) main >section:nth-of-type(4) .group {padding-block:58px;border-color:var(--home-line)!important}
+body:has(.reisdevx-home) main >section:nth-of-type(4) .group {padding-block:58px;border-color:var(--home-line)!important;transform:none!important}
 body:has(.reisdevx-home) main >section:nth-of-type(4) .group>div.absolute {display:none}
-body:has(.reisdevx-home) main >section:nth-of-type(4) .group>svg {width:29px;height:29px;color:#179cff;filter:none!important}
+body:has(.reisdevx-home) main >section:nth-of-type(4) .group>svg {width:29px;height:29px;color:#179cff;transform:none!important;filter:none!important}
 body:has(.reisdevx-home) main >section:nth-of-type(4) h3 {font-size:1.1rem;font-weight:650;letter-spacing:-.025em}
 body:has(.reisdevx-home) main >section:nth-of-type(4) p {color:var(--home-muted);line-height:1.75}
 body:has(.reisdevx-home) main >section.home-projects {background:var(--home-bg);border-color:var(--home-line);padding-block:clamp(75px,10vw,140px)}
@@ -76,19 +77,4 @@ body:has(.reisdevx-home) main >section.home-cta {color:var(--home-text)}
 /* Sticky sections need a non-scrolling ancestor. Clip only the horizontal axis. */
 @supports (overflow: clip) {
   div[data-page="/"], div[data-page="/"] > main { overflow-x: clip; overflow-y: visible; }
-}
-
-
-/* One quiet hero cue instead of an endless bounce loop. */
-@keyframes home-scroll-cue-in {
-  from { opacity: 0; }
-  to { opacity: .72; }
-}
-.home-scroll-cue {
-  opacity: 0;
-  animation: home-scroll-cue-in 560ms 820ms ease-out both;
-  color:var(--home-muted);
-}
-@media (prefers-reduced-motion:reduce) {
-  .home-scroll-cue { opacity: .72; animation: none; }
 }
