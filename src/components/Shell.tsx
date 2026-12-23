@@ -7,7 +7,7 @@ import "../interior-redesign.css";
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation();
-  const page = pathname.replace(/\\/+$/, "") || "/";
+  const page = pathname.replace(/\/+$/, "") || "/";
   const isHome = page === "/";
   const motionRoot = useRef<HTMLDivElement>(null);
 
@@ -15,7 +15,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   }, [pathname]);
 
-  // Activate real scroll-triggered reveals after each client-side route change.
   useEffect(() => {
     const main = motionRoot.current?.querySelector<HTMLElement>("main");
     if (!main) return;
@@ -66,7 +65,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <div
       ref={motionRoot}
       data-page={page}
-      className={`min-h-screen flex flex-col pt-20 bg-background selection:bg-[var(--primary)]/30 selection:text-[var(--accent)] overflow-x-clip${isHome ? "" : " reisdevx-interior"}`}
+      className={\`min-h-screen flex flex-col pt-20 bg-background selection:bg-[var(--primary)]/30 selection:text-[var(--accent)] overflow-x-clip\${isHome ? "" : " reisdevx-interior"}\`}
     >
       <CursorDot />
       <Navbar />
