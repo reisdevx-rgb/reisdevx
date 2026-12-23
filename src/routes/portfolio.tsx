@@ -96,8 +96,12 @@ function Portfolio() {
       </section>
 
       <section className="px-4 pb-20 sm:px-6 md:pb-24 lg:px-12">
-        <div className="mx-auto grid max-w-[1400px] gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <StaggerReveal staggerDelay={100}>
+        <div className="mx-auto max-w-[1400px]">
+          <StaggerReveal
+            staggerDelay={100}
+            className="grid w-full grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-2"
+            itemClassName="h-full min-w-0"
+          >
             {visible.map((p) => (
               <button
                 key={p.n}
