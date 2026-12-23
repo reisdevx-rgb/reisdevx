@@ -995,7 +995,10 @@ function __OriginkitBase_CursorRingField(props: CursorRingFieldProps) {
             }
         }
         resize()
-        const ro = new ResizeObserver(resize)
+        const ro = new ResizeObserver(() => {
+            resize()
+            if (motion.matches) requestFrame()
+        })
         ro.observe(canvas)
 
         /* ---- pointer. The ONLY interaction: the ring follows the cursor. No
@@ -1007,6 +1010,8 @@ function __OriginkitBase_CursorRingField(props: CursorRingFieldProps) {
         let follow = 0
 
         const onMove = (e: PointerEvent) => {
+            // This decorative field becomes static when the visitor requests less motion.
+            if (motion.matches) return
             const r = canvas.getBoundingClientRect()
             pointer.x = ((e.clientX - r.left) / Math.max(r.width, 1)) * 2 - 1
             pointer.y = -(((e.clientY - r.top) / Math.max(r.height, 1)) * 2 - 1)
@@ -1032,7 +1037,11 @@ function __OriginkitBase_CursorRingField(props: CursorRingFieldProps) {
         let ping = true
         let inView = true
         const observer = typeof IntersectionObserver !== "undefined"
-            ? new IntersectionObserver(([entry]) => { inView = entry.isIntersecting }, { rootMargin: "0px" })
+            ? new IntersectionObserver(([entry]) => {
+                inView = entry.isIntersecting
+                if (inView) requestFrame()
+                else stopFrame()
+            }, { rootMargin: "0px" })
             : null
         observer?.observe(host)
 
@@ -1055,7 +1064,7 @@ function __OriginkitBase_CursorRingField(props: CursorRingFieldProps) {
         )
 
         const frame = (now: number) => {
-            raf = requestAnimationFrame(frame)
+            raf = 0
             if (!inView || document.hidden) { last = 0; return }
             const L = live.current
 
@@ -1192,11 +1201,39 @@ function __OriginkitBase_CursorRingField(props: CursorRingFieldProps) {
             gl.uniform1f(renderProg.u.uTime, simTime)
 
             gl.drawArrays(gl.POINTS, 0, count)
+
+            // Continuous frames are only needed while motion is allowed.
+            // Reduced-motion users still get one stable render and normal resize updates.
+            if (!motion.matches) requestFrame()
         }
-        raf = requestAnimationFrame(frame)
+
+        const requestFrame = () => {
+            if (!raf && inView && !document.hidden) {
+                raf = requestAnimationFrame(frame)
+            }
+        }
+        const stopFrame = () => {
+            if (raf) cancelAnimationFrame(raf)
+            raf = 0
+            last = 0
+        }
+        const onMotionChange = () => {
+            stopFrame()
+            requestFrame()
+        }
+        const onVisibilityChange = () => {
+            if (document.hidden) stopFrame()
+            else requestFrame()
+        }
+
+        motion.addEventListener("change", onMotionChange)
+        document.addEventListener("visibilitychange", onVisibilityChange)
+        requestFrame()
 
         return () => {
-            cancelAnimationFrame(raf)
+            stopFrame()
+            motion.removeEventListener("change", onMotionChange)
+            document.removeEventListener("visibilitychange", onVisibilityChange)
             ro.disconnect()
             window.removeEventListener("pointermove", onMove)
             window.removeEventListener("blur", onLeave)
