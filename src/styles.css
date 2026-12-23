@@ -286,40 +286,29 @@ main :where(.group, .portfolio-card):hover img {
 
 /* Shared motion system: purposeful reveals and quiet, interruptible feedback. */
 @keyframes rdx-route-enter {
-  from { opacity: .86; }
+  from { opacity: .88; }
   to { opacity: 1; }
 }
 main.rdx-page-enter {
-  animation: rdx-route-enter 360ms var(--rdx-ease-out) both;
+  animation: rdx-route-enter 340ms var(--rdx-ease-out) both;
 }
 
 .rdx-motion-reveal,
 .rdx-motion-stagger > .rdx-motion-item {
   opacity: 1;
   transform: none;
+}
+.rdx-motion-reveal[data-rdx-motion-armed="true"],
+.rdx-motion-stagger[data-rdx-motion-armed="true"] > .rdx-motion-item {
   transition-property: opacity, transform;
   transition-duration: var(--rdx-reveal-duration, 520ms);
   transition-timing-function: var(--rdx-ease-out);
   transition-delay: var(--rdx-reveal-delay, 0ms);
 }
-
-.rdx-motion-reveal[data-rdx-motion-ready="false"][data-rdx-reveal="pending"],
-.rdx-motion-stagger[data-rdx-motion-ready="false"][data-rdx-reveal="pending"] > .rdx-motion-item {
+.rdx-motion-reveal[data-rdx-reveal="pending"],
+.rdx-motion-stagger[data-rdx-reveal="pending"] > .rdx-motion-item {
   opacity: 0;
   transform: translate3d(0, var(--rdx-reveal-distance, 16px), 0);
-  transition: none;
-}
-
-.rdx-motion-reveal[data-rdx-motion-ready="true"][data-rdx-reveal="pending"],
-.rdx-motion-stagger[data-rdx-motion-ready="true"][data-rdx-reveal="pending"] > .rdx-motion-item {
-  opacity: 0;
-  transform: translate3d(0, var(--rdx-reveal-distance, 16px), 0);
-}
-
-.rdx-motion-reveal[data-rdx-reveal="visible"],
-.rdx-motion-stagger[data-rdx-reveal="visible"] > .rdx-motion-item {
-  opacity: 1;
-  transform: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -330,14 +319,12 @@ main.rdx-page-enter {
     transform: scale(1.02);
   }
 }
-
 @media (hover: none) {
   main :where(.group, .portfolio-card, .nfc-model, .nfc-use-grid article):hover,
   main :where(.group, .portfolio-card):hover img {
     transform: none;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .rdx-motion-reveal,
   .rdx-motion-stagger > .rdx-motion-item,
