@@ -108,8 +108,8 @@ function Sobre() {
               <h2 className="font-display text-4xl font-black sm:text-5xl md:text-6xl">O que nos <span className="text-[var(--primary)]">define</span></h2>
             </div>
           </ScrollReveal>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border">
-            <StaggerReveal staggerDelay={100}>
+          <div className="border border-border bg-border">
+            <StaggerReveal staggerDelay={100} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px">
               {principles.map((p) => (
                  <div key={p.t} className="group relative overflow-hidden bg-card p-6 transition-transform duration-500 hover:-translate-y-2 sm:p-8 lg:p-10">
                   <div
@@ -208,8 +208,8 @@ function Sobre() {
             </div>
           </ScrollReveal>
 
-          <div className="mt-16 grid md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
-            <StaggerReveal staggerDelay={120} itemClassName="h-full">
+          <div className="mt-16">
+            <StaggerReveal staggerDelay={120} itemClassName="h-full" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
               {team.map((m) => (
                 <div
                   key={m.n}
