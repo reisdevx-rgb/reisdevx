@@ -101,8 +101,12 @@ function Contato() {
             <div className="font-mono-label text-[var(--accent)] mb-6">Vamos trabalhar juntos</div>
             <h1 className="font-display text-4xl font-black leading-[1] sm:text-5xl md:text-7xl">Protocolo <span className="text-[var(--primary)]">de Build</span></h1>
           </ScrollReveal>
-          <div className="mt-12 grid gap-px border border-border bg-border md:mt-16 md:grid-cols-2 lg:grid-cols-4">
-            <StaggerReveal staggerDelay={100}>
+          <div className="mt-12 border border-border bg-border md:mt-16">
+            <StaggerReveal
+              staggerDelay={100}
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px"
+              itemClassName="h-full min-w-0"
+            >
               {info.map((i) => (
                 <div key={i.t} className="bg-card p-6 transition-colors hover:bg-secondary sm:p-8">
                   <i.icon className="w-6 h-6 text-[var(--primary)]" strokeWidth={1.5} />
