@@ -7,7 +7,7 @@ export function CursorDot() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px) and (pointer: fine)");
+    const mq = window.matchMedia("(min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
     const update = () => setEnabled(mq.matches);
     update();
     mq.addEventListener("change", update);
