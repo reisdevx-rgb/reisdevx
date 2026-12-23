@@ -46,12 +46,12 @@ export function DevelopmentProcess() {
     const items = Array.from(timeline.children) as HTMLElement[];
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const small = window.matchMedia("(max-width: 900px)");
-    const short = window.matchMedia("(max-height: 620px)");
+    
     let frame = 0;
     let current = -1;
     const update = () => {
       frame = 0;
-      const compact = motion.matches || short.matches || !CSS.supports("overflow", "clip");
+      const compact = motion.matches || !CSS.supports("overflow", "clip");
       section.dataset.static = compact ? "true" : "false";
       let next = 4;
       let progress = 1;
