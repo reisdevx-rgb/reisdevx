@@ -365,3 +365,50 @@ body,
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* Floating WhatsApp button, present on every page. */
+.rdx-whatsapp {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  height: 56px;
+  min-width: 56px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  box-shadow: 0 12px 30px -10px rgba(37, 211, 102, .65), 0 4px 12px rgba(0, 0, 0, .25);
+  transition: transform 320ms var(--rdx-ease-out), box-shadow 320ms var(--rdx-ease-out), background-color 200ms ease;
+  animation: rdx-whatsapp-enter 600ms var(--rdx-ease-out) 900ms both;
+}
+.rdx-whatsapp svg { width: 24px; height: 24px; flex: none; }
+.rdx-whatsapp span {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  transition: max-width 320ms var(--rdx-ease-out), opacity 220ms ease, margin-left 320ms var(--rdx-ease-out);
+}
+.rdx-whatsapp:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .rdx-whatsapp:hover {
+    transform: translateY(-3px);
+    background: #1ebe5a;
+    box-shadow: 0 18px 36px -10px rgba(37, 211, 102, .8), 0 6px 14px rgba(0, 0, 0, .28);
+  }
+  .rdx-whatsapp:hover span { max-width: 100px; opacity: 1; margin-left: 10px; }
+}
+.rdx-whatsapp:active { transform: scale(.96); }
+@keyframes rdx-whatsapp-enter {
+  from { opacity: 0; transform: translateY(16px) scale(.85); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rdx-whatsapp { animation: none; }
+  .rdx-whatsapp:hover { transform: none; }
+}

@@ -1,6 +1,7 @@
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { CursorDot } from "./CursorDot";
+import { WhatsAppButton } from "./WhatsAppButton";
 import { useLocation } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import "../interior-redesign.css";
@@ -47,6 +48,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <Navbar />
       <main className="flex-1 overflow-x-clip">{children}</main>
       <Footer />
+      <WhatsAppButton />
     </div>
   );
 }
