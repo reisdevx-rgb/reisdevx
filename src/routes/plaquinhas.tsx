@@ -71,27 +71,42 @@ function ScrollProduct() {
     if(!section||!visual)return;
     const reduce=window.matchMedia("(prefers-reduced-motion: reduce)");
     let raf=0, previous=-1;
+    // The scene eases toward the scroll position instead of tracking it 1:1, so
+    // the plaque turns and lifts on a glide rather than snapping to the wheel.
+    let shown=0, target=0, glideRaf=0, glideLast=0;
     const draw=()=>{
       raf=0;
       const rect=section.getBoundingClientRect();
       const travel=Math.max(1,rect.height-visual.offsetHeight-90);
-      const p=Math.max(0,Math.min(1,(90-rect.top)/travel));
-      const next=Math.min(3,Math.floor(p*4));
+      target=Math.max(0,Math.min(1,(90-rect.top)/travel));
+      const next=Math.min(3,Math.floor(target*4));
+      if(next!==previous){previous=next;setStage(next);}
+    };
+    const glide=(now:number)=>{
+      const dt=glideLast?Math.min((now-glideLast)/16.67,4):1;
+      glideLast=now;
+      shown+=(target-shown)*(1-Math.pow(1-0.09,dt));
+      const p=shown;
       section.style.setProperty("--nfc-progress",String(p));
       visual.style.setProperty("--spin", (Math.sin(p*Math.PI*2)*22-12)+"deg");
       visual.style.setProperty("--lift", (Math.sin(p*Math.PI)*-14)+"px");
       visual.style.setProperty("--approach", String(Math.max(0,1-Math.abs(p-.38)*6)));
       visual.style.setProperty("--scan", String(Math.max(0,1-Math.abs(p-.65)*6)));
-      if(next!==previous){previous=next;setStage(next);}
+      if(Math.abs(target-shown)<0.0008){
+        shown=target;
+        section.style.setProperty("--nfc-progress",String(shown));
+        glideRaf=0;glideLast=0;return;
+      }
+      glideRaf=requestAnimationFrame(glide);
     };
-    const queue=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+    const queue=()=>{if(!raf)raf=requestAnimationFrame(draw);if(!glideRaf)glideRaf=requestAnimationFrame(glide)};
     const sync=()=>{section.dataset.reduced=reduce.matches?"true":"false";queue()};
     window.addEventListener("scroll",queue,{passive:true});
     window.addEventListener("resize",queue,{passive:true});
     reduce.addEventListener("change",sync);
     const observer=new ResizeObserver(queue);observer.observe(section);observer.observe(visual);
     sync();
-    return()=>{window.removeEventListener("scroll",queue);window.removeEventListener("resize",queue);reduce.removeEventListener("change",sync);observer.disconnect();if(raf)cancelAnimationFrame(raf)};
+    return()=>{window.removeEventListener("scroll",queue);window.removeEventListener("resize",queue);reduce.removeEventListener("change",sync);observer.disconnect();if(raf)cancelAnimationFrame(raf);if(glideRaf)cancelAnimationFrame(glideRaf)};
   },[]);
   return <section className="nfc-experience" aria-labelledby="nfc-experience-title">
     <div className="nfc-container"><span className="nfc-kicker">TECNOLOGIA POR APROXIMAÇÃO</span><h2 id="nfc-experience-title">Veja como <em>funciona.</em></h2><p className="nfc-muted">Role a página para explorar cada detalhe.</p></div>

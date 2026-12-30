@@ -26,7 +26,10 @@ function useScrollVisibility(ref: React.RefObject<RevealElement | null>, once: b
           element.dataset.rdxReveal = "pending";
         }
       },
-      { threshold: 0.01, rootMargin: "0px 0px -8% 0px" },
+      // Trigger once the section is properly on screen, so the glide is seen
+      // from its start instead of finishing while the visitor is still scrolling
+      // towards it.
+      { threshold: 0, rootMargin: "0px 0px -14% 0px" },
     );
     observer.observe(element);
 
@@ -47,8 +50,8 @@ export function ScrollReveal({
   children,
   className = "",
   delay = 0,
-  duration = 760,
-  distance = 32,
+  duration = 900,
+  distance = 24,
   once = true,
 }: ScrollRevealProps) {
   const ref = useRef<RevealElement>(null);
@@ -88,10 +91,10 @@ export function StaggerReveal({
   children,
   className = "",
   itemClassName = "",
-  staggerDelay = 90,
+  staggerDelay = 110,
   baseDelay = 0,
-  duration = 680,
-  distance = 28,
+  duration = 820,
+  distance = 22,
   once = true,
 }: StaggerRevealProps) {
   const ref = useRef<RevealElement>(null);
