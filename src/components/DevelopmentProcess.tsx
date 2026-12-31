@@ -49,13 +49,6 @@ export function DevelopmentProcess() {
     const supportsSticky = typeof CSS !== "undefined" && CSS.supports("position", "sticky");
     let frame = 0;
     let current = -1;
-    // The bar eases toward wherever the scroll says it should be. Writing the
-    // raw scroll value straight into the CSS variable made it jump with the
-    // wheel, which is what read as a stiff animation.
-    let shown = 0;
-    let target = 0;
-    let glideFrame = 0;
-    let glideLast = 0;
 
     const update = () => {
       frame = 0;
@@ -79,35 +72,20 @@ export function DevelopmentProcess() {
       );
       const first = centers[0];
       const last = centers[centers.length - 1];
-      target = Math.max(0, Math.min(1, (anchor - first) / Math.max(1, last - first)));
+      const progress = Math.max(0, Math.min(1, (anchor - first) / Math.max(1, last - first)));
 
       // Keep scroll-linked stages active regardless of OS reduced-motion preference.
       // That preference changes transition intensity in CSS, not the interaction itself.
       section.dataset.static = supportsSticky ? "false" : "true";
+      section.style.setProperty("--rdxp-progress", String(progress));
       if (next !== current) {
         current = next;
         setStage(next);
       }
     };
 
-    const glide = (now: number) => {
-      const dt = glideLast ? Math.min((now - glideLast) / 16.67, 4) : 1;
-      glideLast = now;
-      shown += (target - shown) * (1 - Math.pow(1 - 0.09, dt));
-      if (Math.abs(target - shown) < 0.0008) {
-        shown = target;
-        section.style.setProperty("--rdxp-progress", String(shown));
-        glideFrame = 0;
-        glideLast = 0;
-        return;
-      }
-      section.style.setProperty("--rdxp-progress", shown.toFixed(4));
-      glideFrame = window.requestAnimationFrame(glide);
-    };
-
     const queue = () => {
       if (!frame) frame = window.requestAnimationFrame(update);
-      if (!glideFrame) glideFrame = window.requestAnimationFrame(glide);
     };
 
     window.addEventListener("scroll", queue, { passive: true });
@@ -131,7 +109,6 @@ export function DevelopmentProcess() {
       small.removeEventListener("change", queue);
       resizeObserver?.disconnect();
       if (frame) window.cancelAnimationFrame(frame);
-      if (glideFrame) window.cancelAnimationFrame(glideFrame);
     };
   }, []);
 

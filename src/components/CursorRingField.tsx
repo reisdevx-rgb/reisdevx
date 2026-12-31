@@ -36,8 +36,8 @@ import { useEffect, useRef } from "react"
  * gesture state. A pointer over the component is ray-cast onto the field plane
  * and the ring eases toward that point on a 130ms time constant, with a small
  * noise jitter riding on top. With no pointer — which is every frame on the
- * Framer canvas — the ring keeps travelling a two-orbit idle path, so the scene
- * is never dead and the canvas and the preview agree. A
+ * Framer canvas — the ring wanders on two slow 1D value-noise walks at 0.01
+ * instead, so the scene is never dead and the canvas and the preview agree. A
  * single eased `follow` scalar crosses between the two, target AND rate, so the
  * pointer arriving or leaving never steps the ring.
  *
@@ -85,9 +85,8 @@ const CURSOR_REACH = 0.175 // the source's cursor→ring gain. NOT 1/WORLD.
  * pointer crossing the frame in half a second left it a full frame-width behind.
  * That is what read as the ring not tracking the cursor.
  *
- * WANDER_LERP is 0.02: with no pointer the ring is not chasing anything, but it
- * is still travelling its idle path, and at 0.01 the relaxation low-passed that
- * path down to a drift too slow to read as movement.
+ * WANDER_LERP stays the source's 0.01: with no pointer the ring is not chasing
+ * anything, and the slow drift IS the resting look.
  *
  * HANDOVER blends between the two targets AND between the two rates when the
  * pointer arrives or leaves, so neither the position nor the responsiveness
@@ -95,7 +94,7 @@ const CURSOR_REACH = 0.175 // the source's cursor→ring gain. NOT 1/WORLD.
  * to the pointer in one frame.
  */
 const CURSOR_LERP = 0.12
-const WANDER_LERP = 0.02
+const WANDER_LERP = 0.01
 const HANDOVER_LERP = 0.08
 /**
  * The noise garnish riding on the cursor-driven ring, in ring space.
@@ -1093,15 +1092,8 @@ function __OriginkitBase_CursorRingField(props: CursorRingFieldProps) {
                 ((pointer.over ? 1 : 0) - follow) *
                 (1 - Math.pow(1 - HANDOVER_LERP, dt * 60))
 
-            // Idle path: two out-of-phase orbits at different rates. The single
-            // value-noise walk it replaces kept the ring inside a pocket about a
-            // sixth of the frame tall, so with the pointer gone it read as still.
-            // These sweep a visible loop across the field and never close on a
-            // short cycle. `wx`/`wy` still drive the cursor jitter below.
-            const wanderX =
-                Math.sin(wander * 0.75) * 0.3 + Math.sin(wander * 0.31 + 1.3) * 0.16
-            const wanderY =
-                Math.cos(wander * 0.58) * 0.19 + Math.sin(wander * 0.27 + 0.8) * 0.1
+            const wanderX = wx * 0.2
+            const wanderY = wy * 0.1
             let tx = wanderX
             let ty = wanderY
             if (follow > 0.0001) {
