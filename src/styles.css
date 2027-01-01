@@ -367,11 +367,14 @@ body,
 }
 
 /* Floating WhatsApp button, present on every page. */
-.rdx-whatsapp {
+.rdx-whatsapp-wrap {
   position: fixed;
   right: max(20px, env(safe-area-inset-right));
   bottom: max(20px, env(safe-area-inset-bottom));
   z-index: 40;
+  animation: rdx-whatsapp-hop 1.5s var(--rdx-ease-out) 1500ms infinite;
+}
+.rdx-whatsapp {
   display: inline-flex;
   align-items: center;
   height: 56px;
@@ -387,11 +390,6 @@ body,
   animation: rdx-whatsapp-enter 600ms var(--rdx-ease-out) 900ms both;
 }
 .rdx-whatsapp svg { width: 24px; height: 24px; flex: none; }
-.rdx-whatsapp-inner {
-  display: inline-flex;
-  align-items: center;
-  animation: rdx-whatsapp-hop 1.5s var(--rdx-ease-out) 1500ms infinite;
-}
 .rdx-whatsapp-label {
   max-width: 0;
   overflow: hidden;
@@ -432,7 +430,7 @@ body,
   /* The hop is this button's own cue, so it keeps playing even here — just
      smaller. The extra specificity beats the page-wide reduced-motion resets
      in home-redesign.css and interior-redesign.css. */
-  html body .rdx-whatsapp .rdx-whatsapp-inner {
+  html body .rdx-whatsapp-wrap {
     animation: rdx-whatsapp-hop-soft 1.5s var(--rdx-ease-out) 1500ms infinite !important;
   }
   .rdx-whatsapp:hover { transform: none; }
