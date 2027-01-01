@@ -387,7 +387,12 @@ body,
   animation: rdx-whatsapp-enter 600ms var(--rdx-ease-out) 900ms both;
 }
 .rdx-whatsapp svg { width: 24px; height: 24px; flex: none; }
-.rdx-whatsapp span {
+.rdx-whatsapp-inner {
+  display: inline-flex;
+  align-items: center;
+  animation: rdx-whatsapp-hop 4.2s var(--rdx-ease-out) 2s infinite;
+}
+.rdx-whatsapp-label {
   max-width: 0;
   overflow: hidden;
   white-space: nowrap;
@@ -401,14 +406,23 @@ body,
     background: #1ebe5a;
     box-shadow: 0 18px 36px -10px rgba(37, 211, 102, .8), 0 6px 14px rgba(0, 0, 0, .28);
   }
-  .rdx-whatsapp:hover span { max-width: 100px; opacity: 1; margin-left: 10px; }
+  .rdx-whatsapp:hover .rdx-whatsapp-label { max-width: 100px; opacity: 1; margin-left: 10px; }
 }
 .rdx-whatsapp:active { transform: scale(.96); }
 @keyframes rdx-whatsapp-enter {
   from { opacity: 0; transform: translateY(16px) scale(.85); }
   to { opacity: 1; transform: none; }
 }
+/* A light, occasional hop: two small bounces, then a long calm pause. */
+@keyframes rdx-whatsapp-hop {
+  0%, 58%, 100% { transform: translate3d(0, 0, 0); }
+  66% { transform: translate3d(0, -8px, 0); }
+  74% { transform: translate3d(0, 0, 0); }
+  80% { transform: translate3d(0, -4px, 0); }
+  86% { transform: translate3d(0, 0, 0); }
+}
 @media (prefers-reduced-motion: reduce) {
   .rdx-whatsapp { animation: none; }
+  .rdx-whatsapp-inner { animation: none; }
   .rdx-whatsapp:hover { transform: none; }
 }
